@@ -1,66 +1,77 @@
 # Dependencies
 /node_modules/
-/.pnp
-.pnp.*
 
-# Framework and build output
+# Build output
 /.next/
-/.next-dev/
-/out/
 /dist/
+/out/
 /build/
-/.vinext/
-/.vite/
+/coverage/
+/.next/
+/.cache/
 /.turbo/
 /.vercel/
-/.cache/
-/coverage/
-/test-results/
-/playwright-report/
+/.netlify/
 
-# Cloudflare local state and generated types
+# Vinext and Cloudflare generated state
+/.vinext/
 /.cloudflare/
 /.wrangler/
 
-# R2 source-media staging directory.
-# Media is stored in the private Cloudflare R2 bucket, not in Git.
+# Media is stored in Cloudflare R2
 /public/
 
-# Non-runtime planning documents and generated design references
-/docs/DESIGN.md
-/docs/REQUIREMENTS.md
-/docs/reference/
+# Generated TypeScript files
+/next-env.d.ts
+*.tsbuildinfo
 
-# Local environment, secrets and developer vars
+# Environment secrets
 .env
 .env.*
 !.env.example
-!.env.*.example
+!.env.sample
+!.env.template
+
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
 
-# TypeScript and framework-generated metadata
-*.tsbuildinfo
-/next-env.d.ts
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
 
-# Logs and runtime artifacts
+# Logs
 *.log
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
-lerna-debug.log*
-*.pid
-*.seed
 
-# Editor and operating-system files
+# Test and coverage output
+/playwright-report/
+/test-results/
+/coverage/
+
+# Local caches and temporary files
+/tmp/
+/temp/
+.eslintcache
+*.swp
+*.swo
+*~
+
+# OS files
 .DS_Store
 Thumbs.db
-.idea/
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
+Desktop.ini
 
-# Generated handoff archives at the repository root
-/ses-official*.zip
-/ses-web-src*.zip
+# IDE files
+.idea/
+
+# Private or obsolete documentation
+/docs/reference/
+/docs/DESIGN.md
+/docs/REQUIREMENTS.md
+
+# Archives and handoff packages
+*.zip
