@@ -1,77 +1,45 @@
 # Dependencies
 /node_modules/
 
-# Build output
+# Next.js static build output
 /.next/
-/dist/
 /out/
-/build/
-/coverage/
-/.next/
-/.cache/
-/.turbo/
-/.vercel/
-/.netlify/
 
-# Vinext and Cloudflare generated state
-/.vinext/
-/.cloudflare/
-/.wrangler/
-
-# Media is stored in Cloudflare R2
-/public/
-
-# Generated TypeScript files
+# TypeScript generated files
 /next-env.d.ts
 *.tsbuildinfo
 
-# Environment secrets
+# Local environment and secrets
 .env
 .env.*
 !.env.example
 !.env.sample
 !.env.template
-
 .dev.vars
 .dev.vars.*
-!.dev.vars.example
 
-# Local databases
-*.sqlite
-*.sqlite3
-*.db
-
-# Logs
+# Logs and caches
 *.log
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
-
-# Test and coverage output
-/playwright-report/
-/test-results/
-/coverage/
-
-# Local caches and temporary files
-/tmp/
-/temp/
 .eslintcache
+.cache/
+.turbo/
+
+# Cloudflare/Vinext legacy local state (not used by this static branch)
+/.cloudflare/
+/.wrangler/
+/.vinext/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
 *.swp
 *.swo
 *~
 
-# OS files
-.DS_Store
-Thumbs.db
-Desktop.ini
-
-# IDE files
-.idea/
-
-# Private or obsolete documentation
-/docs/reference/
-/docs/DESIGN.md
-/docs/REQUIREMENTS.md
-
-# Archives and handoff packages
+# Archives
 *.zip

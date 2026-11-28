@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { withBasePath } from "@/lib/paths";
+import { mediaUrl } from "@/lib/media/url";
 
 interface BuildMetadataOptions {
   /** Page title without the site suffix; omit for the homepage. */
@@ -22,19 +24,20 @@ export function buildMetadata({
   noIndex = false,
 }: BuildMetadataOptions = {}): Metadata {
   const fullTitle = title ? `${title} · ${siteConfig.shortName}` : siteConfig.name;
-  const images = image ? [{ url: image }] : undefined;
+  const images = image ? [{ url: mediaUrl(image) ?? image }] : undefined;
+  const canonicalPath = withBasePath(path);
 
   return {
     metadataBase: new URL(siteConfig.url),
     title: fullTitle,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: canonicalPath },
     openGraph: {
       type: "website",
       siteName: siteConfig.name,
       title: fullTitle,
       description,
-      url: path,
+      url: canonicalPath,
       images,
     },
     twitter: { card: image ? "summary_large_image" : "summary", title: fullTitle, description },

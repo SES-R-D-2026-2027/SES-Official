@@ -1,0 +1,262 @@
+[
+  {
+    "id": "tm-maryam-farooq",
+    "slug": "maryam-farooq",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Maryam Farooq",
+    "position": "President",
+    "role": "leadership",
+    "photo": {
+      "url": "/media/v1/images/team/President_SES_Maryam.jpg",
+      "alt": "Portrait of Maryam Farooq"
+    },
+    "links": [],
+    "order": 1
+  },
+  {
+    "id": "tm-fizza-fatima",
+    "slug": "fizza-fatima",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Fizza Fatima",
+    "position": "Vice President Internal",
+    "role": "leadership",
+    "photo": {
+      "url": "/media/v1/images/team/VPinternal_SES_Fizza.jpg",
+      "alt": "Portrait of Fizza Fatima"
+    },
+    "links": [],
+    "order": 2
+  },
+  {
+    "id": "tm-salman-ahmed",
+    "slug": "salman-ahmed",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Salman Ahmed",
+    "position": "Vice President External",
+    "role": "leadership",
+    "photo": {
+      "url": "/media/v1/images/team/VPExternals_SES_Salman.jpg",
+      "alt": "Portrait of Salman Ahmed"
+    },
+    "links": [],
+    "order": 3
+  },
+  {
+    "id": "tm-arsal-temuri",
+    "slug": "arsal-temuri",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Arsal Temuri",
+    "position": "Advisor",
+    "role": "leadership",
+    "photo": {
+      "url": "/media/v1/images/team/Advisor_SES_ArsalTemuri.jpg",
+      "alt": "Portrait of Arsal Temuri"
+    },
+    "links": [],
+    "order": 4
+  },
+  {
+    "id": "tm-ashar",
+    "slug": "ashar",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Ashar Ahmed",
+    "position": "Lead",
+    "role": "head",
+    "photo": {
+      "url": "/media/v1/images/team/Lead_Info&Coord_AsharAhmed.jpg",
+      "alt": "Portrait of Ashar Ahmed"
+    },
+    "links": [],
+    "order": 5
+  },
+  {
+    "id": "tm-hamza-ahmed",
+    "slug": "hamza-ahmed",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Hamza Ahmed",
+    "position": "Lead",
+    "role": "head",
+    "links": [],
+    "order": 6
+  },
+  {
+    "id": "tm-mohsin-khan",
+    "slug": "mohsin-khan",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Mohsin Khan",
+    "position": "Co-Lead",
+    "role": "head",
+    "photo": {
+      "url": "/media/v1/images/team/Colead_Operations_Mohsin-Khan.jpg",
+      "alt": "Portrait of Mohsin Khan"
+    },
+    "links": [],
+    "order": 7
+  },
+  {
+    "id": "tm-sana-idrees",
+    "slug": "sana-idrees",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Sana Idrees",
+    "position": "Lead",
+    "role": "head",
+    "photo": {
+      "url": "/media/v1/images/team/Lead_Security_SanaIdrees.jpg",
+      "alt": "Portrait of Sana Idrees"
+    },
+    "links": [],
+    "order": 8
+  },
+  {
+    "id": "tm-ermish",
+    "slug": "ermish",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Ermish Tabassum",
+    "position": "Lead",
+    "role": "head",
+    "photo": {
+      "url": "/media/v1/images/team/lead-research-development-ermish-tabassum.jpg",
+      "alt": "Portrait of Ermish Tabassum"
+    },
+    "links": [],
+    "order": 9
+  },
+  {
+    "id": "tm-sanaullah",
+    "slug": "sanaullah",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Muhammad Sanaullah",
+    "position": "Co-Lead",
+    "role": "head",
+    "photo": {
+      "url": "/media/v1/images/team/colead-research-development-muhammad-sanaullah.jpg",
+      "alt": "Portrait of Muhammad Sanaullah"
+    },
+    "links": [],
+    "order": 10
+  },
+  {
+    "id": "tm-abiha-jibran",
+    "slug": "abiha-jibran",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Abiha Jibran",
+    "position": "Lead",
+    "role": "head",
+    "photo": {
+      "url": "/media/v1/images/team/lead_Media&Graphics_AbihaJibbran.jpg",
+      "alt": "Portrait of Abiha Jibran"
+    },
+    "links": [],
+    "order": 11
+  },
+  {
+    "id": "tm-faiq",
+    "slug": "faiq",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Muhammad Faiq Haider",
+    "position": "Co-Lead",
+    "role": "head",
+    "photo": {
+      "url": "/media/v1/images/team/Colead_media&graphics_Muhammad_Faiq_Haider.jpg",
+      "alt": "Portrait of Muhammad Faiq Haider"
+    },
+    "links": [],
+    "order": 12
+  },
+  {
+    "id": "tm-ishmal-najeeb",
+    "slug": "ishmal-najeeb",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Ishmal Najeeb",
+    "position": "Lead",
+    "role": "head",
+    "photo": {
+      "url": "/media/v1/images/team/lead_marketing_ishmalnajeeb.png",
+      "alt": "Portrait of Ishmal Najeeb"
+    },
+    "links": [],
+    "order": 13
+  },
+  {
+    "id": "tm-rizwan-saeed",
+    "slug": "rizwan-saeed",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Rizwan Saeed",
+    "position": "Co-Lead",
+    "role": "head",
+    "links": [],
+    "order": 14
+  },
+  {
+    "id": "tm-nofal-zaman",
+    "slug": "nofal-zaman",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Nofal Zaman",
+    "position": "Lead",
+    "role": "head",
+    "links": [],
+    "order": 15
+  },
+  {
+    "id": "tm-usman-azhar",
+    "slug": "usman-azhar",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Usman Azhar",
+    "position": "Lead",
+    "role": "head",
+    "photo": {
+      "url": "/media/v1/images/team/Lead_Events_Usman.jpg",
+      "alt": "Portrait of Usman Azhar"
+    },
+    "links": [],
+    "order": 16
+  },
+  {
+    "id": "tm-saliha-noor",
+    "slug": "saliha-noor",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Saliha Noor",
+    "position": "Lead",
+    "role": "head",
+    "photo": {
+      "url": "/media/v1/images/team/Lead_Logistics_&_Decor_Saliha_Noor.jpg",
+      "alt": "Portrait of Saliha Noor"
+    },
+    "links": [],
+    "order": 17
+  }
+]

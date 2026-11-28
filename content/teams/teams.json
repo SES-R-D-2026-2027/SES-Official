@@ -1,0 +1,147 @@
+[
+  {
+    "id": "dep-info",
+    "slug": "info-coordination",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Info & Coordination",
+    "shortDescription": "Keeps every team in sync and the information flowing.",
+    "description": "Responsible for managing records, handling official correspondence, and coordinating information to ensure organized and efficient society operations.",
+    "responsibilities": [
+      "Maintains records, documentation, and official correspondence.",
+      "Coordinates information and tracks tasks."
+    ],
+    "color": "sky",
+    "order": 1
+  },
+  {
+    "id": "dep-ops",
+    "slug": "operations",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Operations",
+    "shortDescription": "Runs the day-to-day work behind every event and project.",
+    "description": "Handles event logistics and on-ground arrangements to ensure smooth execution.",
+    "responsibilities": [
+      "Assists with event setup and arrangements.",
+      "Handles on-ground operations."
+    ],
+    "color": "yellow",
+    "order": 2
+  },
+  {
+    "id": "dep-security",
+    "slug": "security",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Security",
+    "shortDescription": "Looks after safety and order at society events.",
+    "description": "Responsible for managing access control and maintaining order during society activities.",
+    "responsibilities": [
+      "Manages event access and crowd control.",
+      "Ensures order during events."
+    ],
+    "color": "coral",
+    "order": 3
+  },
+  {
+    "id": "dep-dev",
+    "slug": "research-development",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Research & Development",
+    "shortDescription": "Explores technical ideas, develops practical solutions and supports student learning.",
+    "description": "Supports student-led technical learning, explores software engineering topics, and develops practical prototypes and solutions.",
+    "responsibilities": [
+      "Plans and supports technical workshops and learning sessions.",
+      "Explores software engineering topics and evaluates practical approaches.",
+      "Develops prototypes, documents findings, and supports society projects."
+    ],
+    "color": "mint",
+    "order": 4
+  },
+  {
+    "id": "dep-media",
+    "slug": "media-graphics",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Media & Graphics",
+    "shortDescription": "Designs the posters, photos and videos you see from SES.",
+    "description": "Responsible for content creation and managing the society's social media platforms.",
+    "responsibilities": [
+      "Records and edits reels and visual content.",
+      "Creates graphics and manages social media."
+    ],
+    "color": "lilac",
+    "order": 5
+  },
+  {
+    "id": "dep-pr",
+    "slug": "pr-marketing",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "PR & Marketing",
+    "shortDescription": "Spreads the word about SES on campus and online.",
+    "description": "Responsible for managing external communications, promoting society events, and building partnerships to enhance the society's outreach and visibility.",
+    "responsibilities": [
+      "Promotes society events and initiatives.",
+      "Manages public relations and outreach."
+    ],
+    "color": "blue",
+    "order": 6
+  },
+  {
+    "id": "dep-finance",
+    "slug": "finance-sponsorship",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Finance & Sponsorship",
+    "shortDescription": "Manages the budget and works with sponsors.",
+    "description": "Responsible for managing the society's budget and coordinating sponsorships.",
+    "responsibilities": [
+      "Manages budgets and tracks expenses.",
+      "Secures and coordinates sponsorships."
+    ],
+    "color": "yellow",
+    "order": 7
+  },
+  {
+    "id": "dep-events",
+    "slug": "event-planning",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Event Planning",
+    "shortDescription": "Plans workshops, talks and hackathons from idea to day-of.",
+    "description": "Develops event themes, brainstorms ideas, and plans decor and overall event concepts.",
+    "responsibilities": [
+      "Brainstorms event ideas and themes.",
+      "Plans event concepts and decor."
+    ],
+    "color": "sky",
+    "order": 8
+  },
+  {
+    "id": "dep-logistics",
+    "slug": "logistics-decor",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "Logistics & Decor",
+    "shortDescription": "Handles venues, supplies and making every space look the part.",
+    "description": "Manages event supplies, decor materials, and equipment to ensure all necessary resources are available and organized.",
+    "responsibilities": [
+      "Arranges event supplies, equipment, and materials.",
+      "Tracks resources and manages décor items."
+    ],
+    "color": "mint",
+    "order": 9
+  }
+]

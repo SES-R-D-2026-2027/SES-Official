@@ -1,5 +1,4 @@
 import { MessageCircle } from "lucide-react";
-import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { externalLinkProps } from "@/components/ui/ExternalLinkHint";
@@ -42,10 +41,7 @@ function SocialMark({ brand }: { brand: SocialLink["icon"] }) {
 
 const socialColors: TileColor[] = ["yellow", "mint", "lilac", "coral"];
 
-/** Cached so the footer stays static under Cache Components; refreshes daily. */
-async function CurrentYear() {
-  "use cache";
-  cacheLife("days");
+function CurrentYear() {
   return <>{new Date().getFullYear()}</>;
 }
 

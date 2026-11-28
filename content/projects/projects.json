@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pr-ses-website",
+    "slug": "ses-official-website",
+    "status": "published",
+    "createdAt": "2026-09-01T00:00:00.000Z",
+    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "name": "SES Official Website",
+    "tagline": "Event updates, society information and a place to explore everything SES runs.",
+    "description": "The official SES website provides event updates, society information, and a platform for students to explore events and register for activities and competitions.",
+    "projectStatus": "in-progress",
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "techAreaIds": [],
+    "contributorIds": [],
+    "departmentId": "dep-dev",
+    "repoUrl": "https://github.com/SES-R-D-2026-2027/SES-Official",
+    "gallery": [],
+    "isFeatured": true,
+    "lookingForContributors": false,
+    "color": "sky"
+  }
+]

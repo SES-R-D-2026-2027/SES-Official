@@ -9,13 +9,15 @@ import { Section } from "@/components/ui/Section";
 import { Tag } from "@/components/ui/Tag";
 import { getDepartments } from "@/lib/data/departments";
 import { getTeam } from "@/lib/data/team";
+import { getCurrentTenure } from "@/lib/data/store";
 import { buildMetadata } from "@/lib/seo";
 
 type DepartmentPageProps = { params: Promise<{ slug: string }> };
 
 async function loadDepartment(slug: string) {
+  const requestedSlug = slug === "work-development" ? "research-development" : slug;
   const [departments, team] = await Promise.all([getDepartments(), getTeam()]);
-  const department = departments.find((item) => item.slug === slug);
+  const department = departments.find((item) => item.slug === requestedSlug);
   if (!department) return null;
   const members = team
     .filter((member) => member.departmentId === department.id)
@@ -25,7 +27,7 @@ async function loadDepartment(slug: string) {
 
 export async function generateStaticParams() {
   const departments = await getDepartments();
-  return departments.map(({ slug }) => ({ slug }));
+  return [...departments.map(({ slug }) => ({ slug })), { slug: "work-development" }];
 }
 
 export async function generateMetadata({ params }: DepartmentPageProps): Promise<Metadata> {
@@ -84,7 +86,7 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
                   <p className="text-sm text-muted">Listed members</p>
                 </div>
               </div>
-              <p className="text-xs text-muted">2026–27 term roster</p>
+              <p className="text-xs text-muted">{getCurrentTenure().label} term roster</p>
             </Card>
           </div>
         </div>

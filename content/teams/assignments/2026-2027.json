@@ -1,0 +1,106 @@
+[
+  {
+    "id": "asg-dep-info-tm-ashar",
+    "teamId": "dep-info",
+    "memberId": "tm-ashar",
+    "role": "lead",
+    "isHead": true,
+    "order": 1
+  },
+  {
+    "id": "asg-dep-ops-tm-hamza-ahmed",
+    "teamId": "dep-ops",
+    "memberId": "tm-hamza-ahmed",
+    "role": "lead",
+    "isHead": true,
+    "order": 1
+  },
+  {
+    "id": "asg-dep-ops-tm-mohsin-khan",
+    "teamId": "dep-ops",
+    "memberId": "tm-mohsin-khan",
+    "role": "co-lead",
+    "isHead": false,
+    "order": 2
+  },
+  {
+    "id": "asg-dep-security-tm-sana-idrees",
+    "teamId": "dep-security",
+    "memberId": "tm-sana-idrees",
+    "role": "lead",
+    "isHead": true,
+    "order": 1
+  },
+  {
+    "id": "asg-dep-dev-tm-ermish",
+    "teamId": "dep-dev",
+    "memberId": "tm-ermish",
+    "role": "lead",
+    "isHead": true,
+    "order": 1
+  },
+  {
+    "id": "asg-dep-dev-tm-sanaullah",
+    "teamId": "dep-dev",
+    "memberId": "tm-sanaullah",
+    "role": "co-lead",
+    "isHead": false,
+    "order": 2
+  },
+  {
+    "id": "asg-dep-media-tm-abiha-jibran",
+    "teamId": "dep-media",
+    "memberId": "tm-abiha-jibran",
+    "role": "lead",
+    "isHead": true,
+    "order": 1
+  },
+  {
+    "id": "asg-dep-media-tm-faiq",
+    "teamId": "dep-media",
+    "memberId": "tm-faiq",
+    "role": "co-lead",
+    "isHead": false,
+    "order": 2
+  },
+  {
+    "id": "asg-dep-pr-tm-ishmal-najeeb",
+    "teamId": "dep-pr",
+    "memberId": "tm-ishmal-najeeb",
+    "role": "lead",
+    "isHead": true,
+    "order": 1
+  },
+  {
+    "id": "asg-dep-pr-tm-rizwan-saeed",
+    "teamId": "dep-pr",
+    "memberId": "tm-rizwan-saeed",
+    "role": "co-lead",
+    "isHead": false,
+    "order": 2
+  },
+  {
+    "id": "asg-dep-finance-tm-nofal-zaman",
+    "teamId": "dep-finance",
+    "memberId": "tm-nofal-zaman",
+    "role": "lead",
+    "isHead": true,
+    "order": 1
+  },
+  {
+    "id": "asg-dep-events-tm-usman-azhar",
+    "teamId": "dep-events",
+    "memberId": "tm-usman-azhar",
+    "role": "lead",
+    "isHead": true,
+    "order": 1
+  },
+  {
+    "id": "asg-dep-logistics-tm-saliha-noor",
+    "teamId": "dep-logistics",
+    "memberId": "tm-saliha-noor",
+    "role": "lead",
+    "isHead": true,
+    "order": 1
+  }
+]

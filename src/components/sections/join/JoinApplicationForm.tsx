@@ -5,6 +5,7 @@ import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input, Select, Textarea } from "@/components/ui/Field";
 import { Tag } from "@/components/ui/Tag";
+import { applicationSettings } from "@/lib/data/applications";
 
 const interestOptions = [
   { value: "development", label: "Software Development" },
@@ -23,6 +24,21 @@ const semesterOptions = [
 export function JoinApplicationForm() {
   const [previewed, setPreviewed] = useState(false);
 
+  if (applicationSettings.enabled && applicationSettings.formUrl) {
+    return (
+      <div className="flex flex-col gap-5">
+        <Tag color="mint">Applications open</Tag>
+        <p className="max-w-prose text-sm leading-relaxed text-muted">
+          The application is hosted by an external form provider. SES does not collect form responses through this static website.
+        </p>
+        <Button href={applicationSettings.formUrl} external arrow>
+          Open application form
+        </Button>
+      </div>
+    );
+  }
+
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setPreviewed(true);
@@ -31,7 +47,7 @@ export function JoinApplicationForm() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Tag color="mint">Application preview</Tag>
+        <Tag color="yellow">Application preview</Tag>
         <span className="font-mono text-xs text-muted">All fields marked * are required</span>
       </div>
 
@@ -77,7 +93,7 @@ export function JoinApplicationForm() {
 
       <div className="flex flex-col gap-3 border-t-brutal pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-md text-sm leading-relaxed text-muted">
-          This is a front-end preview. Your details will not be sent or stored until an application backend is connected.
+          {applicationSettings.closedMessage} This static website does not collect or store applicant details.
         </p>
         <Button type="submit" arrow>
           Preview application
@@ -90,7 +106,7 @@ export function JoinApplicationForm() {
           <div>
             <p className="font-display font-bold">Form preview checked</p>
             <p className="mt-1 text-sm leading-relaxed">
-              The form is ready for its future Google Forms or backend connection. No submission has been sent.
+              This preview did not send or save any information.
             </p>
           </div>
         </div>

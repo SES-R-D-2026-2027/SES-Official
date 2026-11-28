@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { mediaUrl } from "@/lib/media/url";
 
 export interface AvatarProps {
   name: string;
@@ -20,7 +21,7 @@ export function Avatar({ name, photo, color = 'bg-yellow', className = '' }: Ava
     <div className={`brut-sm overflow-hidden ${className}`}>
       {photo ? (
         <Image
-          src={photo}
+          src={mediaUrl(photo) ?? photo}
           alt={`Portrait of ${name}`}
           width={400}
           height={400}

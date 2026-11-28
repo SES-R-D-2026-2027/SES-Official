@@ -46,9 +46,11 @@ export interface Department extends Base {
 /** FR-04 */
 export interface TeamMember extends Base {
   name: string;
+  email?: string;
   position: string;
   departmentId?: string;
   role: "leadership" | "head" | "member" | "advisor";
+  socials?: { linkedin?: string; github?: string; website?: string };
   photo?: Media;
   bio?: string;
   links: Link[];

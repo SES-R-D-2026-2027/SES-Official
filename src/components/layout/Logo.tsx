@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
+import { mediaUrl } from "@/lib/media/url";
 
 type Theme = "neo" | "dark";
 
@@ -67,7 +68,7 @@ export function Logo({ className, onClick }: { className?: string; onClick?: () 
       >
         <Image
           key={logoSrc}
-          src={logoSrc}
+          src={mediaUrl(logoSrc) ?? logoSrc}
           alt=""
           width={48}
           height={48}

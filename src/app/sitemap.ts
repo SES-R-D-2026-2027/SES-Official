@@ -3,6 +3,7 @@ import { siteConfig } from "@/config/site";
 import { getPastEvents, getUpcomingEvents } from "@/lib/data/events";
 import { getDepartments } from "@/lib/data/departments";
 
+export const dynamic = "force-static";
 // Public pages only. /styleguide is deliberately left out (it is also noindex).
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [upcoming, past, departments] = await Promise.all([

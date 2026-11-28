@@ -19,6 +19,7 @@ import { homeCopy } from "@/content/home";
 import type { ProjectStats } from "@/lib/data/projects";
 import type { Project, TeamMember, TileColor } from "@/types/content";
 import { formatCompact } from "@/lib/utils";
+import { mediaUrl } from "@/lib/media/url";
 
 export interface ProjectsBentoProps {
   projects: Project[];
@@ -73,7 +74,7 @@ function FeaturedProjectTile({ project }: { project: Project }) {
       {project.coverImage && (
         <div className="relative aspect-video overflow-hidden rounded-brutal-sm bg-surface border-brutal">
           <Image
-            src={project.coverImage.url}
+            src={mediaUrl(project.coverImage.url) ?? project.coverImage.url}
             alt={project.coverImage.alt}
             fill
             sizes="(min-width: 1024px) 560px, (min-width: 768px) 90vw, 100vw"
@@ -139,7 +140,7 @@ export function ProjectsBento({ projects, stats, contributors }: ProjectsBentoPr
   const draggable = isEnabled("draggableStickers");
   const people = contributors.map((member, i) => ({
     name: member.name,
-    src: member.photo?.url,
+    src: mediaUrl(member.photo?.url),
     color: stickerColors[i % stickerColors.length] as TileColor,
   }));
 

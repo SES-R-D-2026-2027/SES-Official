@@ -1,0 +1,527 @@
+media:
+  - name: images
+    label: Website images
+    input: public/images
+    output: /images
+    extensions: [jpg, jpeg, png, webp, avif, svg]
+    rename: safe
+  - name: documents
+    label: Documents
+    input: public/documents
+    output: /documents
+    categories: [document]
+    rename: safe
+
+content:
+  - name: site
+    label: Site settings
+    type: file
+    path: content/config/site.json
+    format: json
+    fields:
+      - name: name
+        type: string
+        required: true
+      - name: shortName
+        type: string
+        required: true
+      - name: tagline
+        type: string
+      - name: description
+        type: text
+      - name: url
+        type: string
+        required: true
+      - name: version
+        type: string
+      - name: theme
+        type: string
+      - name: timeZone
+        type: string
+      - name: headerNote
+        type: string
+      - name: legacyMediaOrigin
+        type: string
+        readonly: true
+      - name: nav
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string, required: true }
+          - { name: href, type: string, required: true }
+      - name: cta
+        type: object
+        fields:
+          - { name: label, type: string }
+          - { name: href, type: string }
+      - name: footer
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: color, type: select, options: { values: [yellow, mint, lilac, coral, sky, blue, paper] } }
+          - name: links
+            type: object
+            list: true
+            fields:
+              - { name: label, type: string }
+              - { name: href, type: string }
+      - name: socials
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string }
+          - { name: href, type: string }
+          - { name: icon, type: string }
+      - name: contact
+        type: object
+        fields:
+          - { name: email, type: string }
+          - { name: address, type: string }
+
+  - name: homepage
+    label: Homepage copy
+    type: file
+    path: content/config/home.json
+    format: json
+    fields:
+      - name: hero
+        type: object
+        fields:
+          - { name: tag, type: string }
+          - { name: titleLead, type: string }
+          - { name: titleHighlight, type: string }
+          - { name: titleRest, type: string }
+          - { name: intro, type: text }
+          - { name: joinLabel, type: string }
+          - { name: seeLabel, type: string }
+          - { name: seeHref, type: string }
+          - { name: note, type: string }
+          - { name: mapSticker, type: string }
+          - { name: estSticker, type: string }
+          - { name: vibeNote, type: string }
+          - name: floats
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string }
+              - { name: note, type: string }
+              - { name: color, type: select, options: { values: [yellow, mint, lilac, coral, sky, blue, paper] } }
+      - name: labLife
+        type: object
+        fields:
+          - { name: tag, type: string }
+          - { name: title, type: string }
+          - { name: body, type: rich-text }
+          - { name: note, type: string }
+          - { name: activities, type: string, list: true }
+          - name: photos
+            type: object
+            list: true
+            fields:
+              - name: image
+                type: object
+                fields:
+                  - { name: url, type: image, options: { media: images, path: homepage } }
+                  - { name: alt, type: string }
+              - { name: caption, type: string }
+      - name: events
+        type: object
+        fields:
+          - { name: tag, type: string }
+          - { name: note, type: string }
+          - { name: title, type: string }
+          - { name: description, type: text }
+          - name: suggest
+            type: object
+            fields:
+              - { name: title, type: string }
+              - { name: body, type: text }
+              - { name: href, type: string }
+      - name: projects
+        type: object
+        fields:
+          - { name: tags, type: string, list: true }
+          - { name: title, type: string }
+          - { name: description, type: text }
+      - name: team
+        type: object
+        fields:
+          - { name: tag, type: string }
+          - { name: title, type: string }
+          - { name: description, type: text }
+          - { name: joinLabel, type: string }
+      - name: tech
+        type: object
+        fields:
+          - { name: tag, type: string }
+          - { name: title, type: string }
+          - { name: description, type: text }
+          - { name: note, type: string }
+          - name: items
+            type: object
+            list: true
+            fields:
+              - { name: name, type: string }
+              - { name: blurb, type: text }
+      - name: announcements
+        type: object
+        fields:
+          - { name: tag, type: string }
+          - { name: title, type: string }
+          - { name: description, type: text }
+      - { name: marquee, type: string, list: true }
+      - name: join
+        type: object
+        fields:
+          - { name: sticker, type: string }
+          - { name: tag, type: string }
+          - { name: title, type: string }
+          - { name: body, type: text }
+          - { name: joinLabel, type: string }
+          - { name: discordLabel, type: string }
+          - { name: note, type: string }
+
+  - name: statistics
+    label: Homepage statistics
+    type: file
+    path: content/config/stats.json
+    format: json
+    fields:
+      - name: items
+        type: object
+        list: true
+        fields:
+          - { name: value, type: number, required: true }
+          - { name: suffix, type: string }
+          - { name: label, type: string, required: true }
+          - { name: description, type: text }
+          - { name: note, type: text }
+          - { name: color, type: select, options: { values: [yellow, mint, lilac, coral, sky, blue, paper] } }
+
+  - name: people
+    label: People and organization
+    type: group
+    items:
+      - name: members
+        label: Members
+        type: file
+        path: content/members/members.json
+        format: json
+        list: true
+        fields:
+          - { name: id, type: string, required: true }
+          - { name: slug, type: string, required: true, pattern: "^[a-z0-9-]+$" }
+          - { name: name, type: string, required: true }
+          - { name: email, type: string }
+          - { name: position, type: string, required: true }
+          - { name: role, type: select, required: true, options: { values: [leadership, head, member, advisor] } }
+          - { name: bio, type: text }
+          - { name: funFact, type: text }
+          - name: socials
+            type: object
+            fields:
+              - { name: linkedin, type: string }
+              - { name: github, type: string }
+              - { name: website, type: string }
+          - name: photo
+            type: object
+            fields:
+              - { name: url, type: image, options: { media: images, path: members } }
+              - { name: alt, type: string }
+          - name: links
+            type: object
+            list: true
+            fields:
+              - { name: label, type: string }
+              - { name: url, type: string }
+          - { name: order, type: number }
+          - { name: status, type: select, options: { values: [draft, published, archived] } }
+          - { name: createdAt, type: date }
+          - { name: updatedAt, type: date }
+        view:
+          primary: name
+          fields: [name, position, role, status]
+          search: [name, position]
+
+      - name: teams
+        label: Teams / departments
+        type: file
+        path: content/teams/teams.json
+        format: json
+        list: true
+        fields:
+          - { name: id, type: string, required: true }
+          - { name: slug, type: string, required: true, pattern: "^[a-z0-9-]+$" }
+          - { name: name, type: string, required: true }
+          - { name: shortDescription, type: text }
+          - { name: description, type: rich-text }
+          - { name: responsibilities, type: string, list: true }
+          - { name: color, type: select, options: { values: [yellow, mint, lilac, coral, sky, blue, paper] } }
+          - { name: icon, type: string }
+          - { name: order, type: number }
+          - { name: status, type: select, options: { values: [draft, published, archived] } }
+          - { name: createdAt, type: date }
+          - { name: updatedAt, type: date }
+        view:
+          primary: name
+          fields: [name, slug, order, status]
+          search: [name, slug]
+
+      - name: tenures
+        label: Academic terms
+        type: file
+        path: content/tenures/tenures.json
+        format: json
+        list: true
+        fields:
+          - { name: id, type: string, required: true }
+          - { name: label, type: string, required: true }
+          - { name: isCurrent, type: boolean }
+          - { name: status, type: select, options: { values: [current, upcoming, past] } }
+
+      - name: assignment-2026
+        label: Assignments · 2026–2027
+        type: file
+        path: content/teams/assignments/2026-2027.json
+        format: json
+        list: true
+        fields:
+          - { name: id, type: string, required: true }
+          - { name: teamId, type: string, required: true }
+          - { name: memberId, type: string, required: true }
+          - { name: role, type: select, options: { values: [lead, co-lead, member] } }
+          - { name: isHead, type: boolean }
+          - { name: order, type: number }
+
+      - name: assignment-2027
+        label: Assignments · 2027–2028
+        type: file
+        path: content/teams/assignments/2027-2028.json
+        format: json
+        list: true
+        fields:
+          - { name: id, type: string, required: true }
+          - { name: teamId, type: string, required: true }
+          - { name: memberId, type: string, required: true }
+          - { name: role, type: select, options: { values: [lead, co-lead, member] } }
+          - { name: isHead, type: boolean }
+          - { name: order, type: number }
+
+      - name: mentors
+        label: Mentors and advisors
+        type: file
+        path: content/mentors/mentors.json
+        format: json
+        list: true
+        fields:
+          - { name: id, type: string, required: true }
+          - { name: name, type: string, required: true }
+          - { name: tier, type: select, options: { values: [main, minor] } }
+          - { name: role, type: string }
+          - { name: department, type: string }
+          - { name: color, type: select, options: { values: [yellow, mint, lilac, coral, sky, blue, paper] } }
+          - { name: photo, type: image, options: { media: images, path: mentors } }
+          - { name: tagline, type: string }
+          - { name: comment, type: text }
+          - { name: bio, type: rich-text }
+          - name: links
+            type: object
+            fields:
+              - { name: email, type: string }
+              - { name: linkedin, type: string }
+              - { name: github, type: string }
+          - { name: status, type: select, options: { values: [draft, published, archived] } }
+
+  - name: public-content
+    label: Public content
+    type: group
+    items:
+      - name: events
+        label: Events
+        type: file
+        path: content/events/events.json
+        format: json
+        list: true
+        fields:
+          - { name: id, type: string, required: true }
+          - { name: slug, type: string, required: true, pattern: "^[a-z0-9-]+$" }
+          - { name: title, type: string, required: true }
+          - { name: summary, type: text }
+          - { name: description, type: rich-text }
+          - { name: category, type: select, options: { values: [workshop, talk, hackathon, competition, meetup, other] } }
+          - { name: startsAt, type: date, required: true }
+          - { name: endsAt, type: date }
+          - { name: venue, type: string }
+          - { name: isOnline, type: boolean }
+          - { name: onlineUrl, type: string }
+          - { name: registrationUrl, type: string }
+          - { name: registrationLabel, type: string }
+          - { name: badge, type: string }
+          - name: coverImage
+            type: object
+            fields:
+              - { name: url, type: image, options: { media: images, path: events } }
+              - { name: alt, type: string }
+          - name: gallery
+            type: object
+            list: true
+            fields:
+              - { name: url, type: image, options: { media: images, path: events } }
+              - { name: alt, type: string }
+          - { name: isFeatured, type: boolean }
+          - { name: color, type: select, options: { values: [yellow, mint, lilac, coral, sky, blue, paper] } }
+          - { name: status, type: select, options: { values: [draft, published, archived] } }
+        view:
+          primary: title
+          fields: [title, category, startsAt, status]
+          search: [title, summary]
+
+      - name: projects
+        label: Projects
+        type: file
+        path: content/projects/projects.json
+        format: json
+        list: true
+        fields:
+          - { name: id, type: string, required: true }
+          - { name: slug, type: string, required: true, pattern: "^[a-z0-9-]+$" }
+          - { name: name, type: string, required: true }
+          - { name: tagline, type: text }
+          - { name: description, type: rich-text }
+          - { name: projectStatus, type: select, options: { values: [idea, in-progress, shipped, maintained] } }
+          - { name: departmentId, type: string }
+          - { name: initiativeId, type: string }
+          - { name: repoUrl, type: string }
+          - { name: liveUrl, type: string }
+          - { name: docsUrl, type: string }
+          - { name: stars, type: number }
+          - name: coverImage
+            type: object
+            fields:
+              - { name: url, type: image, options: { media: images, path: projects } }
+              - { name: alt, type: string }
+          - name: technologies
+            type: string
+            list: true
+          - name: techAreaIds
+            type: string
+            list: true
+          - name: contributorIds
+            type: string
+            list: true
+          - { name: isFeatured, type: boolean }
+          - { name: lookingForContributors, type: boolean }
+          - { name: color, type: select, options: { values: [yellow, mint, lilac, coral, sky, blue, paper] } }
+          - { name: status, type: select, options: { values: [draft, published, archived] } }
+        view:
+          primary: name
+          fields: [name, projectStatus, status]
+          search: [name, tagline]
+
+      - name: announcements
+        label: Announcements
+        type: file
+        path: content/announcements/announcements.json
+        format: json
+        list: true
+        fields:
+          - { name: id, type: string, required: true }
+          - { name: slug, type: string, required: true, pattern: "^[a-z0-9-]+$" }
+          - { name: title, type: string, required: true }
+          - { name: summary, type: text }
+          - { name: body, type: rich-text }
+          - { name: category, type: select, options: { values: [news, research, partnership, community, notice] } }
+          - { name: publishedAt, type: date }
+          - { name: isPinned, type: boolean }
+          - { name: status, type: select, options: { values: [draft, published, archived] } }
+        view:
+          primary: title
+          fields: [title, category, publishedAt, status]
+          search: [title, summary]
+
+      - name: resources
+        label: Learning resources
+        type: file
+        path: content/resources/resources.json
+        format: json
+        list: true
+        fields:
+          - { name: id, type: string, required: true }
+          - { name: slug, type: string, required: true }
+          - { name: title, type: string, required: true }
+          - { name: description, type: text }
+          - { name: categoryId, type: string }
+          - { name: type, type: select, options: { values: [file, link, video, doc] } }
+          - { name: url, type: string }
+          - name: file
+            type: object
+            fields:
+              - { name: url, type: file, options: { media: documents, path: resources } }
+              - { name: name, type: string }
+              - { name: sizeBytes, type: number }
+              - { name: mime, type: string }
+          - { name: techAreaIds, type: string, list: true }
+          - { name: status, type: select, options: { values: [draft, published, archived] } }
+
+      - name: research-initiatives
+        label: Research initiatives
+        type: file
+        path: content/research/initiatives.json
+        format: json
+        list: true
+        fields:
+          - { name: id, type: string, required: true }
+          - { name: slug, type: string, required: true }
+          - { name: title, type: string, required: true }
+          - { name: summary, type: text }
+          - { name: description, type: rich-text }
+          - { name: status, type: select, options: { values: [draft, published, archived] } }
+
+      - name: publications
+        label: Publications
+        type: file
+        path: content/research/publications.json
+        format: json
+        list: true
+        fields:
+          - { name: title, type: string, required: true }
+          - { name: authors, type: string, list: true }
+          - { name: year, type: number }
+          - { name: url, type: string }
+          - name: file
+            type: object
+            fields:
+              - { name: url, type: file, options: { media: documents, path: resources } }
+              - { name: alt, type: string }
+
+  - name: applications
+    label: Membership applications
+    type: file
+    path: content/applications/settings.json
+    format: json
+    fields:
+      - { name: enabled, type: boolean }
+      - { name: provider, type: select, options: { values: [none, google-forms, external] } }
+      - { name: formUrl, type: string }
+      - { name: closedMessage, type: text }
+
+  - name: resources-guide
+    label: Resource publishing guide
+    type: file
+    path: content/resources/getting-started.md
+    format: raw
+
+settings:
+  content:
+    merge: true
+
+actions:
+  - name: rebuild-site
+    label: Rebuild static website
+    workflow: deploy.yml
+    ref: current
+    confirm:
+      title: Rebuild the website?
+      message: This starts the GitHub Pages build for the branch currently open in Pages CMS.
+      button: Rebuild

@@ -1,165 +1,124 @@
-# SES Official Website
+# SES Official Website · Static Git CMS Edition
 
-Official website for the Software Engineering Society (SES), FAST-NUCES Islamabad.
+This branch is an alternative deployment architecture for the existing SES frontend. It keeps the Next.js/React design, uses JSON files in Git as the content database, Pages CMS as the editing interface, and GitHub Actions + GitHub Pages for static hosting.
 
-The site presents society information, departments, team members, events, projects, research, mentors and resources. Version 2 introduces the Cloudflare data and media foundation while preserving the Version 1 interface.
+## Architecture
 
-## Stack
-
-- Next.js App Router with Vinext and Vite
-- React 19 and TypeScript
-- Tailwind CSS 4
-- Motion for React and Lucide React
-- Cloudflare Workers
-- Cloudflare D1 for structured content and submissions
-- Cloudflare R2 for images and downloadable media
-- Cloudflare KV for the Vinext data cache
-
-## Requirements
-
-- Node.js 20.9 or newer
-- npm
-- Cloudflare account with the SES D1 database and R2 bucket configured
-
-## Local development
-
-Install dependencies:
-
-```bash
-npm install
+```text
+Pages CMS (hosted editor)
+        │ commits JSON and media to GitHub
+        ▼
+GitHub repository
+  ├── content/       editable JSON content
+  ├── public/images/ CMS-uploaded images
+  └── src/           frontend and content adapters
+        │ push / pull request
+        ▼
+GitHub Actions
+  ├── validate JSON and references
+  ├── typecheck
+  └── Next.js static export
+        │
+        ▼
+GitHub Pages (HTML, CSS, JS, static assets)
 ```
 
-Generate Cloudflare binding types and type-check:
+There is no D1, R2 upload API, admin backend, or server runtime in this branch. Pages CMS writes edits to GitHub. The site rebuilds after commits. GitHub repository permissions and Pages CMS collaborator access control who can edit content.
+
+## Local testing
+
+Requirements: Node.js 22 (Node.js 20.9+ is the minimum required by this project) and npm.
+
+```bash
+cp .env.example .env.local
+npm ci
+npm run validate:content
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+Test the production static export locally:
 
 ```bash
 npm run typecheck
+npm run build
+npx serve out
 ```
 
-Run the Vinext development server:
+The static export is generated in `out/`. The dev server and local build use an empty base path. On GitHub Pages, the workflow derives a project-site base path from the repository name.
 
-```bash
-npm run dev:vinext
-```
+## Pages CMS setup
 
-Open <http://localhost:3001>. On the Team page, card placements use a new asymmetric default layout; saved positions from the earlier layout are intentionally ignored. The homepage featured-card progress and cycle interval is 3 seconds.
+1. Push this branch to GitHub as `static-cms` (or edit `.github/workflows/deploy.yml` if you choose another deployment branch name).
+2. Open [Pages CMS](https://app.pagescms.org/) and sign in with GitHub.
+3. Install the Pages CMS GitHub App on the SES repository.
+4. Select the repository and the `static-cms` branch.
+5. Pages CMS reads the root `.pages.yml`. The sidebar is grouped into Site settings, Homepage, People and organization, Public content, Membership applications, and Resource publishing guide.
+6. Edit records, upload new images through the Website images media source, and save. Changes are committed to GitHub.
+7. A push to `static-cms` triggers the static build and GitHub Pages deployment workflow.
 
-Build and preview the production bundle:
+Pages CMS docs: https://pagescms.org/docs/ . The `.pages.yml` is the repository's CMS schema; content remains in the GitHub repository.
 
-```bash
-npm run build:vinext
-npm run start:vinext
-```
-
-The `next` scripts remain available for compatibility, but the Cloudflare development and production path uses the `*:vinext` scripts.
-
-## Cloudflare resources
-
-The Worker bindings are defined in `cloudflare.config.ts`:
-
-| Binding | Resource | Purpose |
-| --- | --- | --- |
-| `DB` | `ses-official-db` | Structured site content, media metadata, submissions and storage reservations |
-| `MEDIA` | `ses-official-media` | Private R2 object storage for public site media |
-| `VINEXT_KV_CACHE` | Cloudflare KV | Vinext data cache |
-| `ASSETS` | Worker assets | Built static assets |
-
-The D1 migrations are ordered and version-controlled in `migrations/`. The initial content schema is `0001_initial_ses_content_schema.sql`. `0002_media_storage_guardrails.sql` adds storage accounting and atomic upload reservations. `0003_seed_v1_media.sql` registers the Version 1 media objects after they have been uploaded to R2.
-
-The Version 1 media seed migration must be applied only after its corresponding R2 objects exist. The safe local sequence is:
-
-```bash
-npm run media:upload:local
-npx cf d1 migrations apply db493d58-f656-4b8e-b776-edd9e5f4b1ed --local
-```
-
-The remote sequence is:
-
-```bash
-npx --yes wrangler@4 login
-npm run media:upload:remote -- --confirm
-npx cf d1 migrations apply db493d58-f656-4b8e-b776-edd9e5f4b1ed
-```
-
-The current `/api/health` endpoint verifies the Worker-to-D1 connection. The other public content endpoints and the admin portal are future Version 2 tasks. The existing public pages still use the local mock content until those endpoints are implemented and the data is migrated.
-
-## R2 media
-
-The R2 bucket is private. The Worker serves only the approved public media key prefixes through `/media/[...key]`; the bucket itself is not exposed through `r2.dev`. `next.config.ts` disables the Next image optimizer so browser requests go directly to the Worker media route.
-
-The repository does not contain the site's photo library. The local `public/` migration staging folder is intentionally excluded and ignored by Git. The R2 manifest records the 37 Version 1 media objects that were migrated (12,400,382 bytes in total). The corresponding production `media_assets` records and storage-accounting state were seeded after all 37 remote uploads succeeded. Duplicate portraits, unused event photos, old `public/team/` copies and the unused Canva ZIP were excluded.
-
-The bulk uploader is a one-time migration utility. It expects the original source images under `public/`; those files must be restored from a separate backup before reusing it. The final source archive intentionally does not package those files.
-
-Local D1 migrations (through `cf`), local R2 objects (through Wrangler) and the Vite development Worker share `.cloudflare/state/v3`. The standard development command uses the local R2 simulation:
-
-```bash
-npm run dev:vinext
-```
-
-To run the Worker locally while reading the production R2 bucket (read operations only), use the dedicated mode:
-
-```bash
-npm run dev:vinext -- --mode remote-media
-```
-
-This mode keeps D1 and KV locally simulated and makes only the R2 binding remote. Remote object reads consume the account's R2 Class B allowance. Do not use this mode for upload tests.
-
-The one-time uploader uses Wrangler and requires `npx --yes wrangler@4 login` for remote writes (separate from `cf auth login`). Its remote command requires an explicit `--confirm` flag. It checks the media manifest and source file sizes, refuses a batch over 8 GB, and reads one object back after uploading. It does not delete source files. The original media staging files are not included in this repository or this source archive.
-
-## Storage safety rules
-
-The D1 storage guard records committed media bytes and in-flight upload reservations. Production is currently seeded with 12,400,382 committed bytes and zero reserved bytes. The application thresholds are:
-
-- 5 GB committed plus reserved: warning state.
-- 8 GB committed plus reserved: reject new upload reservations.
-
-`src/lib/media/storage.ts` contains the atomic reservation, completion and release helpers. They are database primitives, not a complete upload API: the admin authentication, upload endpoint, notification delivery and UI enforcement are not implemented yet. Any future admin upload endpoint must call these helpers before writing to R2.
-
-These application controls apply only to uploads routed through the future Worker API. They do not prevent direct writes through the Cloudflare Dashboard, Wrangler or other tools. Keep the R2 bucket dedicated to SES and monitor account usage in Cloudflare's R2 Metrics and billing dashboard.
-
-## Source structure
+## Content organization
 
 ```text
-src/
-├── app/                    # App Router pages and API/media route handlers
-├── components/             # Layout, UI, motion and page sections
-├── config/                 # Site-wide configuration
-├── content/mock/           # Version 1 fallback content
-├── lib/api/                # API client
-├── lib/data/               # Data access and derived summaries
-├── lib/media/              # R2 storage quota and reservation helpers
-├── styles/                 # Global CSS and design tokens
-└── types/                  # Shared TypeScript contracts
+content/
+├── config/
+│   ├── site.json
+│   ├── home.json
+│   └── stats.json
+├── members/members.json
+├── teams/
+│   ├── teams.json
+│   └── assignments/
+│       ├── 2026-2027.json
+│       └── 2027-2028.json
+├── tenures/tenures.json
+├── mentors/mentors.json
+├── events/events.json
+├── projects/projects.json
+├── announcements/announcements.json
+├── research/
+│   ├── initiatives.json
+│   └── publications.json
+├── resources/
+│   ├── resources.json
+│   └── getting-started.md
+└── applications/settings.json
 
-migrations/                 # Versioned D1 schema and seed migrations
-scripts/                    # Controlled R2 media migration tooling
+public/
+├── images/       # Pages CMS image uploads
+└── documents/    # Pages CMS document uploads
 ```
 
-## Git hygiene
+Collections are JSON arrays, which Pages CMS can edit using structured list fields. Team/department definitions are separate from annual member assignments. `tenures.json` identifies the current term; exactly one record must have `isCurrent: true`.
 
-Generated output, dependencies, local Cloudflare state, credentials, screenshots, design/reference planning documents and the local `public/` media staging directory are ignored. Keep application source, lockfiles, SQL migrations, API contract and this README in Git.
+## Media note
 
-After R2 media has been uploaded and the local site verified, untrack previously committed generated files and media without deleting the local copies:
+The source archive supplied for this static branch did not contain the original image binaries; they had already been moved to the existing Cloudflare R2 bucket. Existing `/media/v1/...` references are therefore resolved against `NEXT_PUBLIC_LEGACY_MEDIA_ORIGIN` (default: the existing SES Worker media route). New Pages CMS uploads are stored in this repository under `public/images/` and work as static GitHub Pages assets. The website HTML, CSS, JavaScript, content JSON, and new uploads are static; existing legacy photos continue to load from the pre-existing public media origin until you migrate those binaries.
+
+For a fully self-contained static media library, copy the legacy images into `public/media/v1/` and switch `src/lib/media/url.ts` to serve `/media/...` locally. Do not delete or disable the old media Worker until that migration has been verified.
+
+## Membership applications and contact forms
+
+GitHub Pages cannot receive or securely store form submissions. The join page remains a clearly labelled frontend preview unless `content/applications/settings.json` is configured with an external form URL. This CMS manages the form link and page state, not applicants or private submissions. A separate serverless form service/backend is required for private application records, rate limiting, spam protection, and reviewer workflows.
+
+## Deployment settings
+
+The workflow automatically configures a project-site base path and canonical URL. For a custom domain, add these GitHub Actions repository variables:
+
+- `NEXT_PUBLIC_CUSTOM_DOMAIN` = `true`
+- `NEXT_PUBLIC_SITE_URL` = your custom HTTPS domain
+
+The workflow then builds with an empty base path. For a repository deployed at its project URL, leave these variables unset. `NEXT_PUBLIC_BASE_PATH` can be set explicitly when using a non-default path. GitHub Pages must be enabled with **GitHub Actions** as the build and deployment source.
+
+## Validation
 
 ```bash
-git rm -r --cached --ignore-unmatch node_modules .next .next-dev out dist build .vinext .vite .turbo .vercel .cache coverage test-results playwright-report .cloudflare .wrangler public docs/reference docs/DESIGN.md docs/REQUIREMENTS.md
-
-git rm --cached --ignore-unmatch next-env.d.ts tsconfig.tsbuildinfo
+npm run validate:content
+npm run typecheck
+npm run build
 ```
 
-Then review and stage the cleanup:
-
-```bash
-git add -A
-git status --short
-```
-
-The ignore rules prevent these paths from being re-added by a later `git add -A`. `git rm --cached` removes tracked copies from the next commit but leaves the local files in place. Once the R2 upload and tests have passed, delete the local media staging files if desired:
-
-```bash
-rm -rf public
-```
-
-Review `git status --short` before committing. Do not push until the local media route, page images and production build have been tested.
-
-Feel free to reach out to ik-awais
+The content validator checks unique IDs/slugs, valid member/team references, tenure selection, and site settings before the build.

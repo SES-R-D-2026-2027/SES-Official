@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { ErrorState } from "@/components/sections/shared/ErrorState";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { siteConfig } from "@/config/site";
+import { withBasePath } from "@/lib/paths";
 import { fontVariables } from "@/styles/fonts";
 import "@/styles/globals.css";
 
@@ -45,7 +46,7 @@ export default function GlobalError({
                 </Button>
                 {/* Plain <a> on purpose: a full reload resets whatever broke the layout. */}
                 {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-                <a href="/" className={buttonVariants({ variant: "ghost" })}>
+                <a href={withBasePath("/")} className={buttonVariants({ variant: "ghost" })}>
                   Back to home
                 </a>
               </>

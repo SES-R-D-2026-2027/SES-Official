@@ -46,7 +46,7 @@ export default function JoinPage() {
                   What happens next?
                 </div>
                 <p className="mt-3 text-sm leading-relaxed">
-                  The form is currently a visual prototype. Once the Google Forms or backend connection is ready, this page can submit applications to the team.
+                  Application availability and the external form link are managed through Pages CMS. Responses are collected by the configured form provider, not by this static website.
                 </p>
                 <p className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">
                   Questions? Email SES

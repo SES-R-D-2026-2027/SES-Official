@@ -4,6 +4,7 @@ import { OfficersGrid } from "@/components/sections/team/OfficersGrid";
 import { TeamHero } from "@/components/sections/team/TeamHero";
 import { TeamStats } from "@/components/sections/team/TeamStats";
 import { getTeamOverview } from "@/lib/data/team";
+import { getCurrentTenure } from "@/lib/data/store";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -13,16 +14,15 @@ export const metadata = buildMetadata({
   path: "/team",
 });
 
-const term = "2026–27 term";
-
 export default async function TeamPage() {
+  const term = getCurrentTenure().label;
   const { officers, officerCount, departments } = await getTeamOverview();
   const leads = departments.reduce((sum, { members }) => sum + members.length, 0);
 
   return (
     <>
       <TeamHero
-        term={term}
+        term={`${term} term`}
         officers={officers}
         officerCount={officerCount}
         departments={departments.map(({ department }) => department)}

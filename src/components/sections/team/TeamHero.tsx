@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PlayfulPhysicsField } from "@/components/motion/PlayfulPhysicsField";
 import { Container } from "@/components/ui/Container";
 import { Underline } from "@/components/ui/Doodle";
@@ -50,7 +51,7 @@ export function TeamHero({ term, officers, officerCount, departments }: TeamHero
                 <ul className="flex flex-wrap gap-2">
                   {departments.map((department) => (
                     <li key={department.id}>
-                      <a
+                      <Link
                         href={`/departments/${department.slug}`}
                         className={cn(
                           "inline-flex items-center rounded-brutal-sm border-brutal px-2.5 py-1 text-sm font-semibold shadow-brutal focus-ring hover:-translate-y-0.5",
@@ -58,7 +59,7 @@ export function TeamHero({ term, officers, officerCount, departments }: TeamHero
                         )}
                       >
                         {department.name}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

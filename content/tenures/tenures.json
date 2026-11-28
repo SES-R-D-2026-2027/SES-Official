@@ -1,0 +1,14 @@
+[
+  {
+    "id": "2026-2027",
+    "label": "2026–2027",
+    "isCurrent": true,
+    "status": "current"
+  },
+  {
+    "id": "2027-2028",
+    "label": "2027–2028",
+    "isCurrent": false,
+    "status": "upcoming"
+  }
+]

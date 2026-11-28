@@ -1,0 +1,119 @@
+{
+  "name": "Software Engineering Society",
+  "shortName": "SES",
+  "tagline": "Build cool things. Meet great people.",
+  "description": "The Software Engineering Society at FAST-NUCES Islamabad promotes technical learning, innovation, and collaboration through workshops, events, and projects. It provides students with opportunities to develop their skills, explore new ideas, and contribute to a thriving software engineering community.",
+  "url": "https://ses-r-d-2026-2027.github.io/SES-Official",
+  "version": "v0.1",
+  "theme": "neo",
+  "timeZone": "Asia/Karachi",
+  "headerNote": "student run!",
+  "nav": [
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Events",
+      "href": "/events"
+    },
+    {
+      "label": "Projects",
+      "href": "/projects"
+    },
+    {
+      "label": "Mentors",
+      "href": "/mentors"
+    },
+    {
+      "label": "Team",
+      "href": "/team"
+    },
+    {
+      "label": "Research",
+      "href": "/research"
+    },
+    {
+      "label": "Resources",
+      "href": "/resources"
+    }
+  ],
+  "cta": {
+    "label": "Join now",
+    "href": "/join"
+  },
+  "footer": [
+    {
+      "title": "Explore",
+      "color": "yellow",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about"
+        },
+        {
+          "label": "Events",
+          "href": "/events"
+        },
+        {
+          "label": "Research",
+          "href": "/research"
+        },
+        {
+          "label": "Resources",
+          "href": "/resources"
+        }
+      ]
+    },
+    {
+      "title": "Learn",
+      "color": "mint",
+      "links": [
+        {
+          "label": "Projects",
+          "href": "/projects"
+        },
+        {
+          "label": "Mentors",
+          "href": "/mentors"
+        }
+      ]
+    },
+    {
+      "title": "Connect",
+      "color": "lilac",
+      "links": [
+        {
+          "label": "Team",
+          "href": "/team"
+        },
+        {
+          "label": "Join us",
+          "href": "/join"
+        }
+      ]
+    }
+  ],
+  "socials": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/SES-R-D-2026-2027",
+      "icon": "github"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/ses.isb/",
+      "icon": "instagram"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/nuses/",
+      "icon": "linkedin"
+    }
+  ],
+  "contact": {
+    "email": "ses.isb@nu.edu.pk",
+    "address": "FAST NUCES, Islamabad"
+  },
+  "legacyMediaOrigin": "https://ses-official.fastnuces.workers.dev"
+}

@@ -1,0 +1,81 @@
+name: Build and deploy SES static site
+
+on:
+  push:
+    branches: [main, static-cms]
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS action context payload
+        required: true
+        type: string
+        default: '{"source":"manual"}' 
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Configure Pages base path and canonical URL
+        shell: bash
+        env:
+          CUSTOM_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
+          CUSTOM_DOMAIN: ${{ vars.NEXT_PUBLIC_CUSTOM_DOMAIN }}
+          CUSTOM_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+        run: |
+          REPOSITORY_NAME="${GITHUB_REPOSITORY#*/}"
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          if [ "$CUSTOM_DOMAIN" = "true" ]; then
+            echo "NEXT_PUBLIC_BASE_PATH=" >> "$GITHUB_ENV"
+          elif [ -n "$CUSTOM_BASE_PATH" ]; then
+            echo "NEXT_PUBLIC_BASE_PATH=$CUSTOM_BASE_PATH" >> "$GITHUB_ENV"
+          else
+            echo "NEXT_PUBLIC_BASE_PATH=/$REPOSITORY_NAME" >> "$GITHUB_ENV"
+          fi
+          if [ -n "$CUSTOM_SITE_URL" ]; then
+            echo "NEXT_PUBLIC_SITE_URL=$CUSTOM_SITE_URL" >> "$GITHUB_ENV"
+          else
+            echo "NEXT_PUBLIC_SITE_URL=https://$OWNER.github.io/$REPOSITORY_NAME" >> "$GITHUB_ENV"
+          fi
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate content
+        run: npm run validate:content
+      - name: Type-check
+        run: npm run typecheck
+      - name: Build static export
+        run: npm run build
+      - name: Prepare GitHub Pages artifact
+        run: touch out/.nojekyll
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -2,6 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import Image from "next/image";
 import type { TileColor } from "@/types/content";
 import { cn } from "@/lib/utils";
+import { mediaUrl } from "@/lib/media/url";
 import { tileColor } from "./variants";
 
 const avatarVariants = cva(
@@ -72,7 +73,7 @@ export function Avatar({
     <span className={cn(avatarVariants({ size }), tileColor({ color }), className)}>
       {src ? (
         <Image
-          src={src}
+          src={mediaUrl(src) ?? src}
           alt={alt ?? name}
           fill
           sizes={imageSizes[sizeKey]}
