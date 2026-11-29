@@ -56,7 +56,7 @@ export default async function AboutPage() {
       <Section divider>
         <Container className="grid gap-10 lg:grid-cols-[1fr_1fr]">
           <div>
-            <SectionHeading title="How we work" description="Nine functional teams contribute to the planning, communication, delivery and documentation behind society activities." />
+            <SectionHeading title="How we work" description="Twelve functional teams contribute to event planning, creative work, communication, logistics, technical learning and society operations." />
             <Link href="/team" className="mt-5 inline-flex items-center gap-2 font-semibold text-link underline-offset-4 hover:underline">Meet the team <ArrowUpRight className="size-4" /></Link>
           </div>
           <div className="grid grid-cols-2 gap-3">

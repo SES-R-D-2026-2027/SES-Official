@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, FolderKanban, GraduationCap, Info, LibraryBig, Menu, Microscope, Users, X } from "lucide-react";
+import { CalendarDays, FolderKanban, GraduationCap, Info, LibraryBig, Menu, Users, X } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
@@ -21,7 +21,6 @@ const navIcons = {
   "/projects": FolderKanban,
   "/mentors": GraduationCap,
   "/team": Users,
-  "/research": Microscope,
   "/resources": LibraryBig,
 } as const;
 
@@ -132,7 +131,12 @@ export function MobileMenu() {
                               <Icon aria-hidden="true" className="block size-5" strokeWidth={1.8} />
                             </span>
                           )}
-                          <span>{link.label}</span>
+                          {link.href === "/research" ? (
+                            <span className="flex flex-col items-center text-center leading-tight">
+                              <span>Research &amp;</span>
+                              <span>Development</span>
+                            </span>
+                          ) : <span>{link.label}</span>}
                         </Link>
                       </m.li>
                     );

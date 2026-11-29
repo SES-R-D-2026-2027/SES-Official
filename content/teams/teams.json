@@ -1,147 +1,206 @@
 [
   {
-    "id": "dep-info",
-    "slug": "info-coordination",
+    "id": "dep-events",
+    "slug": "event-planning",
     "status": "published",
-    "createdAt": "2026-09-01T00:00:00.000Z",
-    "updatedAt": "2026-09-01T00:00:00.000Z",
-    "name": "Info & Coordination",
-    "shortDescription": "Keeps every team in sync and the information flowing.",
-    "description": "Responsible for managing records, handling official correspondence, and coordinating information to ensure organized and efficient society operations.",
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "name": "Event Planning",
+    "shortDescription": "Plans SES events from concept through execution.",
+    "description": "Coordinates event concepts, schedules and planning with the other teams.",
     "responsibilities": [
-      "Maintains records, documentation, and official correspondence.",
-      "Coordinates information and tracks tasks."
+      "Develops event concepts and plans.",
+      "Coordinates schedules and planning requirements.",
+      "Works with relevant teams to prepare event activities."
     ],
     "color": "sky",
     "order": 1
   },
   {
-    "id": "dep-ops",
-    "slug": "operations",
+    "id": "dep-decor",
+    "slug": "decor",
     "status": "published",
-    "createdAt": "2026-09-01T00:00:00.000Z",
-    "updatedAt": "2026-09-01T00:00:00.000Z",
-    "name": "Operations",
-    "shortDescription": "Runs the day-to-day work behind every event and project.",
-    "description": "Handles event logistics and on-ground arrangements to ensure smooth execution.",
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "name": "Decor",
+    "shortDescription": "Creates the visual setup and atmosphere for SES activities.",
+    "description": "Plans and prepares event decoration, venue styling and on-site visual arrangements.",
     "responsibilities": [
-      "Assists with event setup and arrangements.",
-      "Handles on-ground operations."
+      "Plans event decoration and visual themes.",
+      "Prepares and arranges venue décor and materials.",
+      "Coordinates setup and teardown requirements."
     ],
-    "color": "yellow",
+    "color": "lilac",
     "order": 2
   },
   {
-    "id": "dep-security",
-    "slug": "security",
+    "id": "dep-coverage",
+    "slug": "event-coverage-video-editing",
     "status": "published",
-    "createdAt": "2026-09-01T00:00:00.000Z",
-    "updatedAt": "2026-09-01T00:00:00.000Z",
-    "name": "Security",
-    "shortDescription": "Looks after safety and order at society events.",
-    "description": "Responsible for managing access control and maintaining order during society activities.",
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "name": "Event Coverage & Video Editing",
+    "shortDescription": "Documents SES activities through photography, video and edited coverage.",
+    "description": "Captures event moments and produces video content for society documentation and communication.",
     "responsibilities": [
-      "Manages event access and crowd control.",
-      "Ensures order during events."
+      "Photographs and records SES activities.",
+      "Edits videos and prepares event coverage.",
+      "Organizes visual coverage for publication."
     ],
-    "color": "coral",
+    "color": "sky",
     "order": 3
   },
   {
-    "id": "dep-dev",
-    "slug": "research-development",
+    "id": "dep-graphics",
+    "slug": "graphics",
     "status": "published",
-    "createdAt": "2026-09-01T00:00:00.000Z",
-    "updatedAt": "2026-09-01T00:00:00.000Z",
-    "name": "Research & Development",
-    "shortDescription": "Explores technical ideas, develops practical solutions and supports student learning.",
-    "description": "Supports student-led technical learning, explores software engineering topics, and develops practical prototypes and solutions.",
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "name": "Graphics",
+    "shortDescription": "Creates the visual assets used across SES communications and activities.",
+    "description": "Designs graphics, posters and other visual materials for the society.",
     "responsibilities": [
-      "Plans and supports technical workshops and learning sessions.",
-      "Explores software engineering topics and evaluates practical approaches.",
-      "Develops prototypes, documents findings, and supports society projects."
-    ],
-    "color": "mint",
-    "order": 4
-  },
-  {
-    "id": "dep-media",
-    "slug": "media-graphics",
-    "status": "published",
-    "createdAt": "2026-09-01T00:00:00.000Z",
-    "updatedAt": "2026-09-01T00:00:00.000Z",
-    "name": "Media & Graphics",
-    "shortDescription": "Designs the posters, photos and videos you see from SES.",
-    "description": "Responsible for content creation and managing the society's social media platforms.",
-    "responsibilities": [
-      "Records and edits reels and visual content.",
-      "Creates graphics and manages social media."
+      "Designs event posters and promotional graphics.",
+      "Maintains consistent visual communication.",
+      "Prepares digital assets for SES channels."
     ],
     "color": "lilac",
-    "order": 5
+    "order": 4
   },
   {
     "id": "dep-pr",
     "slug": "pr-marketing",
     "status": "published",
-    "createdAt": "2026-09-01T00:00:00.000Z",
-    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
     "name": "PR & Marketing",
-    "shortDescription": "Spreads the word about SES on campus and online.",
-    "description": "Responsible for managing external communications, promoting society events, and building partnerships to enhance the society's outreach and visibility.",
+    "shortDescription": "Communicates SES activities and builds connections with the wider community.",
+    "description": "Manages outreach, promotion, public relations and external communication.",
     "responsibilities": [
-      "Promotes society events and initiatives.",
-      "Manages public relations and outreach."
+      "Promotes SES events and initiatives.",
+      "Coordinates public relations and outreach.",
+      "Supports partnerships and communication campaigns."
     ],
     "color": "blue",
+    "order": 5
+  },
+  {
+    "id": "dep-info",
+    "slug": "information-coordination",
+    "status": "published",
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "name": "Information & Coordination",
+    "shortDescription": "Keeps society information, records and internal coordination organized.",
+    "description": "Maintains records and supports the flow of information between teams.",
+    "responsibilities": [
+      "Maintains records and documentation.",
+      "Coordinates internal information and updates.",
+      "Supports official correspondence and team coordination."
+    ],
+    "color": "sky",
     "order": 6
   },
   {
     "id": "dep-finance",
     "slug": "finance-sponsorship",
     "status": "published",
-    "createdAt": "2026-09-01T00:00:00.000Z",
-    "updatedAt": "2026-09-01T00:00:00.000Z",
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
     "name": "Finance & Sponsorship",
-    "shortDescription": "Manages the budget and works with sponsors.",
-    "description": "Responsible for managing the society's budget and coordinating sponsorships.",
+    "shortDescription": "Coordinates financial planning and sponsorship activities.",
+    "description": "Manages financial records, budgets and sponsor communication.",
     "responsibilities": [
-      "Manages budgets and tracks expenses.",
-      "Secures and coordinates sponsorships."
+      "Tracks budgets and expenses.",
+      "Coordinates sponsorship outreach and communication.",
+      "Maintains financial documentation."
     ],
     "color": "yellow",
     "order": 7
   },
   {
-    "id": "dep-events",
-    "slug": "event-planning",
+    "id": "dep-security",
+    "slug": "security",
     "status": "published",
-    "createdAt": "2026-09-01T00:00:00.000Z",
-    "updatedAt": "2026-09-01T00:00:00.000Z",
-    "name": "Event Planning",
-    "shortDescription": "Plans workshops, talks and hackathons from idea to day-of.",
-    "description": "Develops event themes, brainstorms ideas, and plans decor and overall event concepts.",
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "name": "Security",
+    "shortDescription": "Supports safe, orderly execution of SES events and activities.",
+    "description": "Coordinates event access, safety and order during society activities.",
     "responsibilities": [
-      "Brainstorms event ideas and themes.",
-      "Plans event concepts and decor."
+      "Coordinates access and entry arrangements.",
+      "Supports crowd management and event safety.",
+      "Maintains order during SES activities."
     ],
-    "color": "sky",
+    "color": "coral",
     "order": 8
   },
   {
-    "id": "dep-logistics",
-    "slug": "logistics-decor",
+    "id": "dep-ops",
+    "slug": "operations",
     "status": "published",
-    "createdAt": "2026-09-01T00:00:00.000Z",
-    "updatedAt": "2026-09-01T00:00:00.000Z",
-    "name": "Logistics & Decor",
-    "shortDescription": "Handles venues, supplies and making every space look the part.",
-    "description": "Manages event supplies, decor materials, and equipment to ensure all necessary resources are available and organized.",
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "name": "Operations",
+    "shortDescription": "Coordinates practical execution and on-ground delivery of society activities.",
+    "description": "Supports the day-to-day operation and execution of SES events and initiatives.",
     "responsibilities": [
-      "Arranges event supplies, equipment, and materials.",
-      "Tracks resources and manages décor items."
+      "Coordinates on-ground event execution.",
+      "Supports operational planning and task coordination.",
+      "Works with teams to resolve event-day requirements."
+    ],
+    "color": "yellow",
+    "order": 9
+  },
+  {
+    "id": "dep-workshop",
+    "slug": "workshop",
+    "status": "published",
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "name": "Workshop",
+    "shortDescription": "Plans and supports workshops and practical learning sessions.",
+    "description": "Coordinates workshop planning, preparation and delivery for SES members and participants.",
+    "responsibilities": [
+      "Plans workshop topics and session formats.",
+      "Coordinates speakers, materials and session requirements.",
+      "Supports workshop delivery and follow-up."
     ],
     "color": "mint",
-    "order": 9
+    "order": 10
+  },
+  {
+    "id": "dep-logistics",
+    "slug": "logistics",
+    "status": "published",
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "name": "Logistics",
+    "shortDescription": "Coordinates venues, equipment, supplies and event resources.",
+    "description": "Ensures required materials, equipment and arrangements are available when needed.",
+    "responsibilities": [
+      "Coordinates venues and equipment.",
+      "Arranges supplies and event materials.",
+      "Tracks resource requirements and movement."
+    ],
+    "color": "mint",
+    "order": 11
+  },
+  {
+    "id": "dep-dev",
+    "slug": "research-development",
+    "status": "published",
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "name": "Research & Development",
+    "shortDescription": "Explores technical ideas and develops practical solutions through structured learning and experimentation.",
+    "description": "Supports student-led technical learning, research exploration, prototyping and software development.",
+    "responsibilities": [
+      "Plans technical learning and research activities.",
+      "Explores software engineering topics and practical approaches.",
+      "Develops prototypes and documents findings."
+    ],
+    "color": "mint",
+    "order": 12
   }
 ]

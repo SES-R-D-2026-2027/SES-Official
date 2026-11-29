@@ -46,7 +46,7 @@ export default function JoinPage() {
                   What happens next?
                 </div>
                 <p className="mt-3 text-sm leading-relaxed">
-                  Application availability and the external form link are managed through Pages CMS. Responses are collected by the configured form provider, not by this static website.
+                  Applications are reviewed privately by the SES team. Selected candidates may be added to the public team directory; roll numbers and other applicant records are never published.
                 </p>
                 <p className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">
                   Questions? Email SES

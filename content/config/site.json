@@ -4,7 +4,7 @@
   "tagline": "Build cool things. Meet great people.",
   "description": "The Software Engineering Society at FAST-NUCES Islamabad promotes technical learning, innovation, and collaboration through workshops, events, and projects. It provides students with opportunities to develop their skills, explore new ideas, and contribute to a thriving software engineering community.",
   "url": "https://ses-r-d-2026-2027.github.io/SES-Official",
-  "version": "v0.1",
+  "version": "v1.3.0",
   "theme": "neo",
   "timeZone": "Asia/Karachi",
   "headerNote": "student run!",
@@ -30,7 +30,7 @@
       "href": "/team"
     },
     {
-      "label": "Research",
+      "label": "Research & Development",
       "href": "/research"
     },
     {
@@ -56,7 +56,7 @@
           "href": "/events"
         },
         {
-          "label": "Research",
+          "label": "Research & Development",
           "href": "/research"
         },
         {

@@ -1,15 +1,15 @@
 {
   "items": [
     {
-      "value": 9,
+      "value": 12,
       "label": "Functional teams",
-      "description": "Nine teams support society planning, delivery and communication.",
+      "description": "Twelve teams support society planning, delivery, communication and technical learning.",
       "color": "yellow"
     },
     {
-      "value": 17,
+      "value": 125,
       "label": "Total officers",
-      "description": "Every person in the published officer directory counts, regardless of title.",
+      "description": "Includes the executive council and all distinct published team members.",
       "color": "mint"
     },
     {

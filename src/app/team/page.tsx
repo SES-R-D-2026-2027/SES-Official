@@ -17,7 +17,7 @@ export const metadata = buildMetadata({
 export default async function TeamPage() {
   const term = getCurrentTenure().label;
   const { officers, officerCount, departments } = await getTeamOverview();
-  const leads = departments.reduce((sum, { members }) => sum + members.length, 0);
+  const leads = departments.reduce((sum, { members }) => sum + members.filter((member) => member.role === "head").length, 0);
 
   return (
     <>
@@ -31,7 +31,7 @@ export default async function TeamPage() {
         items={[
           { value: officerCount, label: "Officers", color: "yellow", note: "All listed role holders" },
           { value: departments.length, label: "Teams", color: "mint" },
-          { value: leads, label: "Leads & co-leads", color: "lilac" },
+          { value: leads, label: "Heads & vice-heads", color: "lilac" },
           { value: 100, suffix: "%", label: "Student-run", color: "coral", note: "always!" },
         ]}
       />

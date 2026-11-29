@@ -1,5 +1,5 @@
 import { getDepartments } from "./departments";
-import { getMembers } from "./store";
+import { getMembers, getMembersByTeamId } from "./store";
 import type { Department, TeamMember } from "@/types/content";
 
 export async function getTeam(): Promise<TeamMember[]> {
@@ -27,9 +27,7 @@ export async function getTeamOverview(): Promise<{
     officers: team.filter((member) => member.role === "leadership"),
     departments: departments.map((department) => ({
       department,
-      members: team
-        .filter((member) => member.departmentId === department.id)
-        .sort((a, b) => Number(b.id === department.headId) - Number(a.id === department.headId) || a.order - b.order),
+      members: getMembersByTeamId(department.id),
     })),
   };
 }

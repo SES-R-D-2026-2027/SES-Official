@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarDays, FolderKanban, Info, LibraryBig, Microscope, Users, GraduationCap } from "lucide-react";
+import { CalendarDays, FolderKanban, Info, LibraryBig, Users, GraduationCap } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,6 @@ const navIcons = {
   "/projects": FolderKanban,
   "/mentors": GraduationCap,
   "/team": Users,
-  "/research": Microscope,
   "/resources": LibraryBig,
 } as const;
 
@@ -34,10 +33,15 @@ export function NavList({ pathname }: { pathname?: string | null }) {
             <Link
               href={link.href}
               aria-current={active ? "page" : undefined}
-              className={cn(linkClasses)}
+              className={cn(linkClasses, link.href === "/research" && "min-h-12 leading-tight")}
             >
               {Icon && <span className="grid size-5 shrink-0 place-items-center"><Icon aria-hidden="true" className="block size-4" strokeWidth={1.8} /></span>}
-              {link.label}
+              {link.href === "/research" ? (
+                <span className="flex flex-col items-center text-center text-xs leading-[1.05]">
+                  <span>Research &amp;</span>
+                  <span>Development</span>
+                </span>
+              ) : link.label}
             </Link>
           </li>
         );

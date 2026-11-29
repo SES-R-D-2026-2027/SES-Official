@@ -1,28 +1,29 @@
 # SES content repository
 
-This folder is the content source of truth for the static website. Pages CMS edits these JSON files directly in GitHub. A change to a content file triggers a new GitHub Pages build.
+This folder is the public content source of truth for the static website. Pages CMS edits these JSON files directly in GitHub. A change to a content file triggers a new GitHub Pages build.
 
 ## Content model
 
-- `config/site.json`: global identity, navigation, footer, contact and social links.
+- `config/site.json`: global identity, navigation, footer, contact and social links, including the public release version.
 - `config/home.json`: homepage copy and section labels.
 - `config/stats.json`: homepage statistic tiles.
-- `members/members.json`: people records. Department membership is intentionally kept out of member records.
-- `teams/teams.json`: team/department definitions.
-- `teams/assignments/<tenure>.json`: member-to-team assignments for each academic term.
+- `members/members.json`: one public profile per person, including the public university email used by the team email buttons.
+- `teams/teams.json`: team definitions.
+- `teams/assignments/<tenure>.json`: member-to-team assignments; the same member may be assigned to multiple teams.
 - `tenures/tenures.json`: available terms and the one current term.
 - `events/events.json`, `projects/projects.json`, `announcements/announcements.json`: public collections.
 - `mentors/mentors.json`, `research/`, `resources/`: verified or future public records.
-- `applications/settings.json`: controls the public join-page presentation and optional external application URL. It does not store applicants.
+- `applications/settings.json`: controls the Join form's open/closed state and active recruitment cycle. It does not contain applicant data or the Apps Script endpoint.
 
 ## Editing rules
 
 1. Keep every `id` unique within its collection.
 2. Keep every `slug` unique and URL-safe (`lowercase-words-with-hyphens`).
-3. Assignments must reference existing member and team IDs.
+3. Assignments must reference existing member and team IDs; repeat a member ID in a different team assignment when needed.
 4. Exactly one tenure should have `isCurrent: true`.
 5. Only records with `status: "published"` appear on public pages.
-6. Use `/images/...` for new uploads made through Pages CMS. Existing `/media/...` images still use the legacy public Cloudflare media origin until they are migrated into this repository.
-7. Never add private applicant details, credentials, or secrets to this folder. Git history is public if the repository is public.
+6. Use `/images/...` for new uploads made through Pages CMS. Existing `/media/...` images still use the legacy public Cloudflare media origin until migrated.
+7. Public team profiles may contain a university email address, but never add roll numbers, application history, reviewer notes, private contacts or credentials to this folder. Public Git history is visible to repository readers.
+8. Applicant submissions are stored only in the private Google Spreadsheet connected through `backend/google-apps-script/Code.gs`.
 
 Run `npm run validate:content` before committing content changes.

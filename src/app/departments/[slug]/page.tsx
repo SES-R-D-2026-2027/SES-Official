@@ -1,4 +1,4 @@
-import { ArrowLeft, ClipboardList, FolderKanban, Image as ImageIcon, Sparkles } from "lucide-react";
+import { ArrowLeft, ClipboardList, FolderKanban, Image as ImageIcon, Mail, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EmptyState } from "@/components/sections/shared/EmptyState";
@@ -8,20 +8,17 @@ import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 import { Tag } from "@/components/ui/Tag";
 import { getDepartments } from "@/lib/data/departments";
-import { getTeam } from "@/lib/data/team";
-import { getCurrentTenure } from "@/lib/data/store";
+import { getMembersByTeamId, getCurrentTenure } from "@/lib/data/store";
 import { buildMetadata } from "@/lib/seo";
 
 type DepartmentPageProps = { params: Promise<{ slug: string }> };
 
 async function loadDepartment(slug: string) {
   const requestedSlug = slug === "work-development" ? "research-development" : slug;
-  const [departments, team] = await Promise.all([getDepartments(), getTeam()]);
+  const departments = await getDepartments();
   const department = departments.find((item) => item.slug === requestedSlug);
   if (!department) return null;
-  const members = team
-    .filter((member) => member.departmentId === department.id)
-    .sort((a, b) => a.order - b.order);
+  const members = getMembersByTeamId(department.id);
   return { department, members };
 }
 
@@ -79,7 +76,7 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <p className="font-display text-3xl font-bold">{leaders.length}</p>
-                  <p className="text-sm text-muted">Leads & co-leads</p>
+                  <p className="text-sm text-muted">Heads & vice-heads</p>
                 </div>
                 <div>
                   <p className="font-display text-3xl font-bold">{members.length}</p>
@@ -112,11 +109,21 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
                       color="paper"
                       size="xl"
                     />
-                    <div className="flex min-w-0 flex-col gap-1">
+                    <div className="flex min-w-0 flex-1 flex-col gap-1">
                       <h3 className="font-display text-lg font-bold">{member.name}</h3>
                       <Tag color="paper" className="self-start">{member.position}</Tag>
                       {member.bio && <p className="text-sm text-muted">{member.bio}</p>}
                     </div>
+                    {member.email && (
+                      <a
+                        href={`mailto:${member.email}`}
+                        aria-label={`Email ${member.name}`}
+                        title={`Email ${member.name}`}
+                        className="inline-flex size-10 shrink-0 items-center justify-center rounded-brutal border-brutal bg-surface text-link shadow-brutal transition-transform hover:-translate-y-0.5 focus-ring"
+                      >
+                        <Mail aria-hidden="true" className="size-5" />
+                      </a>
+                    )}
                   </Card>
                 </li>
               ))}

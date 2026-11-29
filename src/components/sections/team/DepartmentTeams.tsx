@@ -22,7 +22,7 @@ export function DepartmentTeams({ departments }: DepartmentTeamsProps) {
         <SectionHeading
           id="departments-title"
           title="Teams"
-          description="Explore all nine teams, meet their leads and co-leads, and open each team’s dedicated page."
+          description="Browse the twelve teams, meet their heads and vice-heads, and open each team’s dedicated page."
           tags={[{ label: `${departments.length} teams`, color: "mint" }]}
           note="we don't bite!"
         />
@@ -47,7 +47,7 @@ export function DepartmentTeams({ departments }: DepartmentTeamsProps) {
                   <p className="text-sm">{department.shortDescription}</p>
                 </div>
                 <ul className="flex flex-col gap-3">
-                  {members.map((member) => (
+                  {members.filter((member) => member.role === "head").map((member) => (
                     <li
                       key={member.id}
                       className="flex items-center gap-3 rounded-brutal bg-surface p-2.5 border-brutal"

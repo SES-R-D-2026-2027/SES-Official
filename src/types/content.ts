@@ -196,13 +196,13 @@ export interface ContactSubmission {
 }
 
 export interface JoinSubmission {
-  name: string;
+  fullName: string;
   email: string;
-  rollNumber?: string;
-  batch?: string;
-  interests: string[];
-  experience?: string;
-  message?: string;
+  rollNumber: string;
+  semester: string;
+  interest: string;
+  recruitmentCycle: string;
+  message: string;
 }
 
 /* ───────── API envelope ───────── */

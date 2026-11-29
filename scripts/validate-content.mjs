@@ -23,6 +23,8 @@ const projects = read("content/projects/projects.json");
 const announcements = read("content/announcements/announcements.json");
 const tenures = read("content/tenures/tenures.json");
 const site = read("content/config/site.json");
+const packageJson = read("package.json");
+const applicationSettings = read("content/applications/settings.json");
 const assignmentsByTerm = new Map();
 
 const assignmentDirectory = path.join(root, "content/teams/assignments");
@@ -39,11 +41,25 @@ for (const entry of assignmentFiles) {
     if (!members.some((member) => member.id === assignment.memberId)) fail(`${term}: unknown member ${assignment.memberId}`);
     if (!teams.some((team) => team.id === assignment.teamId)) fail(`${term}: unknown team ${assignment.teamId}`);
     if (!Number.isInteger(assignment.order) || assignment.order < 1) fail(`${term}: invalid order for ${assignment.id}`);
+    if (!["lead", "co-lead", "member"].includes(assignment.role)) fail(`${term}: invalid role for ${assignment.id}`);
+    if (assignment.isHead !== (assignment.role === "lead")) fail(`${term}: isHead must be true only for lead assignments (${assignment.id})`);
   }
+  const teamMemberPairs = assignments.map((item) => `${item.teamId}:${item.memberId}`);
+  unique(teamMemberPairs, `${term} team/member assignments`);
 }
 
 unique(members.map((item) => item.id), "Member IDs");
 unique(members.map((item) => item.slug), "Member slugs");
+const publicEmails = members.filter((item) => item.email).map((item) => String(item.email).toLowerCase());
+unique(publicEmails, "Public member emails");
+for (const member of members) {
+  if (member.email && !/^[A-Z0-9._%+-]+@isb\.nu\.edu\.pk$/i.test(member.email)) {
+    fail(`Invalid public university email for ${member.name}`);
+  }
+  if (member.rollNumber || member.rollNo || member.studentId) {
+    fail(`Private student identifier must not be stored in public member JSON (${member.id})`);
+  }
+}
 unique(teams.map((item) => item.id), "Team IDs");
 unique(teams.map((item) => item.slug), "Team slugs");
 unique(events.map((item) => item.id), "Event IDs");
@@ -64,11 +80,21 @@ for (const item of [...members, ...teams, ...events, ...projects, ...announcemen
   if (item.status && !["draft", "published", "archived"].includes(item.status)) fail(`Invalid status on ${item.id}`);
 }
 if (!site.name || !site.shortName || !site.url) fail("Site config is missing name, shortName or url");
+if (site.version !== `v${packageJson.version}`) fail(`Site version ${site.version} does not match package version ${packageJson.version}`);
+if (!applicationSettings.provider || typeof applicationSettings.enabled !== "boolean") fail("Application settings are incomplete");
+if (tenures.find((item) => item.isCurrent)?.id === "2026-2027") {
+  const currentAssignments = assignmentsByTerm.get("2026-2027") ?? [];
+  for (const team of teams.filter((item) => item.status === "published")) {
+    const teamAssignments = currentAssignments.filter((item) => item.teamId === team.id);
+    const heads = teamAssignments.filter((item) => item.role === "lead");
+    if (heads.length !== 1) fail(`Current team ${team.name} must have exactly one Head assignment`);
+  }
+}
 
 if (process.exitCode) {
   console.error("Content validation failed.");
 } else {
-  ok(`${members.length} members, ${teams.length} teams, ${(assignmentsByTerm.get(current[0].id) ?? []).length} current assignments`);
+  ok(`${members.length} public profiles, ${teams.length} teams, ${(assignmentsByTerm.get(current[0].id) ?? []).length} current assignments`);
   ok(`${events.length} events, ${projects.length} projects, ${announcements.length} announcements`);
   ok(`Current tenure: ${current[0].label}`);
   console.log("Content validation passed.");

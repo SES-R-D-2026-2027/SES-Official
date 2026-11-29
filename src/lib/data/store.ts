@@ -65,7 +65,15 @@ export function getCurrentAssignments(): TeamAssignment[] {
 }
 
 export function getMembers(): TeamMember[] {
-  const assignmentByMember = new Map(getCurrentAssignments().map((assignment) => [assignment.memberId, assignment]));
+  const assignmentByMember = new Map(
+    getCurrentAssignments().map((assignment) => [assignment.memberId, assignment]),
+  );
+  const positionByAssignment = {
+    lead: "Head",
+    "co-lead": "Vice-Head",
+    member: "Officer",
+  } as const;
+
   return members
     .filter((member) => member.status === "published")
     .map((member) => {
@@ -74,18 +82,39 @@ export function getMembers(): TeamMember[] {
         return { ...member, departmentId: assignment?.teamId };
       }
 
-      const positionByAssignment = {
-        lead: "Lead",
-        "co-lead": "Co-Lead",
-        member: "Member",
-      } as const;
-
       return {
         ...member,
         position: positionByAssignment[assignment.role],
         role: assignment.role === "member" ? "member" : "head",
         departmentId: assignment.teamId,
       };
+    });
+}
+
+/** Team-specific membership preserves students assigned to more than one team. */
+export function getMembersByTeamId(teamId: string): TeamMember[] {
+  const membersById = new Map(
+    members.filter((member) => member.status === "published").map((member) => [member.id, member]),
+  );
+  const positionByAssignment = {
+    lead: "Head",
+    "co-lead": "Vice-Head",
+    member: "Officer",
+  } as const;
+
+  return getCurrentAssignments()
+    .filter((assignment) => assignment.teamId === teamId)
+    .sort((a, b) => a.order - b.order)
+    .flatMap((assignment) => {
+      const member = membersById.get(assignment.memberId);
+      if (!member) return [];
+      return [{
+        ...member,
+        position: positionByAssignment[assignment.role],
+        role: assignment.role === "member" ? "member" : "head",
+        departmentId: teamId,
+        order: assignment.order,
+      }];
     });
 }
 

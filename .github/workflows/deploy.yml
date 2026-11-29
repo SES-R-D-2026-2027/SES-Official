@@ -2,7 +2,7 @@ name: Build and deploy SES static site
 
 on:
   push:
-    branches: [main, static-cms]
+    branches: [main, static-cms, dev-v2]
   workflow_dispatch:
     inputs:
       payload:
@@ -39,6 +39,7 @@ jobs:
           CUSTOM_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
           CUSTOM_DOMAIN: ${{ vars.NEXT_PUBLIC_CUSTOM_DOMAIN }}
           CUSTOM_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          APPLICATION_ENDPOINT: ${{ vars.NEXT_PUBLIC_APPLICATION_ENDPOINT }}
         run: |
           REPOSITORY_NAME="${GITHUB_REPOSITORY#*/}"
           OWNER="${GITHUB_REPOSITORY_OWNER,,}"
@@ -54,6 +55,7 @@ jobs:
           else
             echo "NEXT_PUBLIC_SITE_URL=https://$OWNER.github.io/$REPOSITORY_NAME" >> "$GITHUB_ENV"
           fi
+          echo "NEXT_PUBLIC_APPLICATION_ENDPOINT=$APPLICATION_ENDPOINT" >> "$GITHUB_ENV"
       - name: Install dependencies
         run: npm ci
       - name: Validate content

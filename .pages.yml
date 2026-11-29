@@ -502,8 +502,9 @@ content:
     format: json
     fields:
       - { name: enabled, type: boolean }
-      - { name: provider, type: select, options: { values: [none, google-forms, external] } }
+      - { name: provider, type: select, options: { values: [none, apps-script, google-forms, external] } }
       - { name: formUrl, type: string }
+      - { name: recruitmentCycle, type: string }
       - { name: closedMessage, type: text }
 
   - name: resources-guide

@@ -1,31 +1,34 @@
-# SES Official Website · Static Git CMS Edition
+# SES Official Website · v1.3.0
 
-This branch is an alternative deployment architecture for the existing SES frontend. It keeps the Next.js/React design, uses JSON files in Git as the content database, Pages CMS as the editing interface, and GitHub Actions + GitHub Pages for static hosting.
+Static Next.js website for the Software Engineering Society at FAST-NUCES Islamabad. The frontend is exported as static HTML/CSS/JavaScript, public content is maintained in JSON files in Git, Pages CMS provides the editing interface, and GitHub Actions publishes the `out/` directory to GitHub Pages.
+
+## Version history
+
+- **v1.1.0 — Media storage migration:** media records and image files moved to Cloudflare-backed persistence using D1 metadata and R2 object storage.
+- **v1.2.0 — Static architecture:** moved the website from the dynamic Cloudflare Worker/D1/R2 runtime to a Next.js static export with GitHub Pages hosting and Git-managed JSON content. Existing legacy images may continue to load from the previous public media origin until migrated into `public/`.
+- **v1.3.0 — Team directory and applications:** expanded the roster from nine to twelve teams, added 121 distinct student profiles across 123 team assignments and public email links, updated the Research & Development navigation label, and introduced a required roll-number field with a Google Apps Script + private Google Sheets application workflow.
 
 ## Architecture
 
 ```text
-Pages CMS (hosted editor)
-        │ commits JSON and media to GitHub
-        ▼
+Pages CMS
+   │ edits public content JSON / uploads public media
+   ▼
 GitHub repository
-  ├── content/       editable JSON content
-  ├── public/images/ CMS-uploaded images
-  └── src/           frontend and content adapters
-        │ push / pull request
-        ▼
-GitHub Actions
-  ├── validate JSON and references
-  ├── typecheck
-  └── Next.js static export
-        │
-        ▼
-GitHub Pages (HTML, CSS, JS, static assets)
+   ├── content/                 public website content
+   ├── public/images/           public image assets
+   ├── public/documents/        public downloadable documents
+   └── backend/google-apps-script/Code.gs
+          │ (separately deployed by the SES owner)
+          ▼
+      Private Google Spreadsheet + SES notification email
+
+GitHub Actions → validate → typecheck → Next.js static export → GitHub Pages
 ```
 
-There is no D1, R2 upload API, admin backend, or server runtime in this branch. Pages CMS writes edits to GitHub. The site rebuilds after commits. GitHub repository permissions and Pages CMS collaborator access control who can edit content.
+The public website has no D1, R2 upload API, admin API or server runtime. Applicant submissions are sent to the separately deployed Google Apps Script endpoint; applicant records are not written to this repository.
 
-## Local testing
+## Local setup and verification
 
 Requirements: Node.js 22 (Node.js 20.9+ is the minimum required by this project) and npm.
 
@@ -33,85 +36,66 @@ Requirements: Node.js 22 (Node.js 20.9+ is the minimum required by this project)
 cp .env.example .env.local
 npm ci
 npm run validate:content
-npm run dev
-```
-
-Open `http://localhost:3000`.
-
-Test the production static export locally:
-
-```bash
 npm run typecheck
 npm run build
 npx serve out
 ```
 
-The static export is generated in `out/`. The dev server and local build use an empty base path. On GitHub Pages, the workflow derives a project-site base path from the repository name.
+Open `http://localhost:3000`. The static export is generated in `out/`. For local testing of the submission endpoint, set `NEXT_PUBLIC_APPLICATION_ENDPOINT` in `.env.local` to the deployed Apps Script web-app URL and rebuild. Without that URL, the Join form remains disabled and will not pretend to submit data.
 
-## Pages CMS setup
+## Team content
 
-1. Push this branch to GitHub as `static-cms` (or edit `.github/workflows/deploy.yml` if you choose another deployment branch name).
+The current public roster is stored in:
+
+- `content/members/members.json`: one public profile per person, including public university email addresses.
+- `content/teams/teams.json`: the twelve team definitions.
+- `content/teams/assignments/2026-2027.json`: current team assignments and roles.
+- `content/tenures/tenures.json`: the active and future academic terms.
+
+The current roster has **123 team assignments** across **121 distinct students**. Two students are assigned to two teams. The duplicate Vareesha Abbas row in the supplied list has been consolidated into one PR & Marketing assignment. University roll numbers are not stored in the public member JSON, public CSV files or site pages. Team email icons use `mailto:` links.
+
+## Pages CMS
+
+1. Push the source branch to the SES repository (the current working branch is `dev-v2`).
 2. Open [Pages CMS](https://app.pagescms.org/) and sign in with GitHub.
-3. Install the Pages CMS GitHub App on the SES repository.
-4. Select the repository and the `static-cms` branch.
-5. Pages CMS reads the root `.pages.yml`. The sidebar is grouped into Site settings, Homepage, People and organization, Public content, Membership applications, and Resource publishing guide.
-6. Edit records, upload new images through the Website images media source, and save. Changes are committed to GitHub.
-7. A push to `static-cms` triggers the static build and GitHub Pages deployment workflow.
+3. Install the Pages CMS GitHub App on the SES repository and select the `dev-v2` branch.
+4. Pages CMS reads `.pages.yml`; it manages public site settings, team/member records, events, projects, research and the Join page's open/closed state.
+5. Changes committed to the branch trigger the GitHub Actions workflow when that branch is configured in `.github/workflows/deploy.yml`.
 
-Pages CMS docs: https://pagescms.org/docs/ . The `.pages.yml` is the repository's CMS schema; content remains in the GitHub repository.
+Pages CMS docs: https://pagescms.org/docs/ . Applicant responses are not a Pages CMS collection; they live only in the private spreadsheet described below.
 
-## Content organization
+## Membership applications: Google Apps Script + Google Sheets
 
-```text
-content/
-├── config/
-│   ├── site.json
-│   ├── home.json
-│   └── stats.json
-├── members/members.json
-├── teams/
-│   ├── teams.json
-│   └── assignments/
-│       ├── 2026-2027.json
-│       └── 2027-2028.json
-├── tenures/tenures.json
-├── mentors/mentors.json
-├── events/events.json
-├── projects/projects.json
-├── announcements/announcements.json
-├── research/
-│   ├── initiatives.json
-│   └── publications.json
-├── resources/
-│   ├── resources.json
-│   └── getting-started.md
-└── applications/settings.json
+GitHub Pages cannot receive or securely store form submissions. v1.3.0 includes the form integration and the Apps Script backend source, but **live submissions remain disabled until the SES owner deploys and configures the endpoint**.
 
-public/
-├── images/       # Pages CMS image uploads
-└── documents/    # Pages CMS document uploads
-```
+### Configure the private spreadsheet and endpoint
 
-Collections are JSON arrays, which Pages CMS can edit using structured list fields. Team/department definitions are separate from annual member assignments. `tenures.json` identifies the current term; exactly one record must have `isCurrent: true`.
+1. Create a Google Spreadsheet owned by the SES recruitment administrator. Keep its sharing restricted to authorized reviewers; do not publish it or add applicant records to GitHub.
+2. Open **Extensions → Apps Script** from the spreadsheet and paste `backend/google-apps-script/Code.gs` into the script editor.
+3. In Apps Script, open **Project Settings → Script properties** and add `SPREADSHEET_ID` with the ID from the spreadsheet URL. The script creates an `Applications` sheet and its header row automatically.
+4. In Apps Script, choose **Deploy → New deployment → Web app**. Set **Execute as** to the spreadsheet owner and access to **Anyone**, subject to the university Google Workspace administrator's policy. Authorize the requested spreadsheet and email permissions, deploy, and copy the web-app URL ending in `/exec`.
+5. In the GitHub repository, open **Settings → Secrets and variables → Actions → Variables** and create `NEXT_PUBLIC_APPLICATION_ENDPOINT` with that web-app URL. The endpoint URL is public by design; do not put the spreadsheet ID or private applicant data in a public variable.
+6. In `content/applications/settings.json`, set `enabled` to `true` when recruitment opens and confirm `provider` is `apps-script`. The current configuration is intentionally disabled until steps 1–5 are completed.
+7. Rebuild and test a controlled submission. Confirm the row appears in the private `Applications` sheet and the notification arrives at `i253207@isb.nu.edu.pk` before opening the form publicly.
 
-## Media note
+The form requires full name, official `@isb.nu.edu.pk` email, roll number, semester, area of interest and applicant statement. The roll number must match the university email format: the first character is the campus code, the next two digits are the enrollment year, and the final four digits are the student ID (for example, the pattern is `iYYNNNN@isb.nu.edu.pk` → `YYI-NNNN`). The Apps Script checks that match and counts previous submissions for the same roll number. Every submission is retained as a new row with an incrementing application number; previous applications are not overwritten.
 
-The source archive supplied for this static branch did not contain the original image binaries; they had already been moved to the existing Cloudflare R2 bucket. Existing `/media/v1/...` references are therefore resolved against `NEXT_PUBLIC_LEGACY_MEDIA_ORIGIN` (default: the existing SES Worker media route). New Pages CMS uploads are stored in this repository under `public/images/` and work as static GitHub Pages assets. The website HTML, CSS, JavaScript, content JSON, and new uploads are static; existing legacy photos continue to load from the pre-existing public media origin until you migrate those binaries.
+Each row includes an application ID, timestamp (Asia/Karachi), recruitment cycle, applicant details, application number, status and reviewer notes. New records start as `Pending`. An email notification containing the application details is sent to `i253207@isb.nu.edu.pk`. The native form POST opens a separate confirmation tab, which reports whether the application was recorded and whether the notification email was sent. If saving succeeds but the notification email fails, the confirmation page still reports that the application was recorded. The response tab returns applicants to the default SES Join page; update `returnUrl` in `Code.gs` if the website URL changes.
 
-For a fully self-contained static media library, copy the legacy images into `public/media/v1/` and switch `src/lib/media/url.ts` to serve `/media/...` locally. Do not delete or disable the old media Worker until that migration has been verified.
+Selected candidates can be added to the public team JSON files manually after review. The public website exposes the selected member's name, role and university email only; roll numbers, review notes and unsuccessful applicant records remain in the private spreadsheet. The Apps Script endpoint includes server-side format checks, a hidden honeypot, a submission-time check, spreadsheet formula-injection protection and a script lock. Because it is a public endpoint, monitor usage and Apps Script quotas; add CAPTCHA or stronger abuse controls if the form receives spam.
 
-## Membership applications and contact forms
+## Media
 
-GitHub Pages cannot receive or securely store form submissions. The join page remains a clearly labelled frontend preview unless `content/applications/settings.json` is configured with an external form URL. This CMS manages the form link and page state, not applicants or private submissions. A separate serverless form service/backend is required for private application records, rate limiting, spam protection, and reviewer workflows.
+New images uploaded through Pages CMS are stored under `public/images/` and exported as static assets. Documents are stored under `public/documents/`. The source archive did not contain the old image binaries; existing `/media/...` references continue to use `NEXT_PUBLIC_LEGACY_MEDIA_ORIGIN` (the previous SES Worker media route) until those images are migrated. Do not remove the legacy media service before verifying the migration.
 
-## Deployment settings
+## GitHub Pages deployment
 
-The workflow automatically configures a project-site base path and canonical URL. For a custom domain, add these GitHub Actions repository variables:
+The workflow derives the project-site base path from the repository name and sets the canonical site URL automatically. For a custom domain, add these Actions repository variables:
 
 - `NEXT_PUBLIC_CUSTOM_DOMAIN` = `true`
 - `NEXT_PUBLIC_SITE_URL` = your custom HTTPS domain
 
-The workflow then builds with an empty base path. For a repository deployed at its project URL, leave these variables unset. `NEXT_PUBLIC_BASE_PATH` can be set explicitly when using a non-default path. GitHub Pages must be enabled with **GitHub Actions** as the build and deployment source.
+For the Join form, also configure `NEXT_PUBLIC_APPLICATION_ENDPOINT` as described above. GitHub Pages must use **GitHub Actions** as the deployment source. A run from `dev-v2` deploys that build to the repository's GitHub Pages site; it is not an isolated preview deployment.
 
 ## Validation
 
@@ -121,4 +105,4 @@ npm run typecheck
 npm run build
 ```
 
-The content validator checks unique IDs/slugs, valid member/team references, tenure selection, and site settings before the build.
+The validator checks unique content IDs/slugs, references, current tenure, roster email uniqueness, assignment references and public/private field boundaries before deployment.
