@@ -13,6 +13,8 @@ export interface Media {
   alt: string;
   width?: number;
   height?: number;
+  /** Optional CSS object-position for portrait framing, e.g. "50% 24%". */
+  position?: string;
 }
 
 export interface Link {

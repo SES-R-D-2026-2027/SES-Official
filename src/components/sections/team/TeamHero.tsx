@@ -78,6 +78,7 @@ export function TeamHero({ term, officers, officerCount, departments }: TeamHero
                   color: badgeColors[index % badgeColors.length],
                   image: officer.photo?.url,
                   imageAlt: officer.photo?.alt,
+                  imagePosition: officer.photo?.position,
                 }))}
               />
               <HandNote decorative={false} className="mt-3 w-full justify-center text-center text-2xl font-semibold sm:text-3xl">

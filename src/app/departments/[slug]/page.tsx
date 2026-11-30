@@ -1,8 +1,8 @@
-import { ArrowLeft, ClipboardList, FolderKanban, Image as ImageIcon, Mail, Sparkles } from "lucide-react";
+import { ArrowLeft, ClipboardList, FolderKanban, Image as ImageIcon, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EmptyState } from "@/components/sections/shared/EmptyState";
-import { Avatar } from "@/components/ui/Avatar";
+import { TeamMemberFlipCard } from "@/components/sections/team/TeamMemberFlipCard";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
@@ -44,11 +44,18 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
   if (!result) notFound();
 
   const { department, members } = result;
-  const leadershipPriority: Record<string, number> = { lead: 0, "co-lead": 1, head: 2, "co-head": 3 };
+  const rolePriority: Record<string, number> = {
+    lead: 0,
+    "co-lead": 1,
+    head: 2,
+    "co-head": 3,
+    member: 4,
+    advisor: 5,
+  };
   const orderedMembers = [...members].sort((a, b) =>
-    (leadershipPriority[a.role] ?? 4) - (leadershipPriority[b.role] ?? 4) || a.order - b.order,
+    (rolePriority[a.role] ?? 4) - (rolePriority[b.role] ?? 4) || a.order - b.order,
   );
-  const leaders = orderedMembers.filter((member) => member.role in leadershipPriority);
+  const leaders = orderedMembers.filter((member) => ["lead", "co-lead", "head", "co-head", "advisor"].includes(member.role));
   const contributors = orderedMembers.filter((member) => member.role === "member");
 
   return (
@@ -97,38 +104,18 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <h2 id="people-title" className="text-h2 font-bold">People on this team</h2>
-            <p className="max-w-2xl text-muted">Meet the current leads, co-leads, heads, co-heads and officers.</p>
+            <p className="max-w-2xl text-muted">Meet the team advisor, leads, co-leads, heads, co-heads and officers.</p>
           </div>
 
           {orderedMembers.length ? (
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {orderedMembers.map((member) => (
-                <li key={member.id}>
-                  <Card color={department.color} className="flex h-full items-center gap-4">
-                    <Avatar
-                      name={member.name}
-                      src={member.photo?.url}
-                      alt={member.photo?.alt}
-                      fallback="silhouette"
-                      color="paper"
-                      size="xl"
-                    />
-                    <div className="flex min-w-0 flex-1 flex-col gap-1">
-                      <h3 className="font-display text-lg font-bold">{member.name}</h3>
-                      <Tag color="paper" className="self-start">{member.position}</Tag>
-                      {member.bio && <p className="text-sm text-muted">{member.bio}</p>}
-                    </div>
-                    {member.email && (
-                      <a
-                        href={`mailto:${member.email}`}
-                        aria-label={`Email ${member.name}`}
-                        title={`Email ${member.name}`}
-                        className="inline-flex size-10 shrink-0 items-center justify-center rounded-brutal border-brutal bg-surface text-link shadow-brutal transition-transform hover:-translate-y-0.5 focus-ring"
-                      >
-                        <Mail aria-hidden="true" className="size-5" />
-                      </a>
-                    )}
-                  </Card>
+              {orderedMembers.map((member, index) => (
+                <li key={member.id} className={member.role === "advisor" ? "sm:col-span-2 lg:col-span-3" : ""}>
+                  <TeamMemberFlipCard
+                    member={member}
+                    departmentColor={department.color ?? "paper"}
+                    loading={index < 6 ? "eager" : "lazy"}
+                  />
                 </li>
               ))}
             </ul>

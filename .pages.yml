@@ -215,7 +215,7 @@ content:
           - { name: name, type: string, required: true }
           - { name: email, type: string }
           - { name: position, type: string, required: true }
-          - { name: role, type: select, required: true, options: { values: [leadership, head, member, advisor] } }
+          - { name: role, type: select, required: true, options: { values: [leadership, lead, co-lead, head, co-head, member, advisor] } }
           - { name: bio, type: text }
           - { name: funFact, type: text }
           - name: socials
@@ -229,6 +229,7 @@ content:
             fields:
               - { name: url, type: image, options: { media: images, path: members } }
               - { name: alt, type: string }
+              - { name: position, label: "Crop focus (CSS object-position)", type: string }
           - name: links
             type: object
             list: true
@@ -290,7 +291,7 @@ content:
           - { name: id, type: string, required: true }
           - { name: teamId, type: string, required: true }
           - { name: memberId, type: string, required: true }
-          - { name: role, type: select, options: { values: [lead, co-lead, member] } }
+          - { name: role, type: select, options: { values: [advisor, lead, co-lead, head, co-head, member] } }
           - { name: isHead, type: boolean }
           - { name: order, type: number }
 
@@ -304,7 +305,7 @@ content:
           - { name: id, type: string, required: true }
           - { name: teamId, type: string, required: true }
           - { name: memberId, type: string, required: true }
-          - { name: role, type: select, options: { values: [lead, co-lead, member] } }
+          - { name: role, type: select, options: { values: [advisor, lead, co-lead, head, co-head, member] } }
           - { name: isHead, type: boolean }
           - { name: order, type: number }
 

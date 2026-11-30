@@ -29,6 +29,8 @@ export interface AvatarPerson {
   /** Alt text for the photo (defaults to the name). */
   alt?: string;
   color?: TileColor;
+  imagePosition?: string;
+  loading?: "eager" | "lazy";
 }
 
 export type AvatarProps = AvatarPerson &
@@ -66,6 +68,8 @@ export function Avatar({
   color = "mint",
   size,
   fallback = "initials",
+  imagePosition,
+  loading = "lazy",
   className,
 }: AvatarProps) {
   const sizeKey = size ?? "md";
@@ -77,7 +81,10 @@ export function Avatar({
           alt={alt ?? name}
           fill
           sizes={imageSizes[sizeKey]}
-          className="object-contain object-center"
+          loading={loading}
+          fetchPriority={loading === "eager" ? "high" : "auto"}
+          className="object-cover object-center"
+          style={{ objectPosition: imagePosition?.trim() || "50% 24%" }}
         />
       ) : fallback === "silhouette" ? (
         <span role="img" aria-label={name} className="absolute inset-0">

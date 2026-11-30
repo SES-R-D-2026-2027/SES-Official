@@ -19,6 +19,15 @@ const leadershipPriority: Record<string, number> = {
   "co-lead": 1,
   head: 2,
   "co-head": 3,
+  advisor: 4,
+};
+
+const roleColors: Record<string, string> = {
+  lead: "bg-tile-lilac",
+  "co-lead": "bg-tile-mint",
+  head: "bg-tile-sky",
+  "co-head": "bg-tile-yellow",
+  advisor: "bg-tile-paper border-dashed",
 };
 
 export function DepartmentTeams({ departments }: DepartmentTeamsProps) {
@@ -29,7 +38,7 @@ export function DepartmentTeams({ departments }: DepartmentTeamsProps) {
         <SectionHeading
           id="departments-title"
           title="Teams"
-          description="Browse all twelve teams, meet their leads, co-leads, heads and co-heads, and open each team’s dedicated page."
+          description="Browse all twelve teams, meet their advisors, leads, co-leads, heads and co-heads, and open each team’s dedicated page."
           tags={[{ label: `${departments.length} teams`, color: "mint" }]}
           note="we don't bite!"
         />
@@ -60,12 +69,14 @@ export function DepartmentTeams({ departments }: DepartmentTeamsProps) {
                     .map((member) => (
                     <li
                       key={member.id}
-                      className="flex items-center gap-3 rounded-brutal bg-surface p-2.5 border-brutal"
+                      className={`flex items-center gap-3 rounded-brutal border-2 p-2.5 ${roleColors[member.role] ?? "bg-surface border-ink/30"}`}
                     >
                       <Avatar
                         name={member.name}
                         src={member.photo?.url}
                         alt={member.photo?.alt}
+                        imagePosition={member.photo?.position}
+                        loading={member.role === "lead" || member.role === "co-lead" || member.role === "advisor" ? "eager" : "lazy"}
                         fallback="silhouette"
                         color={department.color}
                         size="lg"

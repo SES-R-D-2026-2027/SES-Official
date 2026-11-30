@@ -1,1 +1,89 @@
-[]
+[
+  {
+    "id": "bilal-khalid-dar",
+    "tier": "main",
+    "status": "published",
+    "name": "Bilal Khalid Dar",
+    "role": "Lecturer",
+    "department": "Software Engineering",
+    "color": "bg-yellow",
+    "photo": "/images/mentors/bilal-khalid-dar.jpg",
+    "qualification": "MS-SE",
+    "specializations": [],
+    "courseSubjects": [],
+    "guidanceAreas": [
+      "Software Engineering",
+      "Research & Publications",
+      "Career Development",
+      "Entrepreneurship",
+      "Other"
+    ],
+    "message": "Keep Rocking",
+    "links": {
+      "email": "bilal.khalid@nu.edu.pk"
+    }
+  },
+  {
+    "id": "muhammad-bilal",
+    "tier": "main",
+    "status": "published",
+    "name": "Muhammad Bilal",
+    "role": "Associate Professor",
+    "department": "Software Engineering",
+    "color": "bg-mint",
+    "photo": "/images/mentors/muhammad-bilal.jpg",
+    "qualification": "PhD",
+    "specializations": [
+      "AI4SE and Applied AI"
+    ],
+    "courseSubjects": [
+      "Artificial Intelligence",
+      "Deep Generative Models",
+      "Software Project Management",
+      "Research Methodology",
+      "Advanced Software Architecture",
+      "Research Topics in Software Engineering",
+      "Information Retrieval and Text Mining",
+      "Data Management",
+      "Programming 2",
+      "Social Computing Techniques",
+      "Software Design and Analysis",
+      "Software Design and Architecture"
+    ],
+    "guidanceAreas": [
+      "Software Engineering",
+      "AI/ML",
+      "Data Science",
+      "Research & Publications",
+      "Career Development"
+    ],
+    "message": "Continuous growth starts with treating every new day as a chance to learn.",
+    "links": {
+      "email": "muhammad.bilal@isb.nu.edu.pk",
+      "linkedin": "https://www.linkedin.com/in/muhammad-bilal-csit/",
+      "website": "https://isb.nu.edu.pk/Profile.php?id=7091"
+    }
+  },
+  {
+    "id": "zoya-mahboob",
+    "tier": "main",
+    "status": "published",
+    "name": "Zoya Mahboob",
+    "role": "Instructor",
+    "department": "Software Engineering",
+    "color": "bg-pink",
+    "photo": "/images/mentors/zoya-mahboob.jpg",
+    "qualification": "BS (SE)",
+    "specializations": [],
+    "courseSubjects": [],
+    "guidanceAreas": [
+      "Software Engineering",
+      "Research & Publications",
+      "Career Development"
+    ],
+    "message": "",
+    "links": {
+      "email": "zoya.mahboob@isb.nu.edu.pk"
+    }
+  }
+]

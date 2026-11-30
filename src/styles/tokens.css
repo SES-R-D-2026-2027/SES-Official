@@ -29,10 +29,10 @@
   --palette-dark-highlight: #19395f;
   --palette-dark-link: #b7ceff;
   --palette-dark-focus: #c8dcff;
-  --palette-dark-yellow: #95751a;
+  --palette-dark-yellow: #765910; /* brighter text contrast on dark gold */
   --palette-dark-mint: #1d674b;
   --palette-dark-lilac: #584b91;
-  --palette-dark-coral: #903d54;
+  --palette-dark-coral: #8b304f; /* richer dark rose for accessible light text */
   --palette-dark-sky: #245f8c;
   --palette-dark-blue: #244a78;
 }

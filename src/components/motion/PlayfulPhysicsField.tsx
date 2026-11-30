@@ -14,6 +14,7 @@ export interface PhysicsCardItem {
   color: TileColor;
   image?: string;
   imageAlt?: string;
+  imagePosition?: string;
 }
 
 type BallBody = {
@@ -491,7 +492,7 @@ export function PlayfulPhysicsField({
             <Card color={item.color} padding="sm" className="min-h-24 w-full shadow-brutal-lg">
               <div className="flex items-center gap-2">
                 {item.image && (
-                  <Avatar name={item.title} src={item.image} alt={item.imageAlt ?? item.title} size="lg" fallback="silhouette" />
+                  <Avatar name={item.title} src={item.image} alt={item.imageAlt ?? item.title} imagePosition={item.imagePosition} loading="eager" size="lg" fallback="silhouette" />
                 )}
                 <div className="min-w-0">
                   <p className="font-mono text-[10px] font-bold tracking-widest uppercase">{item.title}</p>

@@ -21,6 +21,7 @@ const teams = read("content/teams/teams.json");
 const events = read("content/events/events.json");
 const projects = read("content/projects/projects.json");
 const announcements = read("content/announcements/announcements.json");
+const mentors = read("content/mentors/mentors.json");
 const tenures = read("content/tenures/tenures.json");
 const site = read("content/config/site.json");
 const packageJson = read("package.json");
@@ -41,7 +42,7 @@ for (const entry of assignmentFiles) {
     if (!members.some((member) => member.id === assignment.memberId)) fail(`${term}: unknown member ${assignment.memberId}`);
     if (!teams.some((team) => team.id === assignment.teamId)) fail(`${term}: unknown team ${assignment.teamId}`);
     if (!Number.isInteger(assignment.order) || assignment.order < 1) fail(`${term}: invalid order for ${assignment.id}`);
-    if (!["lead", "co-lead", "head", "co-head", "member"].includes(assignment.role)) fail(`${term}: invalid role for ${assignment.id}`);
+    if (!["advisor", "lead", "co-lead", "head", "co-head", "member"].includes(assignment.role)) fail(`${term}: invalid role for ${assignment.id}`);
     if (assignment.isHead !== (assignment.role === "head")) fail(`${term}: isHead must be true only for Head assignments (${assignment.id})`);
   }
   const teamMemberPairs = assignments.map((item) => `${item.teamId}:${item.memberId}`);
@@ -59,6 +60,14 @@ for (const member of members) {
   if (member.rollNumber || member.rollNo || member.studentId) {
     fail(`Private student identifier must not be stored in public member JSON (${member.id})`);
   }
+  if (member.photo) {
+    if (typeof member.photo.url !== "string" || !member.photo.url.startsWith("/images/members/")) {
+      fail(`Member portrait must use /images/members/ (${member.id})`);
+    }
+    if (member.photo.position && !/^\d+(?:\.\d+)?%\s+\d+(?:\.\d+)?%$/.test(member.photo.position)) {
+      fail(`Invalid portrait focal position for ${member.name}; use a value such as 50% 24%`);
+    }
+  }
 }
 unique(teams.map((item) => item.id), "Team IDs");
 unique(teams.map((item) => item.slug), "Team slugs");
@@ -67,6 +76,15 @@ unique(events.map((item) => item.slug), "Event slugs");
 unique(projects.map((item) => item.id), "Project IDs");
 unique(projects.map((item) => item.slug), "Project slugs");
 unique(announcements.map((item) => item.id), "Announcement IDs");
+unique(mentors.map((item) => item.id), "Mentor IDs");
+for (const mentor of mentors) {
+  if (!mentor.name || !mentor.role || !mentor.department) fail(`Incomplete mentor profile: ${mentor.id}`);
+  if (!['main', 'minor'].includes(mentor.tier)) fail(`Invalid mentor tier: ${mentor.id}`);
+  if (mentor.photo && !/^(https?:\/\/|\/)/.test(mentor.photo)) fail(`Invalid mentor photo path: ${mentor.id}`);
+  for (const [key, value] of Object.entries(mentor.links ?? {})) {
+    if (typeof value !== 'string' || !value.trim()) fail(`Empty mentor link ${key}: ${mentor.id}`);
+  }
+}
 
 const current = tenures.filter((item) => item.isCurrent);
 if (current.length !== 1) fail(`Exactly one tenure must be current; found ${current.length}`);
@@ -95,7 +113,7 @@ if (process.exitCode) {
   console.error("Content validation failed.");
 } else {
   ok(`${members.length} public profiles, ${teams.length} teams, ${(assignmentsByTerm.get(current[0].id) ?? []).length} current assignments`);
-  ok(`${events.length} events, ${projects.length} projects, ${announcements.length} announcements`);
+  ok(`${events.length} events, ${projects.length} projects, ${announcements.length} announcements, ${mentors.length} mentors`);
   ok(`Current tenure: ${current[0].label}`);
   console.log("Content validation passed.");
 }

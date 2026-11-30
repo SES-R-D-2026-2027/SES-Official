@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import { mediaUrl } from "@/lib/media/url";
 
 export interface AvatarProps {
@@ -10,28 +13,33 @@ export interface AvatarProps {
 
 const initials = (name: string) =>
   name
-    .split(' ')
+    .split(" ")
     .filter(Boolean)
     .slice(0, 2)
-    .map((p) => p[0].toUpperCase())
-    .join('');
+    .map((part) => part[0].toUpperCase())
+    .join("");
 
-export function Avatar({ name, photo, color = 'bg-yellow', className = '' }: AvatarProps) {
+export function Avatar({ name, photo, color = "bg-yellow", className = "" }: AvatarProps) {
+  const [failed, setFailed] = useState(false);
+  const resolvedPhoto = mediaUrl(photo);
+
   return (
     <div className={`brut-sm overflow-hidden ${className}`}>
-      {photo ? (
+      {resolvedPhoto && !failed ? (
         <Image
-          src={mediaUrl(photo) ?? photo}
+          src={resolvedPhoto}
           alt={`Portrait of ${name}`}
-          width={400}
-          height={400}
+          width={480}
+          height={480}
+          unoptimized
           loading="lazy"
-          className="aspect-square w-full object-contain object-center transition-transform duration-300 ease-out group-hover:scale-110 group-focus-within:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          onError={() => setFailed(true)}
+          className="aspect-square w-full object-cover object-[50%_24%] transition-transform duration-300 ease-out group-hover:scale-110 group-focus-within:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       ) : (
         <div
           role="img"
-          aria-label={`${name} (no photo yet)`}
+          aria-label={`${name} (portrait unavailable)`}
           className={`flex aspect-square w-full items-center justify-center text-5xl font-bold transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:transition-none ${color}`}
         >
           <span aria-hidden="true">{initials(name)}</span>

@@ -1,29 +1,45 @@
-export interface MentorLink {
-  email?: string;
-  linkedin?: string;
-  github?: string;
-}
+import { ExternalLink, Globe, Mail } from 'lucide-react';
+import { GitHubMark, LinkedInMark } from '@/components/ui/BrandMarks';
+import type { MentorLink } from '@/types/mentors';
 
-const labels: Record<string, string> = { email: 'Email', linkedin: 'LinkedIn', github: 'GitHub' };
+const entries = [
+  { key: 'email', label: 'Email', Icon: Mail },
+  { key: 'linkedin', label: 'LinkedIn', Icon: null },
+  { key: 'github', label: 'GitHub', Icon: null },
+  { key: 'website', label: 'University profile', Icon: Globe },
+] as const;
 
 export function ContactLinks({ name, links = {} }: { name: string; links?: MentorLink }) {
-  const entries = Object.entries(links).filter(([k, v]) => v && labels[k]) as [string, string][];
-  if (!entries.length) return null;
+  const available = entries.filter(({ key }) => Boolean(links[key]));
+  if (!available.length) return null;
 
   return (
     <ul className="flex flex-wrap gap-2">
-      {entries.map(([key, value]) => (
-        <li key={key}>
-          <a
-            href={key === 'email' ? `mailto:${value}` : value}
-            {...(key === 'email' ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-            aria-label={`${labels[key]} of ${name}`}
-            className="brut-sm inline-block bg-white px-2 py-0.5 font-mono text-[11px] font-bold uppercase hover:bg-yellow"
-          >
-            {labels[key]}
-          </a>
-        </li>
-      ))}
+      {available.map(({ key, label, Icon }) => {
+        const value = links[key];
+        if (!value) return null;
+        const isEmail = key === 'email';
+        return (
+          <li key={key}>
+            <a
+              href={isEmail ? `mailto:${value}` : value}
+              {...(isEmail ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+              aria-label={`${label} for ${name}`}
+              className="brut-sm inline-flex items-center gap-2 rounded-md border-2 border-ink bg-white px-3 py-2 font-mono text-[11px] font-bold uppercase text-ink transition-colors hover:bg-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              {key === 'github' ? (
+                <GitHubMark aria-hidden="true" className="size-4" />
+              ) : key === 'linkedin' ? (
+                <LinkedInMark aria-hidden="true" className="size-4" />
+              ) : Icon ? (
+                <Icon aria-hidden="true" className="size-4" />
+              ) : null}
+              {label}
+              {!isEmail && <ExternalLink aria-hidden="true" className="size-3 opacity-60" />}
+            </a>
+          </li>
+        );
+      })}
     </ul>
   );
 }

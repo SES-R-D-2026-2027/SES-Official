@@ -9,8 +9,9 @@
     "position": "President",
     "role": "leadership",
     "photo": {
-      "url": "/media/v1/images/team/President_SES_Maryam.jpg",
-      "alt": "Portrait of Maryam Farooq"
+      "url": "/images/members/President_SES_Maryam.jpg",
+      "alt": "Portrait of Maryam Farooq",
+      "position": "50% 24%"
     },
     "links": [],
     "order": 1
@@ -25,8 +26,9 @@
     "position": "Vice President Internal",
     "role": "leadership",
     "photo": {
-      "url": "/media/v1/images/team/VPinternal_SES_Fizza.jpg",
-      "alt": "Portrait of Fizza Fatima"
+      "url": "/images/members/VPinternal_SES_Fizza.jpg",
+      "alt": "Portrait of Fizza Fatima",
+      "position": "50% 24%"
     },
     "links": [],
     "order": 2
@@ -41,8 +43,9 @@
     "position": "Vice President External",
     "role": "leadership",
     "photo": {
-      "url": "/media/v1/images/team/VPExternals_SES_Salman.jpg",
-      "alt": "Portrait of Salman Ahmed"
+      "url": "/images/members/VPExternals_SES_Salman.jpg",
+      "alt": "Portrait of Salman Ahmed",
+      "position": "50% 24%"
     },
     "links": [],
     "order": 3
@@ -57,8 +60,9 @@
     "position": "Advisor",
     "role": "leadership",
     "photo": {
-      "url": "/media/v1/images/team/Advisor_SES_ArsalTemuri.jpg",
-      "alt": "Portrait of Arsal Temuri"
+      "url": "/images/members/Advisor_SES_ArsalTemuri.jpg",
+      "alt": "Portrait of Arsal Temuri",
+      "position": "50% 24%"
     },
     "links": [],
     "order": 4
@@ -68,12 +72,26 @@
     "slug": "zain-sheraz",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Zain Sheraz",
     "email": "i243115@isb.nu.edu.pk",
     "position": "Head",
     "role": "head",
-    "links": [],
+    "photo": {
+      "url": "/images/members/i243115.jpg",
+      "alt": "Portrait of Zain Sheraz",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/zain-sheraz-a946b7349"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/zain10sheraz"
+      }
+    ],
     "order": 5
   },
   {
@@ -94,7 +112,7 @@
     "slug": "amna-arshad",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Amna Arshad",
     "email": "i263032@isb.nu.edu.pk",
     "position": "Officer",
@@ -211,12 +229,26 @@
     "slug": "aleeza-noor",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Aleeza Noor",
     "email": "i256626@isb.nu.edu.pk",
     "position": "Officer",
     "role": "member",
-    "links": [],
+    "photo": {
+      "url": "/images/members/i256626.jpg",
+      "alt": "Portrait of Aleeza Noor",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/aleeza-noor-414b33416"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/aleeza-noor-25i6626"
+      }
+    ],
     "order": 16
   },
   {
@@ -237,13 +269,23 @@
     "slug": "zain-ul-abidin",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
-    "name": "Zain Ul Abidin",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
+    "name": "Muhammad Zain Ul Abidin",
     "email": "i253086@isb.nu.edu.pk",
     "position": "Head",
     "role": "head",
-    "links": [],
-    "order": 18
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/m-zainulabidin/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/zainullabidin"
+      }
+    ],
+    "order": 18,
+    "bio": "Bringing a designer’s eye and a team-first spirit to SES, creating decor that makes every event feel welcoming, thoughtful and worth remembering."
   },
   {
     "id": "tm-zain-shakeel",
@@ -302,7 +344,7 @@
     "slug": "zainab-abbasi",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Zainab Abbasi",
     "email": "i263268@isb.nu.edu.pk",
     "position": "Officer",
@@ -419,11 +461,16 @@
     "slug": "hassan-ali",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Hassan Ali",
     "email": "i263298@isb.nu.edu.pk",
     "position": "Officer",
     "role": "member",
+    "photo": {
+      "url": "/images/members/i263298.jpg",
+      "alt": "Portrait of Hassan Ali",
+      "position": "50% 24%"
+    },
     "links": [],
     "order": 32
   },
@@ -458,12 +505,22 @@
     "slug": "zainab-adeel",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Zainab Adeel",
     "email": "i263233@isb.nu.edu.pk",
     "position": "Officer",
     "role": "member",
-    "links": [],
+    "photo": {
+      "url": "/images/members/i263233.jpg",
+      "alt": "Portrait of Zainab Adeel",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/zainab-adeel-a4596343b?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+      }
+    ],
     "order": 35
   },
   {
@@ -497,11 +554,16 @@
     "slug": "abdullah-faraz",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
-    "name": "Abdullah Faraz",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
+    "name": "Muhammad Abdullah Faraz",
     "email": "i251022@isb.nu.edu.pk",
     "position": "Officer",
     "role": "member",
+    "photo": {
+      "url": "/images/members/i251022.jpg",
+      "alt": "Portrait of Muhammad Abdullah Faraz",
+      "position": "50% 24%"
+    },
     "links": [],
     "order": 38
   },
@@ -510,12 +572,26 @@
     "slug": "muhammad-abdullah-2",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Muhammad Abdullah",
     "email": "i263252@isb.nu.edu.pk",
     "position": "Officer",
     "role": "member",
-    "links": [],
+    "photo": {
+      "url": "/images/members/i263252.jpg",
+      "alt": "Portrait of Muhammad Abdullah",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/muhammad-abdullah-47a354429?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/abdull4h-01"
+      }
+    ],
     "order": 39
   },
   {
@@ -549,12 +625,26 @@
     "slug": "muhammad-zaid",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Muhammad Zaid",
     "email": "i253088@isb.nu.edu.pk",
     "position": "Officer",
     "role": "member",
-    "links": [],
+    "photo": {
+      "url": "/images/members/i253088.jpg",
+      "alt": "Portrait of Muhammad Zaid",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/muhammad-zaid-8396353a8"
+      },
+      {
+        "label": "Portfolio",
+        "url": "https://muhammadzaid-ses.vercel.app"
+      }
+    ],
     "order": 42
   },
   {
@@ -614,12 +704,21 @@
     "slug": "tatheer-ali",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Tatheer Ali",
     "email": "i250136@isb.nu.edu.pk",
     "position": "Officer",
     "role": "member",
-    "links": [],
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/tatheer-ali-31a8b743a?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Tatheer-Ali"
+      }
+    ],
     "order": 47
   },
   {
@@ -731,11 +830,16 @@
     "slug": "vareesha-abbas",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Vareesha Abbas",
     "email": "i263003@isb.nu.edu.pk",
     "position": "Officer",
     "role": "member",
+    "photo": {
+      "url": "/images/members/i263003.jpg",
+      "alt": "Portrait of Vareesha Abbas",
+      "position": "50% 24%"
+    },
     "links": [],
     "order": 56
   },
@@ -744,11 +848,16 @@
     "slug": "muhammad-ayan-qasim",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
-    "name": "Muhammad Ayan Qasim",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
+    "name": "Ayaan Qasim Khan",
     "email": "i263083@isb.nu.edu.pk",
-    "position": "Officer",
+    "position": "Marketing Officer",
     "role": "member",
+    "photo": {
+      "url": "/images/members/i263083.jpg",
+      "alt": "Portrait of Ayaan Qasim Khan",
+      "position": "50% 24%"
+    },
     "links": [],
     "order": 57
   },
@@ -783,12 +892,22 @@
     "slug": "taimoor-khaliq",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Taimoor Khaliq",
     "email": "i243052@isb.nu.edu.pk",
     "position": "Head",
     "role": "head",
-    "links": [],
+    "photo": {
+      "url": "/images/members/i243052.jpg",
+      "alt": "Portrait of Taimoor Khaliq",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/taimoorkhaliq"
+      }
+    ],
     "order": 60
   },
   {
@@ -796,12 +915,22 @@
     "slug": "usman-laghari",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Usman Laghari",
     "email": "i253173@isb.nu.edu.pk",
     "position": "Co-Head",
-    "role": "head",
-    "links": [],
+    "role": "co-head",
+    "photo": {
+      "url": "/images/members/i253173.jpg",
+      "alt": "Portrait of Usman Laghari",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/usman-laghari-462b2936b"
+      }
+    ],
     "order": 61
   },
   {
@@ -809,12 +938,26 @@
     "slug": "m-hussain-usman",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
-    "name": "M. Hussain Usman",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
+    "name": "Muhammad Hussain Usman",
     "email": "i252067@isb.nu.edu.pk",
     "position": "Officer",
     "role": "member",
-    "links": [],
+    "photo": {
+      "url": "/images/members/i252067.jpg",
+      "alt": "Portrait of Muhammad Hussain Usman",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/hussain-usman-69b0a4286"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/mhussainusman"
+      }
+    ],
     "order": 62
   },
   {
@@ -900,13 +1043,24 @@
     "slug": "tehreem-raza",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Tehreem Raza",
     "email": "i254546@isb.nu.edu.pk",
     "position": "Co-Head",
-    "role": "head",
-    "links": [],
-    "order": 69
+    "role": "co-head",
+    "photo": {
+      "url": "/images/members/i254546.jpg",
+      "alt": "Portrait of Tehreem Raza",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/tehreem-raza-9137a53a9?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+      }
+    ],
+    "order": 69,
+    "bio": "3+ CGPA."
   },
   {
     "id": "tm-hajra-zubair",
@@ -978,12 +1132,26 @@
     "slug": "hoorain-afroze",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Hoorain Afroze",
     "email": "i242043@isb.nu.edu.pk",
     "position": "Head",
     "role": "head",
-    "links": [],
+    "photo": {
+      "url": "/images/members/i242043.jpg",
+      "alt": "Portrait of Hoorain Afroze",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/hoorain-afroze/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Hoorain406"
+      }
+    ],
     "order": 75
   },
   {
@@ -1043,11 +1211,16 @@
     "slug": "muhammad-junaid",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
-    "name": "Muhammad Junaid",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
+    "name": "Muhammad Junaid Hashmi",
     "email": "i263291@isb.nu.edu.pk",
     "position": "Officer",
     "role": "member",
+    "photo": {
+      "url": "/images/members/i263291.jpg",
+      "alt": "Portrait of Muhammad Junaid Hashmi",
+      "position": "50% 24%"
+    },
     "links": [],
     "order": 80
   },
@@ -1069,12 +1242,22 @@
     "slug": "ubab-anjum",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
-    "name": "Ubab Anjum",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
+    "name": "Sheikh Ubab Anjum",
     "email": "i252157@isb.nu.edu.pk",
     "position": "Officer",
     "role": "member",
-    "links": [],
+    "photo": {
+      "url": "/images/members/i252157.jpg",
+      "alt": "Portrait of Sheikh Ubab Anjum",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/ubab-anjum-79a3b642b"
+      }
+    ],
     "order": 82
   },
   {
@@ -1212,11 +1395,16 @@
     "slug": "muhammad-faizan",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Muhammad Faizan",
     "email": "i263236@isb.nu.edu.pk",
     "position": "Officer",
     "role": "member",
+    "photo": {
+      "url": "/images/members/i263236.jpg",
+      "alt": "Portrait of Muhammad Faizan",
+      "position": "50% 24%"
+    },
     "links": [],
     "order": 93
   },
@@ -1407,13 +1595,28 @@
     "slug": "ali-tahir",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
-    "name": "Ali Tahir",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
+    "name": "Muhammad Ali Tahir",
     "email": "i253142@isb.nu.edu.pk",
     "position": "Co-Head",
-    "role": "head",
-    "links": [],
-    "order": 108
+    "role": "co-head",
+    "photo": {
+      "url": "/images/members/i253142.jpg",
+      "alt": "Portrait of Muhammad Ali Tahir",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/ali-tahir-b213b832a/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/atg673673-png"
+      }
+    ],
+    "order": 108,
+    "bio": "Batch 25 · SE-C."
   },
   {
     "id": "tm-aiman-zahra",
@@ -1511,12 +1714,30 @@
     "slug": "muhammad-awais",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Muhammad Awais",
     "email": "i253207@isb.nu.edu.pk",
     "position": "Head",
     "role": "head",
-    "links": [],
+    "photo": {
+      "url": "/images/members/i253207.jpg",
+      "alt": "Portrait of Muhammad Awais",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/muhammad-awais-ai-management/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ik-awais"
+      },
+      {
+        "label": "Portfolio",
+        "url": "https://ik-awais.github.io/"
+      }
+    ],
     "order": 116
   },
   {
@@ -1524,12 +1745,26 @@
     "slug": "burhan-ahmed",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Burhan Ahmed",
     "email": "i243030@isb.nu.edu.pk",
     "position": "Co-Head",
-    "role": "head",
-    "links": [],
+    "role": "co-head",
+    "photo": {
+      "url": "/images/members/i243030.jpg",
+      "alt": "Portrait of Burhan Ahmed",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/burhan-ahmed-abro"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/burhan-15"
+      }
+    ],
     "order": 117
   },
   {
@@ -1537,25 +1772,54 @@
     "slug": "afraz-hassan",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Afraz Hassan",
     "email": "i263182@isb.nu.edu.pk",
-    "position": "Officer",
+    "position": "R&D Officer",
     "role": "member",
-    "links": [],
-    "order": 118
+    "photo": {
+      "url": "/images/members/i263182.jpg",
+      "alt": "Portrait of Afraz Hassan",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/afrazhassan1"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/afraz-hassan"
+      }
+    ],
+    "order": 118,
+    "bio": "DevOps and AI Engineer."
   },
   {
     "id": "tm-sarfaraz-ahmed",
     "slug": "sarfaraz-ahmed",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Sarfaraz Ahmed",
     "email": "i263237@isb.nu.edu.pk",
     "position": "Officer",
     "role": "member",
-    "links": [],
+    "photo": {
+      "url": "/images/members/i263237.jpg",
+      "alt": "Portrait of Sarfaraz Ahmed",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/sarfaraz0158"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/d-01576"
+      }
+    ],
     "order": 119
   },
   {
@@ -1602,12 +1866,26 @@
     "slug": "muhammad-maaz",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Muhammad Maaz",
     "email": "i253066@isb.nu.edu.pk",
-    "position": "Officer",
+    "position": "R&D Officer",
     "role": "member",
-    "links": [],
+    "photo": {
+      "url": "/images/members/i253066.jpg",
+      "alt": "Portrait of Muhammad Maaz",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/muhammad-maaz-952b9137a?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+      },
+      {
+        "label": "Portfolio",
+        "url": "https://muhammadmaazweb.vercel.app/"
+      }
+    ],
     "order": 123
   },
   {
@@ -1615,12 +1893,26 @@
     "slug": "malik-usman",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
     "name": "Malik Usman",
     "email": "i233020@isb.nu.edu.pk",
-    "position": "Officer",
-    "role": "member",
-    "links": [],
+    "position": "Advisor",
+    "role": "advisor",
+    "photo": {
+      "url": "/images/members/i233020.jpg",
+      "alt": "Portrait of Malik Usman",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/malikusman73"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/MalikUsman73"
+      }
+    ],
     "order": 124
   },
   {
@@ -1635,5 +1927,105 @@
     "role": "member",
     "links": [],
     "order": 125
+  },
+  {
+    "id": "tm-sana-idrees",
+    "slug": "sana-idrees",
+    "status": "published",
+    "createdAt": "2026-11-30T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
+    "name": "Sana Idrees",
+    "email": "i232039@isb.nu.edu.pk",
+    "position": "Lead",
+    "role": "lead",
+    "photo": {
+      "url": "/images/members/i232039.jpg",
+      "alt": "Portrait of Sana Idrees",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/sanaidrees"
+      }
+    ],
+    "order": 126
+  },
+  {
+    "id": "tm-ermish-tabassum",
+    "slug": "ermish-tabassum",
+    "status": "published",
+    "createdAt": "2026-11-30T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
+    "name": "Ermish Tabassum",
+    "email": "i243180@isb.nu.edu.pk",
+    "position": "Lead",
+    "role": "lead",
+    "photo": {
+      "url": "/images/members/i243180.jpg",
+      "alt": "Portrait of Ermish Tabassum",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/ermish-tabassum-b24244331"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ermish-codes"
+      }
+    ],
+    "order": 127
+  },
+  {
+    "id": "tm-muhammad-sana-ullah",
+    "slug": "muhammad-sana-ullah",
+    "status": "published",
+    "createdAt": "2026-11-30T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
+    "name": "Muhammad Sana Ullah",
+    "email": "i253067@isb.nu.edu.pk",
+    "position": "Co-Lead",
+    "role": "co-lead",
+    "photo": {
+      "url": "/images/members/i253067.jpg",
+      "alt": "Portrait of Muhammad Sana Ullah",
+      "position": "50% 24%"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/mughalmuhammadsanaullah/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/mughalmuhammadsanaullah"
+      }
+    ],
+    "order": 128
+  },
+  {
+    "id": "tm-ashar-ahmed",
+    "slug": "ashar-ahmed",
+    "status": "published",
+    "createdAt": "2026-11-30T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
+    "name": "Ashar Ahmed",
+    "email": "i243072@isb.nu.edu.pk",
+    "position": "Lead",
+    "role": "lead",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/ashar-ahmed-268746291/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ashar1x"
+      }
+    ],
+    "order": 129,
+    "funFact": "My favourite show of all time is Twin Peaks :D"
   }
 ]

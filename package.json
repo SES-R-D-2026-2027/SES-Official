@@ -1,13 +1,14 @@
 {
   "name": "ses-static-cms",
-  "version": "1.3.3",
+  "version": "1.3.7",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "npm run validate:content && next build",
     "start": "next start",
     "typecheck": "npm run validate:content && next typegen && tsc --noEmit",
-    "validate:content": "node scripts/validate-content.mjs"
+    "validate:content": "node scripts/validate-content.mjs",
+    "validate:member-images": "node scripts/validate-member-images.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

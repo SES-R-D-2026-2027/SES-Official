@@ -2,6 +2,7 @@ export interface MentorLink {
   email?: string;
   linkedin?: string;
   github?: string;
+  website?: string;
 }
 
 export interface MainMentor {
@@ -11,9 +12,15 @@ export interface MainMentor {
   department: string;
   color: string;
   photo?: string;
-  tagline?: string;
-  comment: string;
+  qualification?: string;
+  specializations?: string[];
+  courseSubjects?: string[];
+  guidanceAreas?: string[];
+  message?: string;
   links?: MentorLink;
+  /** Retained for older content records while they are migrated. */
+  tagline?: string;
+  comment?: string;
 }
 
 export interface MinorMentor {

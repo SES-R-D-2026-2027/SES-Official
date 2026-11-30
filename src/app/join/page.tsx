@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, ClipboardList, Users } from "lucide-react";
+import { ArrowUpRight, ClipboardCheck, Mail, Send, Users } from "lucide-react";
+import { GitHubMark } from "@/components/ui/BrandMarks";
 import { JoinApplicationForm } from "@/components/sections/join/JoinApplicationForm";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
@@ -11,6 +12,12 @@ export const metadata: Metadata = buildMetadata({
   description: "Introduce yourself and tell the Software Engineering Society at FAST-NUCES Islamabad where you would like to contribute.",
   path: "/join",
 });
+
+const applicationSteps = [
+  { title: "Submit", description: "Share your details and areas of interest.", Icon: Send },
+  { title: "Review", description: "The SES team reviews applications internally.", Icon: ClipboardCheck },
+  { title: "Connect", description: "Selected applicants are contacted about team placement.", Icon: Users },
+];
 
 export default function JoinPage() {
   return (
@@ -39,16 +46,41 @@ export default function JoinPage() {
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   SES brings students together around software, research, creative work, events, and shared campus experiences.
                 </p>
+                <a
+                  href="https://github.com/SES-R-D-2026-2027"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 rounded-brutal-sm border-brutal bg-white px-3 py-2 text-sm font-bold text-ink transition-colors hover:bg-yellow"
+                >
+                  <GitHubMark aria-hidden="true" className="size-5" />
+                  Explore SES on GitHub
+                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                </a>
               </Card>
+
               <Card color="mint" padding="lg" className="flex-1">
                 <div className="flex items-center gap-2 font-display font-bold">
-                  <ClipboardList aria-hidden="true" className="size-5" />
+                  <ClipboardCheck aria-hidden="true" className="size-5" />
                   What happens next?
                 </div>
-                <p className="mt-3 text-sm leading-relaxed">
-                  Applications are reviewed privately by the SES team. Selected candidates may be added to the public team directory; roll numbers and other applicant records are never published.
+                <ol className="mt-4 space-y-4">
+                  {applicationSteps.map(({ title, description, Icon }, index) => (
+                    <li key={title} className="flex items-start gap-3">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-lg border-2 border-ink bg-white font-mono text-xs font-black">
+                        <Icon aria-hidden="true" className="size-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-display text-sm font-bold">{String(index + 1).padStart(2, "0")} · {title}</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-ink/75">{description}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-5 border-t border-ink/20 pt-4 text-xs leading-relaxed text-ink/75">
+                  Applicant records remain private. Only selected members are added to the public team directory.
                 </p>
                 <p className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">
+                  <Mail aria-hidden="true" className="size-4" />
                   Questions? Email SES
                   <a className="inline-flex items-center gap-1 underline underline-offset-4" href="mailto:ses.isb@nu.edu.pk">
                     Contact us <ArrowUpRight aria-hidden="true" className="size-4" />

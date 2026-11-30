@@ -6,22 +6,25 @@ import { Card } from "@/components/ui/Card";
 import { HandNote } from "@/components/ui/HandNote";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { tileColors } from "@/components/ui/variants";
+import { executiveCardStyle } from "@/components/sections/team/leadershipStyles";
+import { MemberSocialActions } from "@/components/sections/team/MemberSocialActions";
 import { isEnabled } from "@/config/features";
 import { siteConfig } from "@/config/site";
 import { homeCopy } from "@/content/home";
-import type { TeamMember, TileColor } from "@/types/content";
+import type { TeamMember } from "@/types/content";
 
 export interface TeamStripProps {
   members: TeamMember[];
 }
 
 const copy = homeCopy.team;
-const colors = tileColors.filter((c) => c !== "paper") as TileColor[];
 
-/** Leadership teaser from Campus Pulse, rendered as flip cards. */
+/** Executive teaser: President first, VPs next, advisor last. */
 export function TeamStrip({ members }: TeamStripProps) {
-  const leads = members.filter((m) => m.role === "leadership").slice(0, 4);
+  const leads = members
+    .filter((member) => member.role === "leadership")
+    .sort((a, b) => executiveCardStyle(a.position).order - executiveCardStyle(b.position).order || a.order - b.order)
+    .slice(0, 4);
   const flip = isEnabled("flipTeamCards");
 
   return (
@@ -40,25 +43,35 @@ export function TeamStrip({ members }: TeamStripProps) {
         />
 
         <Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {leads.map((member, index) => {
-            const color = colors[index % colors.length];
+          {leads.map((member) => {
+            const style = executiveCardStyle(member.position);
             const front = (
-              <Card color={color} className="flex h-full min-h-56 flex-col gap-4">
+              <Card color={style.color} className={`flex h-full min-h-56 flex-col gap-4 ${style.frame}`}>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] font-black uppercase tracking-widest">{style.label}</span>
+                  <span className="rounded-full border border-ink bg-surface px-2 py-1 font-mono text-[9px] font-bold uppercase">SES</span>
+                </div>
                 <Avatar
                   name={member.name}
                   src={member.photo?.url}
+                  alt={member.photo?.alt}
+                  imagePosition={member.photo?.position}
                   color="paper"
                   size="lg"
                 />
-                <div className="mt-auto flex flex-col gap-1">
+                <div className="mt-auto flex flex-col gap-2">
                   <h3 className="font-display text-xl font-bold">{member.name}</h3>
                   <p className="text-sm">{member.position}</p>
+                  <MemberSocialActions member={member} className="pr-12" />
                 </div>
               </Card>
             );
             const back = (
-              <Card color={color} className="flex h-full min-h-56 flex-col justify-between gap-4">
-                <p className="font-display text-lg font-bold">{member.name}</p>
+              <Card color={style.color} className={`flex h-full min-h-56 flex-col justify-between gap-4 ${style.frame}`}>
+                <div>
+                  <p className="font-mono text-[10px] font-black uppercase tracking-widest">{style.label}</p>
+                  <p className="mt-2 font-display text-lg font-bold">{member.name}</p>
+                </div>
                 <p className="text-sm">{member.funFact ?? member.bio ?? member.position}</p>
                 <HandNote tone="ink">could be you</HandNote>
               </Card>
