@@ -25,7 +25,7 @@ export interface TeamAssignment {
   id: string;
   teamId: string;
   memberId: string;
-  role: "lead" | "co-lead" | "member";
+  role: "lead" | "co-lead" | "head" | "co-head" | "member";
   isHead: boolean;
   order: number;
 }
@@ -69,8 +69,10 @@ export function getMembers(): TeamMember[] {
     getCurrentAssignments().map((assignment) => [assignment.memberId, assignment]),
   );
   const positionByAssignment = {
-    lead: "Head",
-    "co-lead": "Vice-Head",
+    lead: "Lead",
+    "co-lead": "Co-Lead",
+    head: "Head",
+    "co-head": "Co-Head",
     member: "Officer",
   } as const;
 
@@ -85,7 +87,7 @@ export function getMembers(): TeamMember[] {
       return {
         ...member,
         position: positionByAssignment[assignment.role],
-        role: assignment.role === "member" ? "member" : "head",
+        role: assignment.role,
         departmentId: assignment.teamId,
       };
     });
@@ -97,8 +99,10 @@ export function getMembersByTeamId(teamId: string): TeamMember[] {
     members.filter((member) => member.status === "published").map((member) => [member.id, member]),
   );
   const positionByAssignment = {
-    lead: "Head",
-    "co-lead": "Vice-Head",
+    lead: "Lead",
+    "co-lead": "Co-Lead",
+    head: "Head",
+    "co-head": "Co-Head",
     member: "Officer",
   } as const;
 
@@ -111,7 +115,7 @@ export function getMembersByTeamId(teamId: string): TeamMember[] {
       return [{
         ...member,
         position: positionByAssignment[assignment.role],
-        role: assignment.role === "member" ? "member" : "head",
+        role: assignment.role,
         departmentId: teamId,
         order: assignment.order,
       }];

@@ -9,7 +9,7 @@ This folder is the public content source of truth for the static website. Pages 
 - `config/stats.json`: homepage statistic tiles.
 - `members/members.json`: one public profile per person, including the public university email used by the team email buttons.
 - `teams/teams.json`: team definitions.
-- `teams/assignments/<tenure>.json`: member-to-team assignments; the same member may be assigned to multiple teams.
+- `teams/assignments/<tenure>.json`: member-to-team assignments; the same member may be assigned to multiple teams. Supported roles are `lead`, `co-lead`, `head`, `co-head` and `member`, displayed in that hierarchy.
 - `tenures/tenures.json`: available terms and the one current term.
 - `events/events.json`, `projects/projects.json`, `announcements/announcements.json`: public collections.
 - `mentors/mentors.json`, `research/`, `resources/`: verified or future public records.

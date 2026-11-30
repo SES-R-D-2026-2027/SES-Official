@@ -3,7 +3,7 @@
     "id": "asg-dep-events-tm-zain-sheraz",
     "teamId": "dep-events",
     "memberId": "tm-zain-sheraz",
-    "role": "lead",
+    "role": "head",
     "isHead": true,
     "order": 1
   },
@@ -11,7 +11,7 @@
     "id": "asg-dep-events-tm-muhammad-abdullah",
     "teamId": "dep-events",
     "memberId": "tm-muhammad-abdullah",
-    "role": "co-lead",
+    "role": "co-head",
     "isHead": false,
     "order": 2
   },
@@ -107,7 +107,7 @@
     "id": "asg-dep-decor-tm-zain-ul-abidin",
     "teamId": "dep-decor",
     "memberId": "tm-zain-ul-abidin",
-    "role": "lead",
+    "role": "head",
     "isHead": true,
     "order": 1
   },
@@ -115,7 +115,7 @@
     "id": "asg-dep-decor-tm-zain-shakeel",
     "teamId": "dep-decor",
     "memberId": "tm-zain-shakeel",
-    "role": "co-lead",
+    "role": "co-head",
     "isHead": false,
     "order": 2
   },
@@ -195,7 +195,7 @@
     "id": "asg-dep-coverage-tm-hassan-zahid",
     "teamId": "dep-coverage",
     "memberId": "tm-hassan-zahid",
-    "role": "lead",
+    "role": "head",
     "isHead": true,
     "order": 1
   },
@@ -203,7 +203,7 @@
     "id": "asg-dep-coverage-tm-saim-sohail",
     "teamId": "dep-coverage",
     "memberId": "tm-saim-sohail",
-    "role": "co-lead",
+    "role": "co-head",
     "isHead": false,
     "order": 2
   },
@@ -283,7 +283,7 @@
     "id": "asg-dep-graphics-tm-muhammad-areeb",
     "teamId": "dep-graphics",
     "memberId": "tm-muhammad-areeb",
-    "role": "lead",
+    "role": "head",
     "isHead": true,
     "order": 1
   },
@@ -291,7 +291,7 @@
     "id": "asg-dep-graphics-tm-murtaza-cheema",
     "teamId": "dep-graphics",
     "memberId": "tm-murtaza-cheema",
-    "role": "co-lead",
+    "role": "co-head",
     "isHead": false,
     "order": 2
   },
@@ -347,7 +347,7 @@
     "id": "asg-dep-pr-tm-khadija-tul-kubra",
     "teamId": "dep-pr",
     "memberId": "tm-khadija-tul-kubra",
-    "role": "lead",
+    "role": "head",
     "isHead": true,
     "order": 1
   },
@@ -355,7 +355,7 @@
     "id": "asg-dep-pr-tm-eman-ishaq",
     "teamId": "dep-pr",
     "memberId": "tm-eman-ishaq",
-    "role": "co-lead",
+    "role": "co-head",
     "isHead": false,
     "order": 2
   },
@@ -443,7 +443,7 @@
     "id": "asg-dep-info-tm-taimoor-khaliq",
     "teamId": "dep-info",
     "memberId": "tm-taimoor-khaliq",
-    "role": "lead",
+    "role": "head",
     "isHead": true,
     "order": 1
   },
@@ -451,7 +451,7 @@
     "id": "asg-dep-info-tm-usman-laghari",
     "teamId": "dep-info",
     "memberId": "tm-usman-laghari",
-    "role": "co-lead",
+    "role": "co-head",
     "isHead": false,
     "order": 2
   },
@@ -507,7 +507,7 @@
     "id": "asg-dep-finance-tm-muhammad-abdul-wadood",
     "teamId": "dep-finance",
     "memberId": "tm-muhammad-abdul-wadood",
-    "role": "lead",
+    "role": "head",
     "isHead": true,
     "order": 1
   },
@@ -515,7 +515,7 @@
     "id": "asg-dep-finance-tm-tehreem-raza",
     "teamId": "dep-finance",
     "memberId": "tm-tehreem-raza",
-    "role": "co-lead",
+    "role": "co-head",
     "isHead": false,
     "order": 2
   },
@@ -563,7 +563,7 @@
     "id": "asg-dep-security-tm-hoorain-afroze",
     "teamId": "dep-security",
     "memberId": "tm-hoorain-afroze",
-    "role": "lead",
+    "role": "head",
     "isHead": true,
     "order": 1
   },
@@ -571,7 +571,7 @@
     "id": "asg-dep-security-tm-muhammad-abdullah-3",
     "teamId": "dep-security",
     "memberId": "tm-muhammad-abdullah-3",
-    "role": "co-lead",
+    "role": "co-head",
     "isHead": false,
     "order": 2
   },
@@ -643,7 +643,7 @@
     "id": "asg-dep-ops-tm-fatima-akhtar",
     "teamId": "dep-ops",
     "memberId": "tm-fatima-akhtar",
-    "role": "lead",
+    "role": "head",
     "isHead": true,
     "order": 1
   },
@@ -651,7 +651,7 @@
     "id": "asg-dep-ops-tm-muhammad-habib",
     "teamId": "dep-ops",
     "memberId": "tm-muhammad-habib",
-    "role": "co-lead",
+    "role": "co-head",
     "isHead": false,
     "order": 2
   },
@@ -779,7 +779,7 @@
     "id": "asg-dep-workshop-tm-muhammad-hasaam",
     "teamId": "dep-workshop",
     "memberId": "tm-muhammad-hasaam",
-    "role": "lead",
+    "role": "head",
     "isHead": true,
     "order": 1
   },
@@ -787,7 +787,7 @@
     "id": "asg-dep-workshop-tm-m-shayan-tariq",
     "teamId": "dep-workshop",
     "memberId": "tm-m-shayan-tariq",
-    "role": "co-lead",
+    "role": "co-head",
     "isHead": false,
     "order": 2
   },
@@ -835,7 +835,7 @@
     "id": "asg-dep-logistics-tm-hanzala-ahsan",
     "teamId": "dep-logistics",
     "memberId": "tm-hanzala-ahsan",
-    "role": "lead",
+    "role": "head",
     "isHead": true,
     "order": 1
   },
@@ -843,7 +843,7 @@
     "id": "asg-dep-logistics-tm-ali-tahir",
     "teamId": "dep-logistics",
     "memberId": "tm-ali-tahir",
-    "role": "co-lead",
+    "role": "co-head",
     "isHead": false,
     "order": 2
   },
@@ -907,7 +907,7 @@
     "id": "asg-dep-dev-tm-muhammad-awais",
     "teamId": "dep-dev",
     "memberId": "tm-muhammad-awais",
-    "role": "lead",
+    "role": "head",
     "isHead": true,
     "order": 1
   },
@@ -915,7 +915,7 @@
     "id": "asg-dep-dev-tm-burhan-ahmed",
     "teamId": "dep-dev",
     "memberId": "tm-burhan-ahmed",
-    "role": "co-lead",
+    "role": "co-head",
     "isHead": false,
     "order": 2
   },
@@ -982,5 +982,13 @@
     "role": "member",
     "isHead": false,
     "order": 10
+  },
+  {
+    "id": "asg-dep-workshop-tm-alishba-nasir",
+    "teamId": "dep-workshop",
+    "memberId": "tm-alisbha-nasir",
+    "role": "member",
+    "isHead": false,
+    "order": 8
   }
 ]

@@ -14,6 +14,13 @@ export interface DepartmentTeamsProps {
 /**
  * One linked card per department, previewing the current leads and co-leads.
  */
+const leadershipPriority: Record<string, number> = {
+  lead: 0,
+  "co-lead": 1,
+  head: 2,
+  "co-head": 3,
+};
+
 export function DepartmentTeams({ departments }: DepartmentTeamsProps) {
   if (departments.length === 0) return null;
   return (
@@ -22,7 +29,7 @@ export function DepartmentTeams({ departments }: DepartmentTeamsProps) {
         <SectionHeading
           id="departments-title"
           title="Teams"
-          description="Browse the twelve teams, meet their heads and vice-heads, and open each team’s dedicated page."
+          description="Browse all twelve teams, meet their leads, co-leads, heads and co-heads, and open each team’s dedicated page."
           tags={[{ label: `${departments.length} teams`, color: "mint" }]}
           note="we don't bite!"
         />
@@ -47,7 +54,10 @@ export function DepartmentTeams({ departments }: DepartmentTeamsProps) {
                   <p className="text-sm">{department.shortDescription}</p>
                 </div>
                 <ul className="flex flex-col gap-3">
-                  {members.filter((member) => member.role === "head").map((member) => (
+                  {members
+                    .filter((member) => member.role in leadershipPriority)
+                    .sort((a, b) => leadershipPriority[a.role] - leadershipPriority[b.role])
+                    .map((member) => (
                     <li
                       key={member.id}
                       className="flex items-center gap-3 rounded-brutal bg-surface p-2.5 border-brutal"

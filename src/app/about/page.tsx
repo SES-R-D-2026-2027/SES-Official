@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Code2, Compass, Lightbulb, Users } from "lucide-react";
+import { ArrowUpRight, Lightbulb, Route, Users, Wrench } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -13,11 +13,12 @@ export const metadata = buildMetadata({
   title: "About SES",
   description: "Learn about the Software Engineering Society at FAST-NUCES Islamabad, its purpose, teams and community.",
   path: "/about",
+  titleSuffix: false,
 });
 
 const pillars = [
-  { icon: Code2, title: "Build practical skills", body: "Create opportunities to learn software engineering through projects, workshops and hands-on activities." },
-  { icon: Compass, title: "Explore career paths", body: "Help students discover different domains of software engineering and understand the skills used in industry." },
+  { icon: Wrench, title: "Build practical skills", body: "Create opportunities to learn software engineering through projects, workshops and hands-on activities." },
+  { icon: Route, title: "Explore career paths", body: "Help students discover different domains of software engineering and understand the skills used in industry." },
   { icon: Users, title: "Grow through community", body: "Connect students, faculty, alumni and industry professionals through shared learning and campus activities." },
   { icon: Lightbulb, title: "Turn ideas into action", body: "Give student ideas a place to become initiatives, events, collaborations and working projects." },
 ];
@@ -36,11 +37,10 @@ export default async function AboutPage() {
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted">The Software Engineering Society (SES) is the official society associated with the Software Engineering department at FAST-NUCES, Islamabad. Its purpose is to help students advance their careers across software engineering domains and engage with the wider campus through extracurricular activities.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="brutal rounded-brutal bg-tile-yellow p-5"><p className="font-mono text-xs uppercase tracking-widest">Established</p><p className="mt-2 font-display text-3xl font-bold">2022</p><p className="mt-1 text-sm">Public LinkedIn profile listing</p></div>
+            <div className="brutal rounded-brutal bg-tile-yellow p-5"><p className="font-mono text-xs uppercase tracking-widest">Established</p><p className="mt-2 font-display text-3xl font-bold">2022</p><p className="mt-1 text-sm">Student initiative</p></div>
             <div className="brutal rounded-brutal bg-tile-mint p-5"><p className="font-mono text-xs uppercase tracking-widest">Campus</p><p className="mt-2 font-display text-3xl font-bold">Islamabad</p><p className="mt-1 text-sm">FAST-NUCES</p></div>
-            <div className="brutal rounded-brutal bg-tile-lilac p-5"><p className="font-mono text-xs uppercase tracking-widest">Current structure</p><p className="mt-2 font-display text-3xl font-bold">{departments.length} teams</p><p className="mt-1 text-sm">Across society operations</p></div>
+            <div className="brutal rounded-brutal bg-tile-lilac p-5"><p className="font-mono text-xs uppercase tracking-widest">Teams</p><p className="mt-2 font-display text-3xl font-bold">{departments.length} teams</p><p className="mt-1 text-sm">Across society operations</p></div>
           </div>
-          <p className="text-xs text-muted">The establishment year is taken from SES’s public LinkedIn organization profile; current team and project figures are calculated from this website’s published records.</p>
         </Container>
       </Section>
 
@@ -72,10 +72,10 @@ export default async function AboutPage() {
         <Container className="flex flex-col gap-4">
           <SectionHeading title="A community that shows up" description="SES activities span technical learning, competitions, creative work, networking and campus-wide experiences." />
           <div className="brutal rounded-brutal bg-bg p-6">
-            <Tag color="coral" className="mb-3">Publicly documented highlight</Tag>
+            <Tag color="coral" className="mb-3">Society highlight</Tag>
             <h2 className="font-display text-2xl font-bold">SOVENTURE 2025</h2>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">SES’s public LinkedIn update describes SOVENTURE 2025 as a major Fall event featuring 30+ stalls, 15 competitions and 1,200+ participants from Islamabad and Rawalpindi, alongside technical, business, esports and cultural activities. The same post reports a PKR 200,000 prize pool.</p>
-            <a href="https://pk.linkedin.com/company/nuses" target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-link underline-offset-4 hover:underline">View SES public updates <ArrowUpRight className="size-4" /></a>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">SOVENTURE 2025 brought together more than 1,200 participants from Islamabad and Rawalpindi, with 30+ stalls, 15 competitions and a PKR 200,000 prize pool across technical, business, esports and cultural activities.</p>
+            <a href="https://pk.linkedin.com/company/nuses" target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-link underline-offset-4 hover:underline">Follow SES updates <ArrowUpRight className="size-4" /></a>
           </div>
         </Container>
       </Section>

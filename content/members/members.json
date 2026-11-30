@@ -84,7 +84,7 @@
     "updatedAt": "2026-11-29T00:00:00.000Z",
     "name": "Muhammad Abdullah",
     "email": "i243141@isb.nu.edu.pk",
-    "position": "Vice-Head",
+    "position": "Co-Head",
     "role": "head",
     "links": [],
     "order": 6
@@ -253,7 +253,7 @@
     "updatedAt": "2026-11-29T00:00:00.000Z",
     "name": "Zain Shakeel",
     "email": "i250755@isb.nu.edu.pk",
-    "position": "Vice-Head",
+    "position": "Co-Head",
     "role": "head",
     "links": [],
     "order": 19
@@ -286,11 +286,11 @@
   },
   {
     "id": "tm-alisbha-nasir",
-    "slug": "alisbha-nasir",
+    "slug": "alishba-nasir",
     "status": "published",
     "createdAt": "2026-11-29T00:00:00.000Z",
-    "updatedAt": "2026-11-29T00:00:00.000Z",
-    "name": "Alisbha Nasir",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
+    "name": "Alishba Nasir",
     "email": "i243176@isb.nu.edu.pk",
     "position": "Officer",
     "role": "member",
@@ -396,7 +396,7 @@
     "updatedAt": "2026-11-29T00:00:00.000Z",
     "name": "Saim Sohail",
     "email": "k250651@isb.nu.edu.pk",
-    "position": "Vice-Head",
+    "position": "Co-Head",
     "role": "head",
     "links": [],
     "order": 30
@@ -539,7 +539,7 @@
     "updatedAt": "2026-11-29T00:00:00.000Z",
     "name": "Murtaza Cheema",
     "email": "i253125@isb.nu.edu.pk",
-    "position": "Vice-Head",
+    "position": "Co-Head",
     "role": "head",
     "links": [],
     "order": 41
@@ -643,7 +643,7 @@
     "updatedAt": "2026-11-29T00:00:00.000Z",
     "name": "Eman Ishaq",
     "email": "i253035@isb.nu.edu.pk",
-    "position": "Vice-Head",
+    "position": "Co-Head",
     "role": "head",
     "links": [],
     "order": 49
@@ -799,7 +799,7 @@
     "updatedAt": "2026-11-29T00:00:00.000Z",
     "name": "Usman Laghari",
     "email": "i253173@isb.nu.edu.pk",
-    "position": "Vice-Head",
+    "position": "Co-Head",
     "role": "head",
     "links": [],
     "order": 61
@@ -903,7 +903,7 @@
     "updatedAt": "2026-11-29T00:00:00.000Z",
     "name": "Tehreem Raza",
     "email": "i254546@isb.nu.edu.pk",
-    "position": "Vice-Head",
+    "position": "Co-Head",
     "role": "head",
     "links": [],
     "order": 69
@@ -994,7 +994,7 @@
     "updatedAt": "2026-11-29T00:00:00.000Z",
     "name": "Muhammad Abdullah",
     "email": "i243050@isb.nu.edu.pk",
-    "position": "Vice-Head",
+    "position": "Co-Head",
     "role": "head",
     "links": [],
     "order": 76
@@ -1124,7 +1124,7 @@
     "updatedAt": "2026-11-29T00:00:00.000Z",
     "name": "Muhammad Habib",
     "email": "i253025@isb.nu.edu.pk",
-    "position": "Vice-Head",
+    "position": "Co-Head",
     "role": "head",
     "links": [],
     "order": 86
@@ -1332,7 +1332,7 @@
     "updatedAt": "2026-11-29T00:00:00.000Z",
     "name": "M. Shayan Tariq",
     "email": "i243024@isb.nu.edu.pk",
-    "position": "Vice-Head",
+    "position": "Co-Head",
     "role": "head",
     "links": [],
     "order": 102
@@ -1410,7 +1410,7 @@
     "updatedAt": "2026-11-29T00:00:00.000Z",
     "name": "Ali Tahir",
     "email": "i253142@isb.nu.edu.pk",
-    "position": "Vice-Head",
+    "position": "Co-Head",
     "role": "head",
     "links": [],
     "order": 108
@@ -1527,7 +1527,7 @@
     "updatedAt": "2026-11-29T00:00:00.000Z",
     "name": "Burhan Ahmed",
     "email": "i243030@isb.nu.edu.pk",
-    "position": "Vice-Head",
+    "position": "Co-Head",
     "role": "head",
     "links": [],
     "order": 117

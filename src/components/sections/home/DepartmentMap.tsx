@@ -1,8 +1,4 @@
-"use client";
-
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useId, useState } from "react";
 import { tileColor } from "@/components/ui/variants";
 import type { TileColor } from "@/types/content";
 import { cn } from "@/lib/utils";
@@ -17,32 +13,48 @@ export interface DepartmentNode {
 
 export interface DepartmentMapProps {
   departments: DepartmentNode[];
-  /** Label of the hub in the middle ("SES core"). */
   centerLabel: string;
   className?: string;
 }
 
-// Node positions on a circle (in % of the square map); the first node sits at 12 o'clock.
-const RADIUS = 41;
+// Preserve the original single-ring Ferris-wheel layout. Wider, fixed-size cards
+// and concise line breaks keep long names readable without moving nodes off the ring.
+const RADIUS = 39;
 
 function position(index: number, count: number) {
   const angle = (-90 + (360 / count) * index) * (Math.PI / 180);
   return { x: 50 + RADIUS * Math.cos(angle), y: 50 + RADIUS * Math.sin(angle) };
 }
 
-/**
- * Simplified, interactive department map (DESIGN.md §6.2): departments sit on a hexagon around
- * the SES hub. Hover, focus or tap a node to read its short description in the panel below.
- */
+function labelLines(name: string) {
+  const separator = name.indexOf(" & ");
+  if (separator < 0) return [name];
+  return [`${name.slice(0, separator)} &`, name.slice(separator + 3)];
+}
+
 export function DepartmentMap({ departments, centerLabel, className }: DepartmentMapProps) {
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const panelId = useId();
-  const active = departments.find((d) => d.id === activeId);
-  const points = departments.map((_, i) => position(i, departments.length));
+  const points = departments.map((_, index) => position(index, departments.length));
 
   return (
-    <div className={cn("flex w-full flex-col gap-4", className)}>
-      <div className="relative mx-auto aspect-square w-full max-w-[29rem]">
+    <div className={cn("w-full", className)}>
+      <ul aria-label="SES teams" className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:hidden">
+        {departments.map((department) => (
+          <li key={department.id} className="min-w-0">
+            <Link
+              href={`/departments/${department.slug}`}
+              aria-label={department.name}
+              className={cn(
+                "flex min-h-[4.25rem] h-full items-center justify-center rounded-brutal-sm border-brutal px-2 py-3 text-center text-xs font-semibold leading-snug focus-ring",
+                tileColor({ color: department.color ?? "paper" }),
+              )}
+            >
+              {department.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <div className="relative mx-auto hidden aspect-square w-full max-w-[35rem] xl:block">
         <svg
           aria-hidden="true"
           viewBox="0 0 100 100"
@@ -50,94 +62,53 @@ export function DepartmentMap({ departments, centerLabel, className }: Departmen
           fill="none"
         >
           <polygon
-            points={points.map((p) => `${p.x},${p.y}`).join(" ")}
+            points={points.map((point) => `${point.x},${point.y}`).join(" ")}
             className="stroke-ink"
             strokeWidth={0.6}
             strokeDasharray="2 1.5"
           />
-          {points.map((p, i) => (
-            <g key={departments[i].id}>
-              <line
-                x1={50}
-                y1={50}
-                x2={p.x}
-                y2={p.y}
-                strokeWidth={departments[i].id === activeId ? 1.6 : 0.55}
-                className={departments[i].id === activeId ? "stroke-link" : "stroke-ink"}
-              />
-              <line
-                x1={50}
-                y1={50}
-                x2={p.x}
-                y2={p.y}
-                stroke="transparent"
-                strokeWidth={5}
-                pointerEvents="stroke"
-                onPointerEnter={() => setActiveId(departments[i].id)}
-                className="cursor-pointer"
-              />
-            </g>
+          {points.map((point, index) => (
+            <line
+              key={departments[index].id}
+              x1="50"
+              y1="50"
+              x2={point.x}
+              y2={point.y}
+              strokeWidth={0.55}
+              className="stroke-ink"
+            />
           ))}
         </svg>
 
-        <div className="absolute top-1/2 left-1/2 flex -translate-1/2 flex-col items-center gap-0.5 brutal bg-primary px-3 py-2 text-center text-on-primary">
+        <div className="absolute left-1/2 top-1/2 flex min-w-[7.25rem] -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-brutal border-brutal bg-primary px-4 py-3 text-center text-on-primary shadow-brutal">
           <span className="font-display text-sm font-bold uppercase">{centerLabel}</span>
-          <span className="font-mono text-xs tracking-widest uppercase">
-            {departments.length} nodes
-          </span>
+          <span className="mt-1 font-mono text-[10px] tracking-widest uppercase">{departments.length} teams</span>
         </div>
 
-        <ul aria-label="Teams">
-          {departments.map((department, i) => {
-            const isActive = department.id === activeId;
-            return (
-              <li
-                key={department.id}
-                className="absolute w-max max-w-24 -translate-1/2 md:max-w-28"
-                style={{ left: `${points[i].x}%`, top: `${points[i].y}%` }}
-              >
-                <Link
-                  href={`/departments/${department.slug}`}
-                  aria-controls={panelId}
-                  onMouseEnter={() => setActiveId(department.id)}
-                  onFocus={() => setActiveId(department.id)}
-                  className={cn(
-                    "block w-full press brutal rounded-brutal-sm px-1 py-1.5 text-center text-xs leading-tight font-semibold focus-ring sm:px-2",
-                    tileColor({ color: department.color ?? "paper" }),
-                    isActive && "underline decoration-2 underline-offset-2 shadow-brutal-lg",
-                  )}
-                >
-                  {department.name}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      <div
-        id={panelId}
-        aria-live="polite"
-        className="flex min-h-28 w-full flex-col justify-center rounded-brutal bg-surface p-4 border-brutal"
-      >
-        {active ? (
-          <div className="flex flex-col gap-2">
-            <p className="font-display font-bold">{active.name}</p>
-            <p className="text-sm text-muted">{active.shortDescription}</p>
-            <Link
-              href={`/departments/${active.slug}`}
-              className="inline-flex items-center gap-1 self-start rounded-brutal-sm text-sm font-semibold focus-ring"
+        <ul aria-label="SES teams">
+          {departments.map((department, index) => (
+            <li
+              key={department.id}
+              className="absolute w-[6.5rem] -translate-x-1/2 -translate-y-1/2"
+              style={{ left: `${points[index].x}%`, top: `${points[index].y}%` }}
             >
-              Open team page
-              <ArrowRight aria-hidden="true" className="size-4" />
-              <span className="sr-only">: {active.name}</span>
-            </Link>
-          </div>
-        ) : (
-          <p className="text-sm text-muted">
-            Hover or tap a team on the map. Ideas welcome. Skills optional.
-          </p>
-        )}
+              <Link
+                href={`/departments/${department.slug}`}
+                aria-label={department.name}
+                className={cn(
+                  "flex min-h-11 w-full items-center justify-center rounded-brutal-sm border-brutal px-1 py-1 text-center text-[10px] font-semibold leading-[1.15] focus-ring",
+                  tileColor({ color: department.color ?? "paper" }),
+                )}
+              >
+                <span className="flex flex-col items-center justify-center">
+                  {labelLines(department.name).map((line, lineIndex) => (
+                    <span key={`${department.id}-${lineIndex}`}>{line}</span>
+                  ))}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

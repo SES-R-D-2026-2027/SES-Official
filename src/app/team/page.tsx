@@ -10,14 +10,14 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Team",
   description:
-    "Meet the officers, department leads and co-leads who run the Software Engineering Society at FAST-NUCES this term.",
+    "Meet the officers, team leads, co-leads, heads and co-heads who run the Software Engineering Society at FAST-NUCES this term.",
   path: "/team",
 });
 
 export default async function TeamPage() {
   const term = getCurrentTenure().label;
   const { officers, officerCount, departments } = await getTeamOverview();
-  const leads = departments.reduce((sum, { members }) => sum + members.filter((member) => member.role === "head").length, 0);
+  const teamLeaders = departments.reduce((sum, { members }) => sum + members.filter((member) => ["lead", "co-lead", "head", "co-head"].includes(member.role)).length, 0);
 
   return (
     <>
@@ -31,7 +31,7 @@ export default async function TeamPage() {
         items={[
           { value: officerCount, label: "Officers", color: "yellow", note: "All listed role holders" },
           { value: departments.length, label: "Teams", color: "mint" },
-          { value: leads, label: "Heads & vice-heads", color: "lilac" },
+          { value: teamLeaders, label: "Team leaders", color: "lilac" },
           { value: 100, suffix: "%", label: "Student-run", color: "coral", note: "always!" },
         ]}
       />

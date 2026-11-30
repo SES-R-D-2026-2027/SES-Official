@@ -21,7 +21,7 @@ export default async function ResourcesPage() {
   const active = projects.filter((project) => project.projectStatus === "in-progress").length;
   const officerCount = new Set(team.map((member) => member.id)).size;
   const leadership = team.filter((member) => member.role === "leadership").length;
-  const departmentLeads = team.filter((member) => member.role === "head").length;
+  const departmentLeads = team.filter((member) => ["lead", "co-lead", "head", "co-head"].includes(member.role)).length;
 
   const metrics = [
     { value: String(departments.length), label: "Functional teams", note: "Current published department directory" },

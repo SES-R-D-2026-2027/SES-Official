@@ -17,7 +17,8 @@ export interface TeamHeroProps {
   departments: Department[];
 }
 
-const badgeColors: TileColor[] = ["yellow", "mint", "lilac", "sky"];
+const badgeColors: TileColor[] = ["yellow", "mint", "lilac", "coral"];
+const teamNavColors: TileColor[] = ["yellow", "mint", "lilac", "coral", "sky", "blue", "paper"];
 
 /** Team page hero. The officer cards and SES spheres share one bounded physics field. */
 export function TeamHero({ term, officers, officerCount, departments }: TeamHeroProps) {
@@ -49,13 +50,13 @@ export function TeamHero({ term, officers, officerCount, departments }: TeamHero
               <nav aria-label="Visit a department page" className="flex flex-col gap-3">
                 <p className="font-hand text-lg">Choose a team</p>
                 <ul className="flex flex-wrap gap-2">
-                  {departments.map((department) => (
+                  {departments.map((department, index) => (
                     <li key={department.id}>
                       <Link
                         href={`/departments/${department.slug}`}
                         className={cn(
                           "inline-flex items-center rounded-brutal-sm border-brutal px-2.5 py-1 text-sm font-semibold shadow-brutal focus-ring hover:-translate-y-0.5",
-                          tileColor({ color: department.color ?? "paper" }),
+                          tileColor({ color: teamNavColors[index % teamNavColors.length] }),
                         )}
                       >
                         {department.name}

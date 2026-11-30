@@ -15,32 +15,32 @@
     "floats": [
       {
         "title": "Make a thing",
-        "note": "ideas welcome · skills optional",
+        "note": "Start with a question or rough idea, then turn it into something people can try.",
         "color": "yellow"
       },
       {
         "title": "Projects in progress",
-        "note": "always room for one more",
+        "note": "Join a team to prototype, test and improve software, tools and experiments.",
         "color": "mint"
       },
       {
         "title": "Game night energy",
-        "note": "coding not required",
+        "note": "Meet the people behind the work through games, campus meetups and shared experiences.",
         "color": "coral"
       },
       {
         "title": "Build together",
-        "note": "good teams make it happen",
+        "note": "Plan, design and deliver practical work with teammates across different disciplines.",
         "color": "lilac"
       },
       {
         "title": "Research and explore",
-        "note": "curiosity is a great start",
+        "note": "Investigate emerging technologies, test ideas and share what you learn.",
         "color": "sky"
       },
       {
         "title": "Meet your people",
-        "note": "find your circle at SES",
+        "note": "Find a team that matches your interests, contribute at your pace and grow together.",
         "color": "blue"
       }
     ]

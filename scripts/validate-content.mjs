@@ -41,8 +41,8 @@ for (const entry of assignmentFiles) {
     if (!members.some((member) => member.id === assignment.memberId)) fail(`${term}: unknown member ${assignment.memberId}`);
     if (!teams.some((team) => team.id === assignment.teamId)) fail(`${term}: unknown team ${assignment.teamId}`);
     if (!Number.isInteger(assignment.order) || assignment.order < 1) fail(`${term}: invalid order for ${assignment.id}`);
-    if (!["lead", "co-lead", "member"].includes(assignment.role)) fail(`${term}: invalid role for ${assignment.id}`);
-    if (assignment.isHead !== (assignment.role === "lead")) fail(`${term}: isHead must be true only for lead assignments (${assignment.id})`);
+    if (!["lead", "co-lead", "head", "co-head", "member"].includes(assignment.role)) fail(`${term}: invalid role for ${assignment.id}`);
+    if (assignment.isHead !== (assignment.role === "head")) fail(`${term}: isHead must be true only for Head assignments (${assignment.id})`);
   }
   const teamMemberPairs = assignments.map((item) => `${item.teamId}:${item.memberId}`);
   unique(teamMemberPairs, `${term} team/member assignments`);
@@ -86,7 +86,7 @@ if (tenures.find((item) => item.isCurrent)?.id === "2026-2027") {
   const currentAssignments = assignmentsByTerm.get("2026-2027") ?? [];
   for (const team of teams.filter((item) => item.status === "published")) {
     const teamAssignments = currentAssignments.filter((item) => item.teamId === team.id);
-    const heads = teamAssignments.filter((item) => item.role === "lead");
+    const heads = teamAssignments.filter((item) => item.role === "head");
     if (heads.length !== 1) fail(`Current team ${team.name} must have exactly one Head assignment`);
   }
 }

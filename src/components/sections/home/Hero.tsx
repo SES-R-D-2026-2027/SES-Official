@@ -21,7 +21,7 @@ export function Hero({ departments, activeProjects }: HeroProps) {
     <section aria-labelledby="hero-title" className="py-8 md:py-12">
       <Container>
         <div className="relative brutal rounded-brutal-lg bg-surface dot-grid p-5 shadow-brutal-lg sm:p-8 lg:p-12">
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-12">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
             <div className="flex flex-col items-start gap-6">
               <Tag color="yellow" className="whitespace-normal">
                 {copy.tag}
@@ -39,11 +39,11 @@ export function Hero({ departments, activeProjects }: HeroProps) {
               <Highlight className="flex min-h-28 max-w-xl items-center">{copy.intro}</Highlight>
 
               <div className="flex flex-col items-start gap-3">
-                <div className="flex flex-wrap gap-3">
-                  <Button href={siteConfig.cta.href} arrow>
+                <div className="grid w-full max-w-[27rem] grid-cols-2 gap-3">
+                  <Button href={siteConfig.cta.href} arrow className="w-full min-w-0 whitespace-normal px-3 py-2.5 text-center text-sm">
                     {copy.joinLabel}
                   </Button>
-                  <Button href={copy.seeHref} variant="ghost">
+                  <Button href={copy.seeHref} variant="ghost" className="w-full min-w-0 whitespace-normal px-3 py-2.5 text-center text-sm">
                     {copy.seeLabel}
                   </Button>
                 </div>
@@ -59,13 +59,10 @@ export function Hero({ departments, activeProjects }: HeroProps) {
               </ul>
             </div>
 
-            <div className="relative -mt-2 flex min-w-0 flex-col items-center justify-start gap-3 px-2 py-0 sm:px-5 lg:-mt-5">
+            <div className="relative -mt-2 flex min-w-0 flex-col items-center justify-start gap-1 px-1 py-0 sm:px-3 lg:-mt-5">
               <DepartmentMap departments={departments} centerLabel="SES core" />
-              <HandNote decorative={false} className="w-full justify-center text-center text-2xl font-semibold sm:text-3xl">
-                Drag a card anywhere to reveal the next!
-              </HandNote>
               <SequentialCardDeck
-                className="w-full"
+                className="mt-5 w-full"
                 intervalMs={3000}
                 cards={copy.floats.map((float, index) => ({
                   id: `home-deck-v1-${index}`,

@@ -1,39 +1,33 @@
-# SES Official Website · v1.3.0
+# SES Official Website · v1.3.3
 
-Static Next.js website for the Software Engineering Society at FAST-NUCES Islamabad. The frontend is exported as static HTML/CSS/JavaScript, public content is maintained in JSON files in Git, Pages CMS provides the editing interface, and GitHub Actions publishes the `out/` directory to GitHub Pages.
+Static Next.js website for the Software Engineering Society at FAST-NUCES Islamabad. Public content is maintained in JSON files in Git, Pages CMS provides the editing interface, and GitHub Actions publishes the static export to GitHub Pages.
 
 ## Version history
 
 - **v1.1.0 — Media storage migration:** media records and image files moved to Cloudflare-backed persistence using D1 metadata and R2 object storage.
-- **v1.2.0 — Static architecture:** moved the website from the dynamic Cloudflare Worker/D1/R2 runtime to a Next.js static export with GitHub Pages hosting and Git-managed JSON content. Existing legacy images may continue to load from the previous public media origin until migrated into `public/`.
-- **v1.3.0 — Team directory and applications:** expanded the roster from nine to twelve teams, added 121 distinct student profiles across 123 team assignments and public email links, updated the Research & Development navigation label, and introduced a required roll-number field with a Google Apps Script + private Google Sheets application workflow.
+- **v1.2.0 — Static architecture:** moved the website from the dynamic Cloudflare Worker/D1/R2 runtime to a Next.js static export with GitHub Pages hosting and Git-managed JSON content. Existing legacy images may continue to load from the previous public media origin until migrated.
+- **v1.3.0 — Team directory:** expanded the roster from nine to twelve teams, added 121 distinct student profiles across 123 team assignments and public email links, updated Research & Development navigation, and introduced mandatory roll-number collection on the Join form.
+- **v1.3.1 — Join and homepage refinements:** removed semester collection, switched the initial application workflow to email-only Apps Script delivery, removed the redundant hover detail panel and instruction note, and refined About page labels/title.
+- **v1.3.2 — Homepage layout correction:** refined the homepage team map and rotating progress-card layout, and removed the remaining About-page source notes.
+- **v1.3.3 — Roster and visual refinement:** restored the original single-ring twelve-team wheel with non-overlapping labels, refined homepage CTA/progress-card alignment, added the Workshop cross-team assignment for Alishba Nasir, and prepared the team-role model for the future Lead/Co-Lead tier above Head/Co-Head.
 
 ## Architecture
 
 ```text
-Pages CMS
-   │ edits public content JSON / uploads public media
-   ▼
-GitHub repository
-   ├── content/                 public website content
-   ├── public/images/           public image assets
-   ├── public/documents/        public downloadable documents
-   └── backend/google-apps-script/Code.gs
-          │ (separately deployed by the SES owner)
-          ▼
-      Private Google Spreadsheet + SES notification email
+Pages CMS → GitHub repository → GitHub Actions → Next.js static export → GitHub Pages
+                                      │
+                                      └── public website assets/content
 
-GitHub Actions → validate → typecheck → Next.js static export → GitHub Pages
+Join form → Google Apps Script web app → SES recruitment email inbox
 ```
 
-The public website has no D1, R2 upload API, admin API or server runtime. Applicant submissions are sent to the separately deployed Google Apps Script endpoint; applicant records are not written to this repository.
+The public website has no D1, R2 upload API, admin API or server runtime. The application endpoint is deployed separately as a Google Apps Script web app. For this initial phase it emails submitted details to the SES recruitment inbox; it does not store applications in a spreadsheet or repository.
 
 ## Local setup and verification
 
-Requirements: Node.js 22 (Node.js 20.9+ is the minimum required by this project) and npm.
+Requirements: Node.js 22 and npm (Node.js 20.9+ is the minimum required by this project).
 
 ```bash
-cp .env.example .env.local
 npm ci
 npm run validate:content
 npm run typecheck
@@ -41,18 +35,24 @@ npm run build
 npx serve out
 ```
 
-Open `http://localhost:3000`. The static export is generated in `out/`. For local testing of the submission endpoint, set `NEXT_PUBLIC_APPLICATION_ENDPOINT` in `.env.local` to the deployed Apps Script web-app URL and rebuild. Without that URL, the Join form remains disabled and will not pretend to submit data.
+Open `http://localhost:3000`. The static export is generated in `out/`.
+
+To test the Join form against a deployed Apps Script endpoint, create `.env.local` in the project root with:
+
+```dotenv
+NEXT_PUBLIC_APPLICATION_ENDPOINT=https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
+```
+
+Then rebuild with `npm run build`. Do not commit `.env.local`.
 
 ## Team content
-
-The current public roster is stored in:
 
 - `content/members/members.json`: one public profile per person, including public university email addresses.
 - `content/teams/teams.json`: the twelve team definitions.
 - `content/teams/assignments/2026-2027.json`: current team assignments and roles.
 - `content/tenures/tenures.json`: the active and future academic terms.
 
-The current roster has **123 team assignments** across **121 distinct students**. Two students are assigned to two teams. The duplicate Vareesha Abbas row in the supplied list has been consolidated into one PR & Marketing assignment. University roll numbers are not stored in the public member JSON, public CSV files or site pages. Team email icons use `mailto:` links.
+The current public roster has **124 team assignments** across **121 distinct students**. Three students have cross-team assignments. The duplicate Vareesha Abbas row in the supplied list has been consolidated into one PR & Marketing assignment. University roll numbers are not stored in public member JSON, public CSV files or site pages. Team email icons use `mailto:` links.
 
 ## Pages CMS
 
@@ -60,33 +60,34 @@ The current roster has **123 team assignments** across **121 distinct students**
 2. Open [Pages CMS](https://app.pagescms.org/) and sign in with GitHub.
 3. Install the Pages CMS GitHub App on the SES repository and select the `dev-v2` branch.
 4. Pages CMS reads `.pages.yml`; it manages public site settings, team/member records, events, projects, research and the Join page's open/closed state.
-5. Changes committed to the branch trigger the GitHub Actions workflow when that branch is configured in `.github/workflows/deploy.yml`.
+5. Changes committed to the branch trigger GitHub Actions when that branch is included in `.github/workflows/deploy.yml`.
 
-Pages CMS docs: https://pagescms.org/docs/ . Applicant responses are not a Pages CMS collection; they live only in the private spreadsheet described below.
+Pages CMS docs: https://pagescms.org/docs/. Applicant responses are not a Pages CMS collection.
 
-## Membership applications: Google Apps Script + Google Sheets
+## Membership applications: email delivery
 
-GitHub Pages cannot receive or securely store form submissions. v1.3.0 includes the form integration and the Apps Script backend source, but **live submissions remain disabled until the SES owner deploys and configures the endpoint**.
+GitHub Pages cannot process form submissions on its own. The Join form posts to a separately deployed Google Apps Script web app, which validates the official university email/roll-number match and emails the application details to `i253207@isb.nu.edu.pk`. The form has no semester field. Submitted roll numbers are used only for validation and are included in the private notification email; they are never published on the website.
 
-### Configure the private spreadsheet and endpoint
+### Configure the email endpoint
 
-1. Create a Google Spreadsheet owned by the SES recruitment administrator. Keep its sharing restricted to authorized reviewers; do not publish it or add applicant records to GitHub.
-2. Open **Extensions → Apps Script** from the spreadsheet and paste `backend/google-apps-script/Code.gs` into the script editor.
-3. In Apps Script, open **Project Settings → Script properties** and add `SPREADSHEET_ID` with the ID from the spreadsheet URL. The script creates an `Applications` sheet and its header row automatically.
-4. In Apps Script, choose **Deploy → New deployment → Web app**. Set **Execute as** to the spreadsheet owner and access to **Anyone**, subject to the university Google Workspace administrator's policy. Authorize the requested spreadsheet and email permissions, deploy, and copy the web-app URL ending in `/exec`.
-5. In the GitHub repository, open **Settings → Secrets and variables → Actions → Variables** and create `NEXT_PUBLIC_APPLICATION_ENDPOINT` with that web-app URL. The endpoint URL is public by design; do not put the spreadsheet ID or private applicant data in a public variable.
-6. In `content/applications/settings.json`, set `enabled` to `true` when recruitment opens and confirm `provider` is `apps-script`. The current configuration is intentionally disabled until steps 1–5 are completed.
-7. Rebuild and test a controlled submission. Confirm the row appears in the private `Applications` sheet and the notification arrives at `i253207@isb.nu.edu.pk` before opening the form publicly.
+1. Open [Google Apps Script](https://script.google.com/) and create a standalone project owned by the SES recruitment administrator.
+2. Replace the editor contents with `backend/google-apps-script/Code.gs` and save the project.
+3. Choose **Deploy → New deployment → Web app**.
+4. Set **Execute as** to **Me** and access to **Anyone**, subject to the university Google Workspace administrator's policy. Authorize the requested email permission and deploy.
+5. Copy the deployed web-app URL ending in `/exec`.
+6. In the SES GitHub repository, open **Settings → Secrets and variables → Actions → Variables** and add `NEXT_PUBLIC_APPLICATION_ENDPOINT` with the web-app URL. The endpoint URL is public by design; never put private credentials or applicant data in this variable.
+7. Re-run the GitHub Pages workflow or push a new commit to the deployment branch. The workflow injects the endpoint at build time; once the deployed site is rebuilt, the Join button becomes active.
+8. Submit one controlled test application and confirm the email arrives at `i253207@isb.nu.edu.pk` before announcing recruitment.
 
-The form requires full name, official `@isb.nu.edu.pk` email, roll number, semester, area of interest and applicant statement. The roll number must match the university email format: the first character is the campus code, the next two digits are the enrollment year, and the final four digits are the student ID (for example, the pattern is `iYYNNNN@isb.nu.edu.pk` → `YYI-NNNN`). The Apps Script checks that match and counts previous submissions for the same roll number. Every submission is retained as a new row with an incrementing application number; previous applications are not overwritten.
+The Apps Script validates required fields, official university email format, roll-number/email consistency, a hidden honeypot and a minimum form-completion time. It uses a script lock to prevent concurrent email operations. Each valid submission generates an email containing the applicant's name, university email, roll number, area of interest and statement. The applicant sees a confirmation page in a new tab if email delivery succeeds, or an error page if it fails.
 
-Each row includes an application ID, timestamp (Asia/Karachi), recruitment cycle, applicant details, application number, status and reviewer notes. New records start as `Pending`. An email notification containing the application details is sent to `i253207@isb.nu.edu.pk`. The native form POST opens a separate confirmation tab, which reports whether the application was recorded and whether the notification email was sent. If saving succeeds but the notification email fails, the confirmation page still reports that the application was recorded. The response tab returns applicants to the default SES Join page; update `returnUrl` in `Code.gs` if the website URL changes.
+This email-only phase does not create an application database or count repeat applicants. Keep the Apps Script project and the destination inbox access restricted. Because the endpoint accepts public submissions, monitor Apps Script quota/abuse; introduce stronger rate-limiting or CAPTCHA if spam becomes an issue. Do not put applicant records, roll numbers, credentials or the Apps Script deployment URL in public content files unnecessarily.
 
-Selected candidates can be added to the public team JSON files manually after review. The public website exposes the selected member's name, role and university email only; roll numbers, review notes and unsuccessful applicant records remain in the private spreadsheet. The Apps Script endpoint includes server-side format checks, a hidden honeypot, a submission-time check, spreadsheet formula-injection protection and a script lock. Because it is a public endpoint, monitor usage and Apps Script quotas; add CAPTCHA or stronger abuse controls if the form receives spam.
+When the later recruitment-management workflow is introduced, migrate from inbox-only handling to a private data store with application history and review statuses. Do not put unsuccessful applicant records or reviewer notes in the public repository.
 
 ## Media
 
-New images uploaded through Pages CMS are stored under `public/images/` and exported as static assets. Documents are stored under `public/documents/`. The source archive did not contain the old image binaries; existing `/media/...` references continue to use `NEXT_PUBLIC_LEGACY_MEDIA_ORIGIN` (the previous SES Worker media route) until those images are migrated. Do not remove the legacy media service before verifying the migration.
+New images uploaded through Pages CMS are stored under `public/images/` and exported as static assets. Documents are stored under `public/documents/`. Existing `/media/...` references may continue to use `NEXT_PUBLIC_LEGACY_MEDIA_ORIGIN` (the previous SES Worker media route) until those images are migrated. Do not remove the legacy media service before verifying that migration.
 
 ## GitHub Pages deployment
 
@@ -95,7 +96,7 @@ The workflow derives the project-site base path from the repository name and set
 - `NEXT_PUBLIC_CUSTOM_DOMAIN` = `true`
 - `NEXT_PUBLIC_SITE_URL` = your custom HTTPS domain
 
-For the Join form, also configure `NEXT_PUBLIC_APPLICATION_ENDPOINT` as described above. GitHub Pages must use **GitHub Actions** as the deployment source. A run from `dev-v2` deploys that build to the repository's GitHub Pages site; it is not an isolated preview deployment.
+For Join form email delivery, configure `NEXT_PUBLIC_APPLICATION_ENDPOINT` as described above. GitHub Pages must use **GitHub Actions** as the deployment source. A run from `dev-v2` deploys that build to the repository's GitHub Pages site; it is not an isolated preview deployment.
 
 ## Validation
 

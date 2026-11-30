@@ -6,6 +6,8 @@ import { mediaUrl } from "@/lib/media/url";
 interface BuildMetadataOptions {
   /** Page title without the site suffix; omit for the homepage. */
   title?: string;
+  /** Set false to use the exact page title without the site suffix. */
+  titleSuffix?: boolean;
   description?: string;
   /** Route path, e.g. "/events/hackathon". Used for the canonical URL and Open Graph. */
   path?: string;
@@ -18,12 +20,13 @@ interface BuildMetadataOptions {
 /** One helper for every page's metadata: unique title + description, canonical URL, Open Graph. */
 export function buildMetadata({
   title,
+  titleSuffix = true,
   description = siteConfig.description,
   path = "/",
   image,
   noIndex = false,
 }: BuildMetadataOptions = {}): Metadata {
-  const fullTitle = title ? `${title} · ${siteConfig.shortName}` : siteConfig.name;
+  const fullTitle = title ? (titleSuffix ? `${title} · ${siteConfig.shortName}` : title) : siteConfig.name;
   const images = image ? [{ url: mediaUrl(image) ?? image }] : undefined;
   const canonicalPath = withBasePath(path);
 

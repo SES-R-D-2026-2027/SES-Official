@@ -44,8 +44,12 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
   if (!result) notFound();
 
   const { department, members } = result;
-  const leaders = members.filter((member) => member.role === "head");
-  const contributors = members.filter((member) => member.role === "member");
+  const leadershipPriority: Record<string, number> = { lead: 0, "co-lead": 1, head: 2, "co-head": 3 };
+  const orderedMembers = [...members].sort((a, b) =>
+    (leadershipPriority[a.role] ?? 4) - (leadershipPriority[b.role] ?? 4) || a.order - b.order,
+  );
+  const leaders = orderedMembers.filter((member) => member.role in leadershipPriority);
+  const contributors = orderedMembers.filter((member) => member.role === "member");
 
   return (
     <>
@@ -76,7 +80,7 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <p className="font-display text-3xl font-bold">{leaders.length}</p>
-                  <p className="text-sm text-muted">Heads & vice-heads</p>
+                  <p className="text-sm text-muted">Leadership roles</p>
                 </div>
                 <div>
                   <p className="font-display text-3xl font-bold">{members.length}</p>
@@ -93,12 +97,12 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <h2 id="people-title" className="text-h2 font-bold">People on this team</h2>
-            <p className="max-w-2xl text-muted">Meet the current leads, co-leads and listed team members.</p>
+            <p className="max-w-2xl text-muted">Meet the current leads, co-leads, heads, co-heads and officers.</p>
           </div>
 
-          {members.length ? (
+          {orderedMembers.length ? (
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {members.map((member) => (
+              {orderedMembers.map((member) => (
                 <li key={member.id}>
                   <Card color={department.color} className="flex h-full items-center gap-4">
                     <Avatar

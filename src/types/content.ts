@@ -49,7 +49,7 @@ export interface TeamMember extends Base {
   email?: string;
   position: string;
   departmentId?: string;
-  role: "leadership" | "head" | "member" | "advisor";
+  role: "leadership" | "lead" | "co-lead" | "head" | "co-head" | "member" | "advisor";
   socials?: { linkedin?: string; github?: string; website?: string };
   photo?: Media;
   bio?: string;
