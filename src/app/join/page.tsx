@@ -47,7 +47,7 @@ export default function JoinPage() {
                   SES brings students together around software, research, creative work, events, and shared campus experiences.
                 </p>
                 <a
-                  href="https://github.com/SES-R-D-2026-2027"
+                  href="https://github.com/software-engineering-society"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-5 inline-flex items-center gap-2 rounded-brutal-sm border-brutal bg-white px-3 py-2 text-sm font-bold text-ink transition-colors hover:bg-yellow"

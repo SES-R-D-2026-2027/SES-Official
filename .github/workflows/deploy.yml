@@ -43,7 +43,7 @@ jobs:
         run: |
           REPOSITORY_NAME="${GITHUB_REPOSITORY#*/}"
           OWNER="${GITHUB_REPOSITORY_OWNER,,}"
-          if [ "$CUSTOM_DOMAIN" = "true" ]; then
+          if [ "$CUSTOM_DOMAIN" = "true" ] || [ "$REPOSITORY_NAME" = "$OWNER.github.io" ]; then
             echo "NEXT_PUBLIC_BASE_PATH=" >> "$GITHUB_ENV"
           elif [ -n "$CUSTOM_BASE_PATH" ]; then
             echo "NEXT_PUBLIC_BASE_PATH=$CUSTOM_BASE_PATH" >> "$GITHUB_ENV"
@@ -52,6 +52,8 @@ jobs:
           fi
           if [ -n "$CUSTOM_SITE_URL" ]; then
             echo "NEXT_PUBLIC_SITE_URL=$CUSTOM_SITE_URL" >> "$GITHUB_ENV"
+          elif [ "$REPOSITORY_NAME" = "$OWNER.github.io" ]; then
+            echo "NEXT_PUBLIC_SITE_URL=https://$OWNER.github.io" >> "$GITHUB_ENV"
           else
             echo "NEXT_PUBLIC_SITE_URL=https://$OWNER.github.io/$REPOSITORY_NAME" >> "$GITHUB_ENV"
           fi

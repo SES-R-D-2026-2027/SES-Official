@@ -1,4 +1,4 @@
-# SES Official Website · v1.3.8
+# SES Official Website · v1.3.9
 
 Static Next.js website for the Software Engineering Society at FAST-NUCES Islamabad. Public content is maintained in JSON files in Git, Pages CMS provides the editing interface, and GitHub Actions publishes the static export to GitHub Pages.
 
@@ -15,6 +15,7 @@ Static Next.js website for the Software Engineering Society at FAST-NUCES Islama
 - **v1.3.6** — Roster, role hierarchy and portrait path consolidation.
 - **v1.3.7** — Team member flip cards, role-based presentation, image focal-point controls and image loading refinements.
 - **v1.3.8** — Advisor and mentor card refinements; repository-local logo and favicon assets.
+- **v1.3.9** — GitHub organization/repository links and root-level Pages deployment configuration.
 
 ## Architecture
 
@@ -94,7 +95,7 @@ Do not put applicant records, roll numbers, reviewer notes or credentials in pub
 
 ## GitHub Pages deployment
 
-The deployment workflow derives the project-site base path from the repository name and sets the canonical site URL automatically. In repository **Settings → Pages**, set the publishing source to **GitHub Actions**.
+The deployment workflow detects whether the repository is an organization/user site (`OWNER.github.io`) or a project site, then configures the correct base path and canonical URL automatically. In repository **Settings → Pages**, set the publishing source to **GitHub Actions**.
 
 For a custom domain, add these Actions repository variables:
 

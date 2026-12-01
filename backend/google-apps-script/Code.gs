@@ -1,6 +1,6 @@
 const SES_APPLICATION_CONFIG = {
   notificationEmail: "i253207@isb.nu.edu.pk",
-  returnUrl: "https://ses-r-d-2026-2027.github.io/SES-Official/join/",
+  returnUrl: "https://software-engineering-society.github.io/join/",
   recruitmentCycle: "2026-2027",
   maxMessageLength: 5000,
 };
