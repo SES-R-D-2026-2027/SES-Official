@@ -8,6 +8,7 @@ const SES_APPLICATION_CONFIG = {
   spreadsheetProperty: "APPLICATION_SPREADSHEET_ID",
 };
 
+// Applicant Type is appended to preserve the existing spreadsheet's column order.
 const SES_APPLICATION_HEADERS = [
   "Submission ID",
   "Submitted At (Asia/Karachi)",
@@ -19,12 +20,13 @@ const SES_APPLICATION_HEADERS = [
   "Applicant Statement",
   "Applicant Confirmation Email",
   "SES Notification Email",
+  "Applicant Type",
 ];
 
 /**
- * Run once from the Apps Script editor as the deployment owner.
- * Creates the private application spreadsheet and stores its ID in Script Properties.
- * Running it again reuses the same spreadsheet instead of creating duplicates.
+ * Run after deploying this script to ensure the private spreadsheet exists
+ * and migrate an older header row by appending any newly required columns.
+ * Running it again reuses the same spreadsheet.
  */
 function setupApplicationSpreadsheet() {
   const properties = PropertiesService.getScriptProperties();
@@ -70,6 +72,14 @@ function submitApplication(params) {
 
   const fullName = clean(params.fullName, 120);
   const email = clean(params.email, 254).toLowerCase();
+  const applicantTypeKey = clean(params.applicantType || "student", 30).toLowerCase();
+  const applicantTypes = {
+    student: "Student",
+    mentor: "Mentor / Faculty",
+    other: "Other",
+  };
+  const applicantType = applicantTypes[applicantTypeKey];
+  const isStudent = applicantTypeKey === "student";
   const rollNumber = clean(params.rollNumber, 8).toUpperCase();
   const interestValue = clean(params.interest, 80);
   const interestLabels = {
@@ -79,29 +89,58 @@ function submitApplication(params) {
     events: "Events and Operations",
     marketing: "Marketing and Communications",
     exploring: "Still exploring",
+    mentorship: "Mentorship / Faculty guidance",
+    collaboration: "Research or industry collaboration",
+    feedback: "Society feedback",
+    other: "Other",
   };
-  const interest = interestLabels[interestValue];
+  const interest = interestLabels[interestValue] || "";
   const message = clean(params.message, SES_APPLICATION_CONFIG.maxMessageLength);
   const recruitmentCycle = SES_APPLICATION_CONFIG.recruitmentCycle;
 
-  if (fullName.length < 2 || !/^[A-Za-z0-9._%+-]+@isb\.nu\.edu\.pk$/.test(email)) {
-    return failure("Enter your name and official university email address.");
+  if (!applicantType) {
+    return failure("Select whether you are applying as a student, mentor / faculty member, or other applicant.");
   }
-  if (!/^\d{2}[A-Z]-\d{4}$/.test(rollNumber)) {
-    return failure("Enter a valid university roll number.");
+  if (fullName.length < 2 || !isValidEmailAddress(email)) {
+    return failure("Enter your name and a valid email address.");
+  }
+  if (interestValue && !interest) {
+    return failure("Select a valid area of interest.");
   }
 
-  // The email local part encodes campus + enrollment year + student ID.
-  const emailParts = email.match(/^([ikl])(\d{2})(\d{4})@isb\.nu\.edu\.pk$/i);
-  if (!emailParts) {
-    return failure("The university email address is not in the expected student format.");
-  }
-  const emailRollNumber = emailParts[2] + emailParts[1].toUpperCase() + "-" + emailParts[3];
-  if (emailRollNumber !== rollNumber) {
-    return failure("The roll number does not match the university email address.");
-  }
-  if (!interest || message.length < 10) {
-    return failure("Complete all required application fields.");
+  if (isStudent) {
+    // FAST-NUCES campus codes: Karachi (K), Lahore (L), Islamabad (I),
+    // Peshawar (P), Chiniot-Faisalabad (F), and Multan (M).
+    const campusCodes = ["K", "L", "I", "P", "F", "M"];
+    const rollParts = rollNumber.match(/^(\d{2})([A-Z])-(\d{4})$/);
+    if (!rollParts || campusCodes.indexOf(rollParts[2]) === -1) {
+      return failure("Enter a valid FAST-NUCES roll number for Karachi (K), Lahore (L), Islamabad (I), Peshawar (P), Faisalabad (F), or Multan (M), in YYX-XXXX format.");
+    }
+
+    // Student email local part: campus initial + two-digit intake year + four-digit ID.
+    // Accept nu.edu.pk and its subdomains, e.g. k001234@khi.nu.edu.pk.
+    const emailParts = email.match(/^([KLIPFM])(\d{2})(\d{4})@((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)*)nu\.edu\.pk$/i);
+    if (!emailParts) {
+      return failure("Use your official FAST-NUCES student email ending in nu.edu.pk, for example k001234@khi.nu.edu.pk.");
+    }
+
+    const emailCampusCode = emailParts[1].toUpperCase();
+    const emailRollNumber = emailParts[2] + emailCampusCode + "-" + emailParts[3];
+    if (emailRollNumber !== rollNumber) {
+      return failure("The campus letter and student ID in your email must match your roll number.");
+    }
+
+    // Where a recognized campus subdomain is used, it must agree with the
+    // campus letter in the email local part. Root nu.edu.pk also remains valid.
+    const campusDomains = { khi: "K", lhr: "L", isb: "I", pwr: "P", cfd: "F", mtn: "M" };
+    const subdomains = emailParts[4].split(".").filter(Boolean);
+    const campusSubdomain = subdomains.length ? subdomains[subdomains.length - 1].toLowerCase() : "";
+    if (campusDomains[campusSubdomain] && campusDomains[campusSubdomain] !== emailCampusCode) {
+      return failure("The campus in your FAST-NUCES email domain does not match your roll number.");
+    }
+    if (!interest || message.length < 10) {
+      return failure("Students must select an area of interest and provide a statement of at least 10 characters.");
+    }
   }
 
   const spreadsheetId = PropertiesService.getScriptProperties()
@@ -131,6 +170,7 @@ function submitApplication(params) {
       message,
       "Pending",
       "Pending",
+      applicantType,
     ].map(function (value) {
       return typeof value === "string" ? safeSheetValue(value) : value;
     });
@@ -145,7 +185,15 @@ function submitApplication(params) {
     let teamEmailStatus = "Failed";
 
     try {
-      sendApplicantConfirmation({ fullName: fullName, email: email, rollNumber: rollNumber, interest: interest, recruitmentCycle: recruitmentCycle });
+      sendApplicantConfirmation({
+        fullName: fullName,
+        email: email,
+        rollNumber: rollNumber,
+        interest: interest,
+        applicantType: applicantType,
+        isStudent: isStudent,
+        recruitmentCycle: recruitmentCycle,
+      });
       applicantEmailSent = true;
       applicantEmailStatus = "Sent";
     } catch (error) {
@@ -159,6 +207,7 @@ function submitApplication(params) {
         rollNumber: rollNumber,
         interest: interest,
         message: message,
+        applicantType: applicantType,
         recruitmentCycle: recruitmentCycle,
         submittedAt: submittedAt,
         submissionId: submissionId,
@@ -182,14 +231,14 @@ function submitApplication(params) {
       ok: true,
       applicantEmailSent: applicantEmailSent,
       teamEmailSent: teamEmailSent,
-      title: "Application received",
+      title: "Submission received",
       message: applicantEmailSent
-        ? "Your application has been saved successfully. A confirmation email has been sent to your university email address."
-        : "Your application has been saved successfully, but the confirmation email could not be sent. Please contact SES if you need confirmation.",
+        ? "Your submission has been saved successfully. A confirmation email has been sent to your email address."
+        : "Your submission has been saved successfully, but the confirmation email could not be sent. Please contact SES if you need confirmation.",
     };
   } catch (error) {
     console.error("Could not save SES application: " + error);
-    return failure("Your application could not be saved. Please try again later or contact SES directly.");
+    return failure("Your submission could not be saved. Please try again later or contact SES directly.");
   } finally {
     lock.releaseLock();
   }
@@ -210,34 +259,59 @@ function ensureApplicationSheet(spreadsheet) {
 
   if (sheet.getLastRow() === 0) {
     sheet.getRange(1, 1, 1, SES_APPLICATION_HEADERS.length).setValues([SES_APPLICATION_HEADERS]);
+  } else {
+    // Add newly introduced columns to the right; never overwrite existing application data.
+    const lastColumn = Math.max(sheet.getLastColumn(), 1);
+    const existingHeaders = sheet.getRange(1, 1, 1, lastColumn).getValues()[0].map(function (value) {
+      return String(value || "").trim();
+    });
+    let nextColumn = lastColumn + 1;
+    SES_APPLICATION_HEADERS.forEach(function (header) {
+      if (existingHeaders.indexOf(header) === -1) {
+        sheet.getRange(1, nextColumn).setValue(header);
+        nextColumn += 1;
+      }
+    });
   }
   return sheet;
 }
 
 function sendApplicantConfirmation(application) {
-  const subject = "Your SES membership application has been received";
+  const subject = application.isStudent
+    ? "Your SES membership application has been received"
+    : "Your message to SES has been received";
+  const intro = application.isStudent
+    ? "Thank you for applying to join the Software Engineering Society (SES) at FAST-NUCES."
+    : "Thank you for reaching out to the Software Engineering Society (SES) at FAST-NUCES Islamabad.";
+  const confirmation = application.isStudent
+    ? "Your membership application has been received for the " + application.recruitmentCycle + " recruitment cycle."
+    : "Your submission has been received. The SES team will review your message and contact you if a response is needed.";
+  const details = [
+    "Applicant type: " + application.applicantType,
+    application.rollNumber ? "Roll number: " + application.rollNumber : "",
+    application.interest ? "Area of interest: " + application.interest : "",
+  ].filter(Boolean);
   const body = [
     "Hello " + application.fullName + ",",
     "",
-    "Thank you for applying to join the Software Engineering Society (SES) at FAST-NUCES Islamabad.",
-    "Your application has been received and recorded for the " + application.recruitmentCycle + " recruitment cycle.",
+    intro,
+    confirmation,
     "",
-    "Application details:",
-    "Roll number: " + application.rollNumber,
-    "Area of interest: " + application.interest,
-    "",
-    "The SES team will review your application and contact you about the next steps.",
+    "Submission details:",
+    details.join("\n"),
     "",
     "Regards,",
     "SES Recruitment Team",
     "Software Engineering Society · FAST-NUCES Islamabad",
   ].join("\n");
+  const htmlDetails = details.map(function (detail) {
+    return "<li>" + escapeHtml(detail) + "</li>";
+  }).join("");
   const htmlBody = [
     "<p>Hello " + escapeHtml(application.fullName) + ",</p>",
-    "<p>Thank you for applying to join the <strong>Software Engineering Society (SES)</strong> at FAST-NUCES Islamabad.</p>",
-    "<p>Your application has been received and recorded for the <strong>" + escapeHtml(application.recruitmentCycle) + "</strong> recruitment cycle.</p>",
-    "<p><strong>Application details</strong><br>Roll number: " + escapeHtml(application.rollNumber) + "<br>Area of interest: " + escapeHtml(application.interest) + "</p>",
-    "<p>The SES team will review your application and contact you about the next steps.</p>",
+    "<p>" + escapeHtml(intro) + "</p>",
+    "<p>" + escapeHtml(confirmation) + "</p>",
+    "<p><strong>Submission details</strong></p><ul>" + htmlDetails + "</ul>",
     "<p>Regards,<br><strong>SES Recruitment Team</strong><br>Software Engineering Society · FAST-NUCES Islamabad</p>",
   ].join("");
 
@@ -257,21 +331,37 @@ function sendTeamNotification(application) {
     to: SES_APPLICATION_CONFIG.notificationEmail,
     replyTo: application.email,
     name: "SES Recruitment",
-    subject: "New SES application — " + application.fullName + " (" + application.rollNumber + ")",
+    subject: "New SES submission — " + application.fullName + " (" + application.applicantType + ")",
     body: [
-      "A new SES membership application has been saved to the private application spreadsheet.",
+      "A new SES submission has been saved to the private application spreadsheet.",
       "",
       "Submission ID: " + application.submissionId,
       "Submitted at: " + submittedAt,
       "Recruitment cycle: " + application.recruitmentCycle,
+      "Applicant type: " + application.applicantType,
       "Name: " + application.fullName,
-      "University email: " + application.email,
-      "Roll number: " + application.rollNumber,
-      "Area of interest: " + application.interest,
+      "Email: " + application.email,
+      "Roll number: " + (application.rollNumber || "Not provided"),
+      "Area of interest: " + (application.interest || "Not provided"),
       "",
-      "Applicant statement:",
-      application.message,
+      "Applicant statement / feedback:",
+      application.message || "Not provided",
     ].join("\n"),
+  });
+}
+
+function isValidEmailAddress(email) {
+  if (!email || email.length > 254 || /\s/.test(email)) return false;
+  const parts = email.match(/^([^@]+)@([^@]+)$/);
+  if (!parts) return false;
+  const local = parts[1];
+  const domain = parts[2];
+  if (local.length > 64 || !/^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+$/i.test(local) || local.startsWith(".") || local.endsWith(".") || local.indexOf("..") !== -1) {
+    return false;
+  }
+  const labels = domain.split(".");
+  return labels.length >= 2 && labels.every(function (label) {
+    return label.length <= 63 && /^[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?$/i.test(label);
   });
 }
 
@@ -291,7 +381,7 @@ function safeSheetValue(value) {
 function failure(message) {
   return {
     ok: false,
-    title: "Application not submitted",
+    title: "Submission not received",
     message: message,
   };
 }

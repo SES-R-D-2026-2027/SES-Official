@@ -7,7 +7,7 @@ import { Input, Select, Textarea } from "@/components/ui/Field";
 import { Tag } from "@/components/ui/Tag";
 import { applicationEndpoint, applicationSettings } from "@/lib/data/applications";
 
-const interestOptions = [
+const studentInterestOptions = [
   { value: "development", label: "Software Development" },
   { value: "research", label: "Research and Development" },
   { value: "design", label: "Media and Graphics" },
@@ -16,14 +16,30 @@ const interestOptions = [
   { value: "exploring", label: "Still exploring" },
 ];
 
+const externalInterestOptions = [
+  { value: "mentorship", label: "Mentorship / Faculty guidance" },
+  { value: "collaboration", label: "Research or industry collaboration" },
+  { value: "feedback", label: "Society feedback" },
+  { value: "other", label: "Other" },
+];
+
+type ApplicantType = "student" | "mentor" | "other";
 type SubmissionStatus = "idle" | "confirmation-open";
+
+const applicantTypeOptions = [
+  { value: "student", label: "FAST-NUCES student" },
+  { value: "mentor", label: "Mentor / Faculty member" },
+  { value: "other", label: "Other" },
+];
 
 export function JoinApplicationForm() {
   const [status, setStatus] = useState<SubmissionStatus>("idle");
   const [startedAt, setStartedAt] = useState("");
+  const [applicantType, setApplicantType] = useState<ApplicantType>("student");
 
   const endpointConfigured = applicationSettings.provider === "apps-script" && Boolean(applicationEndpoint);
   const formEnabled = applicationSettings.enabled && endpointConfigured;
+  const isStudent = applicantType === "student";
 
   useEffect(() => {
     setStartedAt(String(Date.now()));
@@ -34,7 +50,6 @@ export function JoinApplicationForm() {
       event.preventDefault();
       return;
     }
-
     // The native form POST opens the Apps Script result page in a new tab.
     // This avoids CORS and cross-origin iframe restrictions while showing the
     // backend's actual saved/failed result to the applicant.
@@ -56,6 +71,15 @@ export function JoinApplicationForm() {
         <span className="font-mono text-xs text-muted">All fields marked * are required</span>
       </div>
 
+      <Select
+        label="I am applying as"
+        name="applicantType"
+        options={applicantTypeOptions}
+        defaultValue="student"
+        required
+        onChange={(event) => setApplicantType(event.target.value as ApplicantType)}
+      />
+
       <div className="grid gap-5 sm:grid-cols-2">
         <Input
           label="Full name"
@@ -66,40 +90,48 @@ export function JoinApplicationForm() {
           required
         />
         <Input
-          label="University email"
+          label={isStudent ? "FAST-NUCES email" : "Email address"}
           name="email"
           type="email"
-          placeholder="i253207@isb.nu.edu.pk"
+          placeholder={isStudent ? "k001234@khi.nu.edu.pk" : "name@example.com"}
           autoComplete="email"
-          pattern="[A-Za-z0-9._%+-]+@isb[.]nu[.]edu[.]pk"
-          title="Use your official FAST-NUCES email, for example i253207@isb.nu.edu.pk."
+          hint={isStudent
+            ? "Use your official FAST-NUCES email ending in nu.edu.pk. Its student code must match your roll number."
+            : "Any valid email address is accepted."}
           required
         />
-        <Input
-          label="University roll number"
-          name="rollNumber"
-          placeholder="25I-3207"
-          pattern="[0-9]{2}[A-Za-z]-[0-9]{4}"
-          autoCapitalize="characters"
-          maxLength={8}
-          required
-        />
+        {isStudent && (
+          <Input
+            label="University roll number"
+            name="rollNumber"
+            placeholder="00K-1234"
+            pattern="[0-9]{2}[KkLlIiPpFfMm]-[0-9]{4}"
+            title="Use YYX-XXXX with K, L, I, P, F, or M as the campus code; for example 00K-1234."
+            autoCapitalize="characters"
+            maxLength={8}
+            required
+          />
+        )}
         <Select
-          label="Area of interest"
+          key={applicantType}
+          label={isStudent ? "Area of interest" : "Area of interest (optional)"}
           name="interest"
-          options={interestOptions}
+          options={isStudent ? studentInterestOptions : externalInterestOptions}
           placeholder="Choose an area"
-          required
+          required={isStudent}
         />
       </div>
 
       <Textarea
-        label="Tell us about yourself"
+        label={isStudent ? "Tell us about yourself" : "Interests or feedback (optional)"}
         name="message"
         rows={5}
         maxLength={5000}
-        placeholder="Your interests, skills, ideas, or what you would like to explore with SES..."
-        required
+        placeholder={isStudent
+          ? "Your interests, skills, ideas, or what you would like to explore with SES..."
+          : "Share your interests, feedback, mentorship offer, or anything you'd like the SES team to know..."}
+        required={isStudent}
+        minLength={isStudent ? 10 : undefined}
       />
 
       <input type="hidden" name="recruitmentCycle" value={applicationSettings.recruitmentCycle} />
@@ -113,7 +145,7 @@ export function JoinApplicationForm() {
         <p className="max-w-md text-sm leading-relaxed text-muted">
           {applicationSettings.enabled
             ? endpointConfigured
-              ? "Your application is saved to a private SES spreadsheet. A confirmation email is sent to your university address."
+              ? "Your submission is saved to a private SES spreadsheet. A confirmation email is sent to the address you provide."
               : "The application email service still needs to be connected. Submissions will open once it is configured."
             : applicationSettings.closedMessage}
         </p>
@@ -128,7 +160,7 @@ export function JoinApplicationForm() {
           <div>
             <p className="font-display font-bold">Check the new tab for your result</p>
             <p className="mt-1 text-sm leading-relaxed">
-              The confirmation page will confirm whether your application email was sent. Check it before trying again.
+              The confirmation page will confirm whether your submission was saved and whether its email was sent. Check it before trying again.
             </p>
           </div>
         </div>
