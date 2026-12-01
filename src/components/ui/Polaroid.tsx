@@ -1,7 +1,7 @@
 import { Camera } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { mediaUrl } from "@/lib/media/url";
+import { publicAssetUrl } from "@/lib/assets/url";
 import { tilt, type Tilt } from "./variants";
 
 export interface PolaroidProps {
@@ -34,7 +34,7 @@ export function Polaroid({
     >
       <div className="relative aspect-4/3 overflow-hidden rounded-brutal-sm bg-tile-blue border-brutal">
         {image ? (
-          <Image src={mediaUrl(image.src) ?? image.src} alt={image.alt} fill sizes={sizes} className="object-contain object-center" />
+          <Image src={publicAssetUrl(image.src) ?? image.src} alt={image.alt} fill sizes={sizes} className="object-contain object-center" />
         ) : (
           <div
             role="img"

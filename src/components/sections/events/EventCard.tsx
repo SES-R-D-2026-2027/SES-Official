@@ -7,7 +7,7 @@ import { Sticker } from "@/components/ui/Sticker";
 import { Tag } from "@/components/ui/Tag";
 import { calendarDate, formatShortDate, formatTime, formatWeekday } from "@/lib/utils";
 import { categoryColor, categoryLabel, type EventListItem } from "./eventUtils";
-import { mediaUrl } from "@/lib/media/url";
+import { publicAssetUrl } from "@/lib/assets/url";
 
 export interface EventCardProps {
   event: EventListItem;
@@ -46,7 +46,7 @@ export function EventCard({ event, past = false }: EventCardProps) {
       {event.coverImage && (
         <div className="relative aspect-video overflow-hidden rounded-brutal-sm bg-surface border-brutal md:aspect-square md:w-36 md:shrink-0 md:self-start">
           <Image
-            src={mediaUrl(event.coverImage.url) ?? event.coverImage.url}
+            src={publicAssetUrl(event.coverImage.url) ?? event.coverImage.url}
             alt={event.coverImage.alt}
             fill
             sizes="(min-width: 768px) 144px, 100vw"

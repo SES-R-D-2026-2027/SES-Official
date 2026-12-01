@@ -13,7 +13,7 @@ import { getPastEvents, getUpcomingEvents } from "@/lib/data/events";
 import { buildMetadata } from "@/lib/seo";
 import { formatDate, formatTime, formatWeekday } from "@/lib/utils";
 import type { Media } from "@/types/content";
-import { mediaUrl } from "@/lib/media/url";
+import { publicAssetUrl } from "@/lib/assets/url";
 
 type EventPageProps = { params: Promise<{ slug: string }> };
 
@@ -154,7 +154,7 @@ export default async function EventPage({ params }: EventPageProps) {
                 className="relative aspect-4/3 overflow-hidden rounded-brutal bg-surface brutal"
               >
                 <Image
-                  src={mediaUrl(photo.url) ?? photo.url}
+                  src={publicAssetUrl(photo.url) ?? photo.url}
                   alt={photo.alt}
                   fill
                   sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 100vw"

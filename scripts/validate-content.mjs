@@ -16,6 +16,29 @@ function unique(values, label) {
   }
 }
 
+
+function rejectLegacyMedia(value, source) {
+  if (typeof value === "string" && (value.startsWith("/media/") || value.includes("ses-official.fastnuces.workers.dev"))) {
+    fail(`${source}: legacy Worker media reference is not allowed (${value})`);
+  } else if (Array.isArray(value)) {
+    value.forEach((entry, index) => rejectLegacyMedia(entry, `${source}[${index}]`));
+  } else if (value && typeof value === "object") {
+    for (const [key, entry] of Object.entries(value)) rejectLegacyMedia(entry, `${source}.${key}`);
+  }
+}
+
+function validateContentFiles(directory) {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const absolute = path.join(directory, entry.name);
+    if (entry.isDirectory()) validateContentFiles(absolute);
+    else if (entry.isFile() && entry.name.endsWith(".json")) {
+      rejectLegacyMedia(read(path.relative(root, absolute)), path.relative(root, absolute));
+    }
+  }
+}
+
+validateContentFiles(path.join(root, "content"));
+
 const members = read("content/members/members.json");
 const teams = read("content/teams/teams.json");
 const events = read("content/events/events.json");

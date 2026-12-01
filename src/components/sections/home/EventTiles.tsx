@@ -9,7 +9,7 @@ import { Tag } from "@/components/ui/Tag";
 import { isEnabled } from "@/config/features";
 import type { Event, EventCategory, Media, TileColor } from "@/types/content";
 import { calendarDate, cn, formatDate, formatTime, formatWeekday } from "@/lib/utils";
-import { mediaUrl } from "@/lib/media/url";
+import { publicAssetUrl } from "@/lib/assets/url";
 
 // Tiles for the homepage events bento (DESIGN.md §6.5). All are Server Components; the
 // FilterGrid island decides which event tiles show. Grid cells are <li>, so tiles render as
@@ -82,7 +82,7 @@ export function FeaturedEventTile({ event }: { event: Event }) {
       {event.coverImage && (
         <div className="relative aspect-video overflow-hidden rounded-brutal-sm bg-surface border-brutal lg:aspect-5/2">
           <Image
-            src={mediaUrl(event.coverImage.url) ?? event.coverImage.url}
+            src={publicAssetUrl(event.coverImage.url) ?? event.coverImage.url}
             alt={event.coverImage.alt}
             fill
             sizes="(min-width: 1024px) 560px, (min-width: 768px) 90vw, 100vw"
@@ -252,7 +252,7 @@ export function LastEventTile({ event }: { event: Event }) {
         Last event
       </Tag>
       <Polaroid
-        image={image && { src: mediaUrl(image.url) ?? image.url, alt: image.alt }}
+        image={image && { src: publicAssetUrl(image.url) ?? image.url, alt: image.alt }}
         caption="missed it? next time!"
         tilt="right"
         sizes="(min-width: 1024px) 220px, (min-width: 768px) 45vw, 90vw"
@@ -306,7 +306,7 @@ export function PastEventsTile({ events, href }: { events: Event[]; href: string
             {typeof photo === "string" ? (
               <Sticker shape="hexagon" color={photo} rotate="0" className="m-auto size-full p-4" />
             ) : (
-              <Image src={mediaUrl(photo.url) ?? photo.url} alt="" fill sizes="112px" className="object-contain object-center" />
+              <Image src={publicAssetUrl(photo.url) ?? photo.url} alt="" fill sizes="112px" className="object-contain object-center" />
             )}
           </li>
         ))}

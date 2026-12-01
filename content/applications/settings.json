@@ -1,7 +1,6 @@
 {
   "enabled": true,
   "provider": "apps-script",
-  "formUrl": "",
   "recruitmentCycle": "2026-2027",
   "closedMessage": "Applications are currently closed. Follow SES channels for the next recruitment announcement."
 }

@@ -2,8 +2,7 @@ import settings from "../../../content/applications/settings.json";
 
 export interface ApplicationSettings {
   enabled: boolean;
-  provider: "none" | "apps-script" | "google-forms" | "external";
-  formUrl: string;
+  provider: "apps-script";
   recruitmentCycle: string;
   closedMessage: string;
 }

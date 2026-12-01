@@ -30,7 +30,7 @@ export function JoinApplicationForm() {
   }, []);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    if (!formEnabled || status !== "idle") {
+    if (!formEnabled || !startedAt || status !== "idle") {
       event.preventDefault();
       return;
     }
@@ -69,16 +69,16 @@ export function JoinApplicationForm() {
           label="University email"
           name="email"
           type="email"
-          placeholder="student@isb.nu.edu.pk"
+          placeholder="i253207@isb.nu.edu.pk"
           autoComplete="email"
           pattern="[A-Za-z0-9._%+-]+@isb[.]nu[.]edu[.]pk"
-          title="Enter your official FAST-NUCES Islamabad email address."
+          title="Use your official FAST-NUCES email, for example i253207@isb.nu.edu.pk."
           required
         />
         <Input
           label="University roll number"
           name="rollNumber"
-          placeholder="Enter your roll number"
+          placeholder="25I-3207"
           pattern="[0-9]{2}[A-Za-z]-[0-9]{4}"
           autoCapitalize="characters"
           maxLength={8}
@@ -113,11 +113,11 @@ export function JoinApplicationForm() {
         <p className="max-w-md text-sm leading-relaxed text-muted">
           {applicationSettings.enabled
             ? endpointConfigured
-              ? "Your application details will be emailed to the SES recruitment team. Roll numbers are kept out of the public website."
+              ? "Your application is saved to a private SES spreadsheet. A confirmation email is sent to your university address."
               : "The application email service still needs to be connected. Submissions will open once it is configured."
             : applicationSettings.closedMessage}
         </p>
-        <Button type="submit" arrow disabled={!formEnabled || status !== "idle"}>
+        <Button type="submit" arrow disabled={!formEnabled || !startedAt || status !== "idle"}>
           {status === "confirmation-open" ? "Check confirmation tab" : "Submit application"}
         </Button>
       </div>
@@ -137,7 +137,7 @@ export function JoinApplicationForm() {
       {status === "idle" && formEnabled && (
         <p className="flex items-center gap-2 text-xs text-muted">
           <Mail aria-hidden="true" className="size-4" />
-          A submission notification is sent to the SES recruitment inbox.
+          A confirmation email is sent to you, and the SES team is notified.
         </p>
       )}
     </form>

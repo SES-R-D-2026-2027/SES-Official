@@ -9,7 +9,7 @@
     "position": "President",
     "role": "leadership",
     "photo": {
-      "url": "/images/members/President_SES_Maryam.jpg",
+      "url": "/images/members/maryam-farooq.jpg",
       "alt": "Portrait of Maryam Farooq",
       "position": "50% 24%"
     },
@@ -26,7 +26,7 @@
     "position": "Vice President Internal",
     "role": "leadership",
     "photo": {
-      "url": "/images/members/VPinternal_SES_Fizza.jpg",
+      "url": "/images/members/fizza-fatima.jpg",
       "alt": "Portrait of Fizza Fatima",
       "position": "50% 24%"
     },
@@ -43,7 +43,7 @@
     "position": "Vice President External",
     "role": "leadership",
     "photo": {
-      "url": "/images/members/VPExternals_SES_Salman.jpg",
+      "url": "/images/members/salman-ahmed.jpg",
       "alt": "Portrait of Salman Ahmed",
       "position": "50% 24%"
     },
@@ -60,7 +60,7 @@
     "position": "Advisor",
     "role": "leadership",
     "photo": {
-      "url": "/images/members/Advisor_SES_ArsalTemuri.jpg",
+      "url": "/images/members/arsal-temuri.jpg",
       "alt": "Portrait of Arsal Temuri",
       "position": "50% 24%"
     },
@@ -2015,6 +2015,11 @@
     "email": "i243072@isb.nu.edu.pk",
     "position": "Lead",
     "role": "lead",
+    "photo": {
+      "url": "/images/members/i243072.jpg",
+      "alt": "Portrait of Ashar Ahmed",
+      "position": "50% 24%"
+    },
     "links": [
       {
         "label": "LinkedIn",

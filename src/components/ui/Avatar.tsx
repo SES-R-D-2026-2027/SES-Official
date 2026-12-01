@@ -1,8 +1,11 @@
+"use client";
+
 import { cva, type VariantProps } from "class-variance-authority";
 import Image from "next/image";
+import { useState } from "react";
 import type { TileColor } from "@/types/content";
 import { cn } from "@/lib/utils";
-import { mediaUrl } from "@/lib/media/url";
+import { publicAssetUrl } from "@/lib/assets/url";
 import { tileColor } from "./variants";
 
 const avatarVariants = cva(
@@ -73,16 +76,18 @@ export function Avatar({
   className,
 }: AvatarProps) {
   const sizeKey = size ?? "md";
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   return (
     <span className={cn(avatarVariants({ size }), tileColor({ color }), className)}>
-      {src ? (
+      {src && failedSrc !== src ? (
         <Image
-          src={mediaUrl(src) ?? src}
+          src={publicAssetUrl(src) ?? src}
           alt={alt ?? name}
           fill
           sizes={imageSizes[sizeKey]}
           loading={loading}
           fetchPriority={loading === "eager" ? "high" : "auto"}
+          onError={() => setFailedSrc(src ?? null)}
           className="object-cover object-center"
           style={{ objectPosition: imagePosition?.trim() || "50% 24%" }}
         />

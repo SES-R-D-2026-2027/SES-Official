@@ -15,7 +15,6 @@ interface SiteConfig {
   theme: "neo" | "dark";
   timeZone: string;
   headerNote: string;
-  legacyMediaOrigin: string;
   nav: NavLink[];
   cta: NavLink;
   footer: FooterColumn[];
@@ -27,5 +26,4 @@ const data = siteData as SiteConfig;
 export const siteConfig: SiteConfig = {
   ...data,
   url: (process.env.NEXT_PUBLIC_SITE_URL || data.url).replace(/\/+$/, ""),
-  legacyMediaOrigin: (process.env.NEXT_PUBLIC_LEGACY_MEDIA_ORIGIN || data.legacyMediaOrigin).replace(/\/+$/, ""),
 };

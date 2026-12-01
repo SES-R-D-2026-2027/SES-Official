@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { withBasePath } from "@/lib/paths";
-import { mediaUrl } from "@/lib/media/url";
+import { publicAssetUrl } from "@/lib/assets/url";
 
 interface BuildMetadataOptions {
   /** Page title without the site suffix; omit for the homepage. */
@@ -27,7 +27,7 @@ export function buildMetadata({
   noIndex = false,
 }: BuildMetadataOptions = {}): Metadata {
   const fullTitle = title ? (titleSuffix ? `${title} · ${siteConfig.shortName}` : title) : siteConfig.name;
-  const images = image ? [{ url: mediaUrl(image) ?? image }] : undefined;
+  const images = image ? [{ url: publicAssetUrl(image) ?? image }] : undefined;
   const canonicalPath = withBasePath(path);
 
   return {

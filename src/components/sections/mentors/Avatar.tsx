@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { mediaUrl } from "@/lib/media/url";
+import { publicAssetUrl } from "@/lib/assets/url";
 
 export interface AvatarProps {
   name: string;
@@ -21,7 +21,7 @@ const initials = (name: string) =>
 
 export function Avatar({ name, photo, color = "bg-yellow", className = "" }: AvatarProps) {
   const [failed, setFailed] = useState(false);
-  const resolvedPhoto = mediaUrl(photo);
+  const resolvedPhoto = publicAssetUrl(photo);
 
   return (
     <div className={`brut-sm overflow-hidden ${className}`}>

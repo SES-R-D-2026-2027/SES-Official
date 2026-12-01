@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Avatar } from "@/components/ui/Avatar";
-import { mediaUrl } from "@/lib/media/url";
+import { publicAssetUrl } from "@/lib/assets/url";
 import { Card } from "@/components/ui/Card";
 import type { TileColor } from "@/types/content";
 
@@ -515,7 +515,7 @@ export function PlayfulPhysicsField({
             className="ses-physics-orb absolute z-30 flex size-14 items-center justify-center rounded-full border-2 border-white/75 shadow-[0_8px_14px_rgba(8,22,46,0.28),inset_-4px_-5px_9px_rgba(4,21,49,0.24),inset_4px_4px_8px_rgba(255,255,255,0.62)] outline-offset-4 focus-visible:outline-2 focus-visible:outline-link sm:size-16"
             style={{ left: 0, top: 0 }}
           >
-            <Image src={mediaUrl("/images/brand/ses-logo-light.png") ?? "/images/brand/ses-logo-light.png"} alt="" aria-hidden="true" width={42} height={42} draggable={false} className="relative z-10 size-9 object-contain" />
+            <Image src={publicAssetUrl("/images/brand/ses-logo-light.png") ?? "/images/brand/ses-logo-light.png"} alt="" aria-hidden="true" width={42} height={42} draggable={false} className="relative z-10 size-9 object-contain" />
           </button>
         ))}
       </div>
