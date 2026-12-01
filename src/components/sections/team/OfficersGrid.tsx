@@ -37,10 +37,14 @@ export function OfficersGrid({ officers }: OfficersGridProps) {
               <Card
                 as="article"
                 color={style.color}
-                shadow={style.order === 2 ? "md" : "lg"}
+                shadow="lg"
                 className={`flex h-full min-h-[18rem] flex-col items-center gap-4 p-5 text-center ${style.frame}`}
               >
-                <span className="font-mono text-[10px] font-black uppercase tracking-widest">{style.label}</span>
+                {style.order === 2 ? (
+                  <span className="font-hand text-3xl font-bold leading-none">Advisor</span>
+                ) : (
+                  <span className="font-mono text-[10px] font-black uppercase tracking-widest">{style.label}</span>
+                )}
                 <Avatar
                   name={officer.name}
                   src={officer.photo?.url}
@@ -62,11 +66,15 @@ export function OfficersGrid({ officers }: OfficersGridProps) {
               <Card
                 as="article"
                 color={style.color}
-                shadow={style.order === 2 ? "md" : "lg"}
+                shadow="lg"
                 className={`flex h-full min-h-[18rem] flex-col justify-between gap-4 p-5 ${style.frame}`}
               >
                 <div>
-                  <p className="font-mono text-[10px] font-black uppercase tracking-widest">{style.label}</p>
+                  {style.order === 2 ? (
+                    <p className="font-hand text-3xl font-bold leading-none">Advisor</p>
+                  ) : (
+                    <p className="font-mono text-[10px] font-black uppercase tracking-widest">{style.label}</p>
+                  )}
                   <h3 className="mt-2 font-display text-xl font-black">{officer.name}</h3>
                   <Tag color="paper" className="mt-2">{officer.position}</Tag>
                 </div>
@@ -77,7 +85,7 @@ export function OfficersGrid({ officers }: OfficersGridProps) {
               </Card>
             );
             return (
-              <StaggerItem as="li" key={officer.id} className={style.order === 2 ? "sm:col-span-2 lg:col-span-4" : "flex"}>
+              <StaggerItem as="li" key={officer.id} className="flex min-w-0">
                 <FlipCard label={officer.name} front={front} back={back} className="h-full w-full" />
               </StaggerItem>
             );

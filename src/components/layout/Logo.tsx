@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
-import { mediaUrl } from "@/lib/media/url";
+import { withBasePath } from "@/lib/paths";
 
 type Theme = "neo" | "dark";
 
@@ -29,7 +29,9 @@ export function Logo({ className, onClick }: { className?: string; onClick?: () 
     };
   }, []);
 
-  const logoSrc = theme === "dark" ? "/media/v1/brand/ses-logo-dark.png" : "/media/v1/brand/ses-logo-light.png";
+  const logoSrc = withBasePath(
+    theme === "dark" ? "/images/brand/ses-logo-dark.png" : "/images/brand/ses-logo-light.png",
+  );
 
   return (
     <Link
@@ -68,7 +70,7 @@ export function Logo({ className, onClick }: { className?: string; onClick?: () 
       >
         <Image
           key={logoSrc}
-          src={mediaUrl(logoSrc) ?? logoSrc}
+          src={logoSrc}
           alt=""
           width={48}
           height={48}

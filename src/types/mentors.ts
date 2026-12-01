@@ -13,6 +13,9 @@ export interface MainMentor {
   color: string;
   photo?: string;
   qualification?: string;
+  profileSummary?: string;
+  researchInterests?: string[];
+  profileHighlights?: string[];
   specializations?: string[];
   courseSubjects?: string[];
   guidanceAreas?: string[];

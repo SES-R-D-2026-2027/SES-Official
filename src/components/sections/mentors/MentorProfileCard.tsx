@@ -50,11 +50,14 @@ export function MentorProfileCard({ mentor, index = 0 }: { mentor: MainMentor; i
   const guidance = mentor.guidanceAreas ?? [];
   const color = mentor.color || "bg-paper";
   const publicLinks: MentorLink = {
+    email: mentor.links?.email,
     linkedin: mentor.links?.linkedin,
     github: mentor.links?.github,
     website: mentor.links?.website,
   };
-  const hasBackDetails = specializations.length > 0 || courses.length > 0 || Boolean(publicLinks.linkedin || publicLinks.github || publicLinks.website);
+  const researchInterests = mentor.researchInterests ?? [];
+  const profileHighlights = mentor.profileHighlights ?? [];
+  const hasBackDetails = Boolean(mentor.profileSummary) || specializations.length > 0 || researchInterests.length > 0 || courses.length > 0 || Boolean(publicLinks.email || publicLinks.linkedin || publicLinks.github || publicLinks.website);
 
   return (
     <article className="group/mentor relative w-full" style={{ perspective: "1600px" }}>
@@ -143,9 +146,38 @@ export function MentorProfileCard({ mentor, index = 0 }: { mentor: MainMentor; i
             <FlipButton flipped onClick={() => setFlipped(false)} />
           </header>
 
-          <div className="flex flex-1 flex-col gap-6 overflow-y-auto bg-card p-5 text-ink sm:p-7 lg:p-8">
+          <div className={`${color} flex flex-1 flex-col gap-5 overflow-y-auto p-5 text-ink sm:p-7 lg:p-8`}>
+            {mentor.profileSummary?.trim() && (
+              <section className="rounded-xl border-2 border-ink bg-surface p-4 shadow-brut-sm sm:p-5">
+                <h3 className="font-mono text-xs font-black uppercase tracking-wider text-ink">Mentor overview</h3>
+                <p className="mt-2 text-sm font-medium leading-relaxed text-ink">{mentor.profileSummary}</p>
+              </section>
+            )}
+
+            {profileHighlights.length > 0 && (
+              <section className="rounded-xl border-2 border-ink bg-surface p-4 shadow-brut-sm">
+                <h3 className="font-mono text-xs font-black uppercase tracking-wider text-ink">Academic &amp; research highlights</h3>
+                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {profileHighlights.map((item) => (
+                    <li key={item} className="rounded-lg border border-ink/25 bg-card p-3 text-sm font-semibold leading-relaxed text-ink">{item}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {researchInterests.length > 0 && (
+              <section className="rounded-xl border-2 border-ink bg-surface p-4 shadow-brut-sm">
+                <h3 className="font-mono text-xs font-black uppercase tracking-wider text-ink">Research interests</h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {researchInterests.map((item) => (
+                    <span key={item} className="rounded-full border border-ink/35 bg-card px-3 py-1.5 text-xs font-bold text-ink">{item}</span>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {specializations.length > 0 && (
-              <section>
+              <section className="rounded-xl border-2 border-ink bg-surface p-4 shadow-brut-sm">
                 <h3 className="font-mono text-xs font-black uppercase tracking-wider text-ink">Specialization</h3>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {specializations.map((item) => <span key={item} className="rounded-full border border-ink/40 bg-surface px-3 py-1.5 text-xs font-semibold text-ink">{item}</span>)}
@@ -154,7 +186,7 @@ export function MentorProfileCard({ mentor, index = 0 }: { mentor: MainMentor; i
             )}
 
             {courses.length > 0 && (
-              <section>
+              <section className="rounded-xl border-2 border-ink bg-surface p-4 shadow-brut-sm">
                 <h3 className="flex items-center gap-2 font-mono text-xs font-black uppercase tracking-wider text-ink">
                   <BookOpen aria-hidden="true" className="size-4" /> Courses &amp; subjects
                 </h3>
@@ -164,12 +196,26 @@ export function MentorProfileCard({ mentor, index = 0 }: { mentor: MainMentor; i
               </section>
             )}
 
-            <section className="mt-auto border-t border-ink/25 pt-5">
-              <h3 className="mb-3 font-mono text-xs font-black uppercase tracking-wider text-ink">Public profiles</h3>
-              {publicLinks.linkedin || publicLinks.github || publicLinks.website ? (
+            {guidance.length > 0 && (
+              <section className="rounded-xl border-2 border-ink bg-surface p-4 shadow-brut-sm">
+                <h3 className="font-mono text-xs font-black uppercase tracking-wider text-ink">Student guidance areas</h3>
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {guidance.map((item, index) => (
+                    <div key={item} className="flex items-center gap-3 rounded-lg border border-ink/25 bg-card px-3 py-2.5 text-sm font-semibold text-ink">
+                      <span className="font-mono text-[10px] font-black text-muted">{String(index + 1).padStart(2, "0")}</span>
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <section className="mt-auto rounded-xl border-2 border-ink bg-surface p-4 shadow-brut-sm">
+              <h3 className="mb-3 font-mono text-xs font-black uppercase tracking-wider text-ink">Connect with {mentor.name.split(" ")[0]}</h3>
+              {publicLinks.email || publicLinks.linkedin || publicLinks.github || publicLinks.website ? (
                 <ContactLinks name={mentor.name} links={publicLinks} />
               ) : (
-                <p className="text-sm font-medium leading-relaxed text-muted">No additional public profile links have been provided.</p>
+                <p className="text-sm font-medium leading-relaxed text-muted">No additional public contact links have been provided.</p>
               )}
             </section>
           </div>

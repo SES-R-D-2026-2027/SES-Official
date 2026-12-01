@@ -30,9 +30,9 @@ const roleStyles: Record<string, { color: TileColor; frame: string; eyebrow: str
     eyebrow: "Team leadership",
   },
   advisor: {
-    color: "paper",
-    frame: "border-2 border-dashed shadow-brut-sm",
-    eyebrow: "Separate advisory profile",
+    color: "coral",
+    frame: "border-[3px] border-dashed shadow-brutal-lg ring-2 ring-tile-coral/50",
+    eyebrow: "Advisory guidance",
   },
 };
 
@@ -85,7 +85,11 @@ export function TeamMemberFlipCard({
       className={`flex h-full min-h-[19rem] flex-col gap-4 overflow-hidden p-5 ${presentation.frame}`}
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="font-mono text-[10px] font-black uppercase tracking-widest">{presentation.eyebrow}</span>
+        {member.role === "advisor" ? (
+          <span className="font-hand text-3xl font-bold leading-none">Advisor</span>
+        ) : (
+          <span className="font-mono text-[10px] font-black uppercase tracking-widest">{presentation.eyebrow}</span>
+        )}
         <Tag color={color}>{member.position}</Tag>
       </div>
       <div className="flex min-w-0 items-center gap-4">
@@ -127,6 +131,11 @@ export function TeamMemberFlipCard({
       </div>
       {about ? (
         <p className="text-sm leading-relaxed">{about}</p>
+      ) : member.role === "advisor" ? (
+        <div className="rounded-brutal border-brutal bg-surface/85 p-4">
+          <p className="font-hand text-2xl font-bold">An advisor's perspective</p>
+          <p className="mt-1 text-sm leading-relaxed">Provides guidance and continuity to this team.</p>
+        </div>
       ) : (
         <p className="text-sm leading-relaxed text-ink/70">Public profile details will appear here when provided.</p>
       )}

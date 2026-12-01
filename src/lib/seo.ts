@@ -32,12 +32,6 @@ export function buildMetadata({
 
   return {
     metadataBase: new URL(siteConfig.url),
-    icons: {
-      icon: [{
-        url: `${siteConfig.legacyMediaOrigin}/media/v1/brand/ses-logo-light.png?v=1.3.7`,
-        type: "image/png",
-      }],
-    },
     title: fullTitle,
     description,
     alternates: { canonical: canonicalPath },

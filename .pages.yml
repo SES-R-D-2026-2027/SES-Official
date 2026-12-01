@@ -59,7 +59,7 @@ content:
         list: true
         fields:
           - { name: title, type: string }
-          - { name: color, type: select, options: { values: [yellow, mint, lilac, coral, sky, blue, paper] } }
+          - { name: color, type: select, options: { values: [bg-yellow, bg-mint, bg-purple, bg-pink, bg-sky, bg-card, bg-paper] } }
           - name: links
             type: object
             list: true
@@ -106,7 +106,7 @@ content:
             fields:
               - { name: title, type: string }
               - { name: note, type: string }
-              - { name: color, type: select, options: { values: [yellow, mint, lilac, coral, sky, blue, paper] } }
+              - { name: color, type: select, options: { values: [bg-yellow, bg-mint, bg-purple, bg-pink, bg-sky, bg-card, bg-paper] } }
       - name: labLife
         type: object
         fields:
@@ -197,7 +197,7 @@ content:
           - { name: label, type: string, required: true }
           - { name: description, type: text }
           - { name: note, type: text }
-          - { name: color, type: select, options: { values: [yellow, mint, lilac, coral, sky, blue, paper] } }
+          - { name: color, type: select, options: { values: [bg-yellow, bg-mint, bg-purple, bg-pink, bg-sky, bg-card, bg-paper] } }
 
   - name: people
     label: People and organization
@@ -258,7 +258,7 @@ content:
           - { name: shortDescription, type: text }
           - { name: description, type: rich-text }
           - { name: responsibilities, type: string, list: true }
-          - { name: color, type: select, options: { values: [yellow, mint, lilac, coral, sky, blue, paper] } }
+          - { name: color, type: select, options: { values: [bg-yellow, bg-mint, bg-purple, bg-pink, bg-sky, bg-card, bg-paper] } }
           - { name: icon, type: string }
           - { name: order, type: number }
           - { name: status, type: select, options: { values: [draft, published, archived] } }
@@ -321,8 +321,15 @@ content:
           - { name: tier, type: select, options: { values: [main, minor] } }
           - { name: role, type: string }
           - { name: department, type: string }
-          - { name: color, type: select, options: { values: [yellow, mint, lilac, coral, sky, blue, paper] } }
+          - { name: color, type: select, options: { values: [bg-yellow, bg-mint, bg-purple, bg-pink, bg-sky, bg-card, bg-paper] } }
           - { name: photo, type: image, options: { media: images, path: mentors } }
+          - { name: profileSummary, type: text }
+          - { name: researchInterests, type: string, list: true }
+          - { name: profileHighlights, type: string, list: true }
+          - { name: specializations, type: string, list: true }
+          - { name: courseSubjects, type: string, list: true }
+          - { name: guidanceAreas, type: string, list: true }
+          - { name: message, type: text }
           - { name: tagline, type: string }
           - { name: comment, type: text }
           - { name: bio, type: rich-text }
@@ -371,7 +378,7 @@ content:
               - { name: url, type: image, options: { media: images, path: events } }
               - { name: alt, type: string }
           - { name: isFeatured, type: boolean }
-          - { name: color, type: select, options: { values: [yellow, mint, lilac, coral, sky, blue, paper] } }
+          - { name: color, type: select, options: { values: [bg-yellow, bg-mint, bg-purple, bg-pink, bg-sky, bg-card, bg-paper] } }
           - { name: status, type: select, options: { values: [draft, published, archived] } }
         view:
           primary: title
@@ -413,7 +420,7 @@ content:
             list: true
           - { name: isFeatured, type: boolean }
           - { name: lookingForContributors, type: boolean }
-          - { name: color, type: select, options: { values: [yellow, mint, lilac, coral, sky, blue, paper] } }
+          - { name: color, type: select, options: { values: [bg-yellow, bg-mint, bg-purple, bg-pink, bg-sky, bg-card, bg-paper] } }
           - { name: status, type: select, options: { values: [draft, published, archived] } }
         view:
           primary: name

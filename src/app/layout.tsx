@@ -8,8 +8,7 @@ import { buildMetadata } from "@/lib/seo";
 import { fontVariables } from "@/styles/fonts";
 import "@/styles/globals.css";
 
-// Favicon is served through Next.js file-based metadata at /favicon.ico
-// from src/app/favicon.ico. Keep a single canonical icon source.
+// Local file-based icon assets are served by Next.js from icon.png, apple-icon.png and favicon.ico.
 export const metadata = buildMetadata();
 
 // Motion renders reveal elements hidden in the server HTML; without JS they must still show.

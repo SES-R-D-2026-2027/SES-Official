@@ -35,8 +35,8 @@ export function executiveCardStyle(position: string): ExecutiveCardStyle {
   }
   if (value.includes("advisor")) {
     return {
-      color: "paper",
-      frame: "border-2 border-dashed shadow-brut-sm",
+      color: "coral",
+      frame: "border-[3px] border-dashed shadow-brutal-lg ring-2 ring-tile-coral/50",
       label: "Society Advisor",
       order: 2,
     };

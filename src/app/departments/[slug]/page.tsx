@@ -110,7 +110,7 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
           {orderedMembers.length ? (
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {orderedMembers.map((member, index) => (
-                <li key={member.id} className={member.role === "advisor" ? "sm:col-span-2 lg:col-span-3" : ""}>
+                <li key={member.id} className="min-w-0">
                   <TeamMemberFlipCard
                     member={member}
                     departmentColor={department.color ?? "paper"}

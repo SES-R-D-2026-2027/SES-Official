@@ -1,4 +1,4 @@
-# SES Official Website · v1.3.7
+# SES Official Website · v1.3.8
 
 Static Next.js website for the Software Engineering Society at FAST-NUCES Islamabad. Public content is maintained in JSON files in Git, Pages CMS provides the editing interface, and GitHub Actions publishes the static export to GitHub Pages.
 
@@ -14,6 +14,7 @@ Static Next.js website for the Software Engineering Society at FAST-NUCES Islama
 - **v1.3.5** — Ferris-wheel visuals and hydration stability.
 - **v1.3.6** — Roster, role hierarchy and portrait path consolidation.
 - **v1.3.7** — Team member flip cards, role-based presentation, image focal-point controls and image loading refinements.
+- **v1.3.8** — Advisor and mentor card refinements; repository-local logo and favicon assets.
 
 ## Architecture
 
@@ -60,11 +61,12 @@ Pages CMS documentation: https://pagescms.org/docs/.
 
 ### Portrait storage and framing
 
-Store people photographs in these directories:
+Store people photographs and the society's brand marks in these directories:
 
 ```text
 public/images/members/   # all society members and executive roles
 public/images/mentors/   # faculty mentor portraits
+public/images/brand/     # locally served SES logos for light and dark themes
 ```
 
 A member profile's `photo.url` must be a root-relative path, for example `/images/members/i243115.jpg`. Roll-number filenames are supported; the actual image file must be committed under `public/images/members/` with the same spelling and letter case.

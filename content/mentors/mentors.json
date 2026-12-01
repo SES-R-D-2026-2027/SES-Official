@@ -9,7 +9,13 @@
     "color": "bg-yellow",
     "photo": "/images/mentors/bilal-khalid-dar.jpg",
     "qualification": "MS-SE",
-    "specializations": [],
+    "specializations": [
+      "Human-Computer Interaction",
+      "Requirements Engineering",
+      "Software Testing",
+      "Software Costing & Estimation",
+      "Fog Computing"
+    ],
     "courseSubjects": [],
     "guidanceAreas": [
       "Software Engineering",
@@ -20,8 +26,16 @@
     ],
     "message": "Keep Rocking",
     "links": {
-      "email": "bilal.khalid@nu.edu.pk"
-    }
+      "email": "bilal.khalid@nu.edu.pk",
+      "website": "https://isb.nu.edu.pk/Profile.php?id=5693"
+    },
+    "profileSummary": "Lecturer in the Department of Software Engineering at FAST-NUCES Islamabad. His university profile notes that he joined FAST Islamabad in 2019, has taught since 2017, and previously worked as a Software Engineer in Islamabad.",
+    "profileHighlights": [
+      "Joined FAST-NUCES Islamabad as a Lecturer in 2019",
+      "Teaching experience dating back to 2017",
+      "Previous Software Engineer experience at 4boxSol, Islamabad",
+      "Participated in and won projects/programming competitions including EXcite Cup 2016 and FITT 2016"
+    ]
   },
   {
     "id": "muhammad-bilal",
@@ -62,7 +76,21 @@
       "email": "muhammad.bilal@isb.nu.edu.pk",
       "linkedin": "https://www.linkedin.com/in/muhammad-bilal-csit/",
       "website": "https://isb.nu.edu.pk/Profile.php?id=7091"
-    }
+    },
+    "profileSummary": "Associate Professor in the Department of Software Engineering at FAST-NUCES Islamabad. His official university profile describes work spanning natural language processing, data mining, social computing, machine learning, information processing, social-media analytics and software engineering.",
+    "researchInterests": [
+      "Natural Language Processing",
+      "Data Mining",
+      "Social Computing",
+      "Machine Learning",
+      "Information Processing",
+      "Social Media Data Analytics",
+      "Software Engineering"
+    ],
+    "profileHighlights": [
+      "HEC-approved PhD Supervisor",
+      "Faculty Research Support Grant: machine-learning methods for misinformation detection and reducing information overload on social media"
+    ]
   },
   {
     "id": "zoya-mahboob",
@@ -74,7 +102,12 @@
     "color": "bg-pink",
     "photo": "/images/mentors/zoya-mahboob.jpg",
     "qualification": "BS (SE)",
-    "specializations": [],
+    "specializations": [
+      "Game Development",
+      "Web Development",
+      "Creative & Technical Work",
+      "Teaching & Student Mentorship"
+    ],
     "courseSubjects": [],
     "guidanceAreas": [
       "Software Engineering",
@@ -83,7 +116,13 @@
     ],
     "message": "",
     "links": {
-      "email": "zoya.mahboob@isb.nu.edu.pk"
-    }
+      "email": "zoya.mahboob@isb.nu.edu.pk",
+      "website": "https://isb.nu.edu.pk/Profile.php?id=6912"
+    },
+    "profileSummary": "Instructor in the Department of Software Engineering at FAST-NUCES Islamabad. Her university profile highlights industry experience in game development and web development, alongside a current focus on teaching and student mentorship.",
+    "profileHighlights": [
+      "Industry experience in Game Development and Web Development",
+      "Brings practical industry context into teaching and student mentorship"
+    ]
   }
 ]
