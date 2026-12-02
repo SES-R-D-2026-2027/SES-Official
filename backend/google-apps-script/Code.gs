@@ -11,7 +11,7 @@ const SES_APPLICATION_CONFIG = {
     feedback: "Feedback Volunteers",
     other: "Other Submissions",
   },
-};
+}; 
 
 const SES_STUDENT_HEADERS = [
   "Submission ID",
