@@ -3,31 +3,56 @@ const SES_APPLICATION_CONFIG = {
   returnUrl: "https://software-engineering-society.github.io/join/",
   recruitmentCycle: "2026-2027",
   spreadsheetTitle: "SES Membership Applications — 2026–2027",
-  sheetName: "Applications",
-  maxMessageLength: 5000,
   spreadsheetProperty: "APPLICATION_SPREADSHEET_ID",
+  legacySheetName: "Applications",
+  legacyArchiveSheetName: "Applications - Legacy Archive",
+  sheetNames: {
+    student: "Students",
+    feedback: "Feedback Volunteers",
+    other: "Other Submissions",
+  },
 };
 
-// Applicant Type is appended to preserve the existing spreadsheet's column order.
-const SES_APPLICATION_HEADERS = [
+const SES_STUDENT_HEADERS = [
   "Submission ID",
   "Submitted At (Asia/Karachi)",
   "Recruitment Cycle",
   "Full Name",
-  "Email Address", 
+  "University Email",
   "Roll Number",
   "Area of Interest",
   "Applicant Statement",
   "Applicant Confirmation Email",
   "SES Notification Email",
-  "Applicant Type",
+];
+
+const SES_FEEDBACK_HEADERS = [
+  "Submission ID",
+  "Submitted At (Asia/Karachi)",
+  "Full Name",
+  "Email Address",
+  "Roll Number",
   "Department / Team",
+  "Feedback",
+  "Applicant Confirmation Email",
+  "SES Notification Email",
+];
+
+const SES_OTHER_HEADERS = [
+  "Submission ID",
+  "Submitted At (Asia/Karachi)",
+  "Full Name",
+  "Email Address",
+  "What Brings You to SES",
+  "Applicant Confirmation Email",
+  "SES Notification Email",
 ];
 
 /**
- * Run after deploying this script to ensure the private spreadsheet exists
- * and migrate an older header row by appending any newly required columns.
- * Running it again reuses the same spreadsheet.
+ * Run once after installing this version of Code.gs.
+ * Creates the three category tabs and migrates existing rows from the old
+ * Applications tab. Existing rows are retained in an archive tab; rerunning
+ * this function is safe and does not duplicate migrated submission IDs.
  */
 function setupApplicationSpreadsheet() {
   const properties = PropertiesService.getScriptProperties();
@@ -40,18 +65,14 @@ function setupApplicationSpreadsheet() {
     properties.setProperty(SES_APPLICATION_CONFIG.spreadsheetProperty, spreadsheet.getId());
   }
 
-  const sheet = ensureApplicationSheet(spreadsheet);
-  sheet.setFrozenRows(1);
-  sheet.getRange(1, 1, 1, SES_APPLICATION_HEADERS.length)
-    .setFontWeight("bold")
-    .setWrap(true);
-  sheet.autoResizeColumns(1, SES_APPLICATION_HEADERS.length);
+  ensureAllCategorySheets(spreadsheet);
+  const migration = migrateLegacyApplications(spreadsheet);
+  styleCategorySheets(spreadsheet);
 
-  const remainingEmailRecipients = MailApp.getRemainingDailyQuota();
-  Logger.log("MailApp recipients remaining today: " + remainingEmailRecipients);
-  const url = spreadsheet.getUrl();
-  Logger.log("SES application spreadsheet: " + url);
-  return url;
+  Logger.log("MailApp recipients remaining today: " + MailApp.getRemainingDailyQuota());
+  Logger.log("SES application spreadsheet: " + spreadsheet.getUrl());
+  Logger.log("Legacy rows migrated: " + migration.migrated + "; skipped as duplicates: " + migration.duplicates + "; archive: " + migration.archiveName);
+  return spreadsheet.getUrl();
 }
 
 /** Receives a static Join form submission and stores it before sending email. */
@@ -98,7 +119,7 @@ function submitApplication(params) {
     other: "Other",
   };
   const interest = interestLabels[interestValue] || "";
-  const message = clean(params.message, SES_APPLICATION_CONFIG.maxMessageLength);
+  const message = clean(params.message, 5000);
   const recruitmentCycle = SES_APPLICATION_CONFIG.recruitmentCycle;
 
   if (!applicantType) {
@@ -127,7 +148,7 @@ function submitApplication(params) {
     }
 
     // Student email local part: campus initial + two-digit intake year + four-digit ID.
-    // Accept nu.edu.pk and its subdomains, e.g. k001234@khi.nu.edu.pk.
+    // Accept nu.edu.pk and its campus subdomains, e.g. k001234@khi.nu.edu.pk.
     const emailParts = email.match(/^([KLIPFM])(\d{2})(\d{4})@((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)*)nu\.edu\.pk$/i);
     if (!emailParts) {
       return failure("Use your official FAST-NUCES student email ending in nu.edu.pk, for example k001234@khi.nu.edu.pk.");
@@ -139,8 +160,6 @@ function submitApplication(params) {
       return failure("The campus letter and student ID in your email must match your roll number.");
     }
 
-    // Where a recognized campus subdomain is used, it must agree with the
-    // campus letter in the email local part. Root nu.edu.pk also remains valid.
     const campusDomains = { khi: "K", lhr: "L", isb: "I", pwr: "P", cfd: "F", mtn: "M" };
     const subdomains = emailParts[4].split(".").filter(Boolean);
     const campusSubdomain = subdomains.length ? subdomains[subdomains.length - 1].toLowerCase() : "";
@@ -152,6 +171,8 @@ function submitApplication(params) {
     }
   }
 
+  // Feedback volunteers need only a valid email. Their name, roll number,
+  // department and feedback are intentionally optional.
   const spreadsheetId = PropertiesService.getScriptProperties()
     .getProperty(SES_APPLICATION_CONFIG.spreadsheetProperty);
   if (!spreadsheetId) {
@@ -165,27 +186,29 @@ function submitApplication(params) {
 
   try {
     const spreadsheet = SpreadsheetApp.openById(spreadsheetId);
-    const sheet = ensureApplicationSheet(spreadsheet);
+    const category = applicantTypeKey;
+    const sheet = ensureCategorySheet(spreadsheet, category);
+    const headers = getHeadersForCategory(category);
     const submittedAt = new Date();
     const submissionId = Utilities.getUuid();
-    const row = [
-      submissionId,
-      submittedAt,
-      recruitmentCycle,
-      fullName,
-      email,
-      rollNumber,
-      interest,
-      message,
-      "Pending",
-      "Pending",
-      applicantType,
-      department,
-    ].map(function (value) {
-      return typeof value === "string" ? safeSheetValue(value) : value;
-    });
+    const record = {
+      "Submission ID": submissionId,
+      "Submitted At (Asia/Karachi)": submittedAt,
+      "Recruitment Cycle": recruitmentCycle,
+      "Full Name": fullName,
+      "University Email": email,
+      "Email Address": email,
+      "Roll Number": rollNumber,
+      "Area of Interest": interest,
+      "Applicant Statement": message,
+      "Feedback": message,
+      "What Brings You to SES": message,
+      "Department / Team": department,
+      "Applicant Confirmation Email": "Pending",
+      "SES Notification Email": "Pending",
+    };
 
-    sheet.appendRow(row);
+    appendRecord(sheet, headers, record);
     const rowNumber = sheet.getLastRow();
     SpreadsheetApp.flush();
 
@@ -231,10 +254,9 @@ function submitApplication(params) {
       console.error("Could not send SES recruitment notification: " + error);
     }
 
-    // Email failures must never hide the fact that the spreadsheet row was saved.
+    // Email failures never hide the fact that the spreadsheet row was saved.
     try {
-      sheet.getRange(rowNumber, 9).setValue(applicantEmailStatus);
-      sheet.getRange(rowNumber, 10).setValue(teamEmailStatus);
+      setEmailStatuses(sheet, headers, rowNumber, applicantEmailStatus, teamEmailStatus);
       SpreadsheetApp.flush();
     } catch (error) {
       console.error("Could not update SES application email statuses: " + error);
@@ -255,45 +277,184 @@ function submitApplication(params) {
   }
 }
 
-function ensureApplicationSheet(spreadsheet) {
-  let sheet = spreadsheet.getSheetByName(SES_APPLICATION_CONFIG.sheetName);
+function ensureAllCategorySheets(spreadsheet) {
+  ["student", "feedback", "other"].forEach(function (category) {
+    ensureCategorySheet(spreadsheet, category);
+  });
+}
+
+function ensureCategorySheet(spreadsheet, category) {
+  const sheetName = getSheetNameForCategory(category);
+  const headers = getHeadersForCategory(category);
+  let sheet = spreadsheet.getSheetByName(sheetName);
+
   if (!sheet) {
-    const existingSheets = spreadsheet.getSheets();
-    const defaultSheet = existingSheets.length === 1 ? existingSheets[0] : null;
-    if (defaultSheet && defaultSheet.getLastRow() === 0) {
-      defaultSheet.setName(SES_APPLICATION_CONFIG.sheetName);
+    const sheets = spreadsheet.getSheets();
+    const defaultSheet = sheets.length === 1 && sheets[0].getLastRow() === 0 ? sheets[0] : null;
+    if (defaultSheet) {
+      defaultSheet.setName(sheetName);
       sheet = defaultSheet;
     } else {
-      sheet = spreadsheet.insertSheet(SES_APPLICATION_CONFIG.sheetName);
+      sheet = spreadsheet.insertSheet(sheetName);
     }
   }
 
   if (sheet.getLastRow() === 0) {
-    sheet.getRange(1, 1, 1, SES_APPLICATION_HEADERS.length).setValues([SES_APPLICATION_HEADERS]);
-  } else {
-    // Add newly introduced columns to the right; never overwrite existing application data.
-    const lastColumn = Math.max(sheet.getLastColumn(), 1);
-    const existingHeaders = sheet.getRange(1, 1, 1, lastColumn).getValues()[0].map(function (value) {
-      return String(value || "").trim();
-    });
-    const headerAliases = { "Email Address": "University Email" };
-    let nextColumn = lastColumn + 1;
-    SES_APPLICATION_HEADERS.forEach(function (header) {
-      if (existingHeaders.indexOf(header) !== -1) return;
-      const alias = headerAliases[header];
-      const aliasIndex = alias ? existingHeaders.indexOf(alias) : -1;
-      if (aliasIndex !== -1) {
-        // Rename the legacy header in place; the existing email values stay in their column.
-        sheet.getRange(1, aliasIndex + 1).setValue(header);
-        existingHeaders[aliasIndex] = header;
-      } else {
-        sheet.getRange(1, nextColumn).setValue(header);
-        existingHeaders.push(header);
-        nextColumn += 1;
-      }
-    });
+    sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
   }
   return sheet;
+}
+
+function getSheetNameForCategory(category) {
+  return SES_APPLICATION_CONFIG.sheetNames[category];
+}
+
+function getHeadersForCategory(category) {
+  if (category === "student") return SES_STUDENT_HEADERS;
+  if (category === "feedback") return SES_FEEDBACK_HEADERS;
+  if (category === "other") return SES_OTHER_HEADERS;
+  throw new Error("Unknown applicant category: " + category);
+}
+
+function appendRecord(sheet, headers, record) {
+  const row = headers.map(function (header) {
+    const value = Object.prototype.hasOwnProperty.call(record, header) ? record[header] : "";
+    return typeof value === "string" ? safeSheetValue(value) : value;
+  });
+  sheet.appendRow(row);
+}
+
+function setEmailStatuses(sheet, headers, rowNumber, applicantStatus, teamStatus) {
+  const applicantColumn = headers.indexOf("Applicant Confirmation Email") + 1;
+  const teamColumn = headers.indexOf("SES Notification Email") + 1;
+  if (applicantColumn > 0) sheet.getRange(rowNumber, applicantColumn).setValue(applicantStatus);
+  if (teamColumn > 0) sheet.getRange(rowNumber, teamColumn).setValue(teamStatus);
+}
+
+function styleCategorySheets(spreadsheet) {
+  ["student", "feedback", "other"].forEach(function (category) {
+    const sheet = spreadsheet.getSheetByName(getSheetNameForCategory(category));
+    const headers = getHeadersForCategory(category);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold").setWrap(true);
+    sheet.autoResizeColumns(1, headers.length);
+  });
+}
+
+/**
+ * Safely splits historic rows out of the old Applications sheet.
+ * Original data is retained in "Applications - Legacy Archive". A submission
+ * ID is checked before each import, making setup idempotent if interrupted.
+ */
+function migrateLegacyApplications(spreadsheet) {
+  const result = { migrated: 0, duplicates: 0, archiveName: "not present" };
+  const legacy = spreadsheet.getSheetByName(SES_APPLICATION_CONFIG.legacySheetName);
+  if (!legacy) {
+    const existingArchive = spreadsheet.getSheetByName(SES_APPLICATION_CONFIG.legacyArchiveSheetName);
+    if (existingArchive) result.archiveName = SES_APPLICATION_CONFIG.legacyArchiveSheetName;
+    return result;
+  }
+
+  if (legacy.getLastRow() < 2 || legacy.getLastColumn() < 1) {
+    if (!spreadsheet.getSheetByName(SES_APPLICATION_CONFIG.legacyArchiveSheetName)) {
+      legacy.setName(SES_APPLICATION_CONFIG.legacyArchiveSheetName);
+    }
+    result.archiveName = SES_APPLICATION_CONFIG.legacyArchiveSheetName;
+    return result;
+  }
+
+  const values = legacy.getRange(1, 1, legacy.getLastRow(), legacy.getLastColumn()).getValues();
+  const headerMap = {};
+  values[0].forEach(function (header, index) {
+    headerMap[String(header || "").trim().toLowerCase()] = index;
+  });
+
+  const existingIds = {
+    student: getExistingSubmissionIds(spreadsheet.getSheetByName(SES_APPLICATION_CONFIG.sheetNames.student)),
+    feedback: getExistingSubmissionIds(spreadsheet.getSheetByName(SES_APPLICATION_CONFIG.sheetNames.feedback)),
+    other: getExistingSubmissionIds(spreadsheet.getSheetByName(SES_APPLICATION_CONFIG.sheetNames.other)),
+  };
+  const pending = { student: [], feedback: [], other: [] };
+  const legacySheetId = legacy.getSheetId ? legacy.getSheetId() : "legacy";
+
+  for (let rowIndex = 1; rowIndex < values.length; rowIndex += 1) {
+    const source = values[rowIndex];
+    if (source.every(function (cell) { return cell === "" || cell === null; })) continue;
+
+    const applicantType = String(readLegacyValue(source, headerMap, ["Applicant Type", "Type"]) || "").toLowerCase();
+    const rollNumber = String(readLegacyValue(source, headerMap, ["Roll Number"]) || "").trim();
+    let category;
+    if (applicantType.indexOf("feedback") !== -1) category = "feedback";
+    else if (applicantType.indexOf("other") !== -1) category = "other";
+    else if (applicantType.indexOf("student") !== -1 || rollNumber) category = "student";
+    else category = "other";
+
+    let submissionId = String(readLegacyValue(source, headerMap, ["Submission ID"]) || "").trim();
+    if (!submissionId) submissionId = "legacy-" + legacySheetId + "-" + (rowIndex + 1);
+    if (existingIds[category].has(submissionId)) {
+      result.duplicates += 1;
+      continue;
+    }
+
+    const fullName = String(readLegacyValue(source, headerMap, ["Full Name", "Name"]) || "");
+    const email = String(readLegacyValue(source, headerMap, ["Email Address", "University Email", "Email"]) || "");
+    const department = String(readLegacyValue(source, headerMap, ["Department / Team", "Department", "Team"]) || "");
+    const message = String(readLegacyValue(source, headerMap, ["Applicant Statement", "Feedback", "What Brings You to SES", "Message"]) || "");
+    const common = {
+      "Submission ID": submissionId,
+      "Submitted At (Asia/Karachi)": readLegacyValue(source, headerMap, ["Submitted At (Asia/Karachi)", "Submitted At", "Timestamp"]) || "",
+      "Full Name": fullName,
+      "Email Address": email,
+      "Roll Number": rollNumber,
+      "Department / Team": department,
+      "Feedback": message,
+      "What Brings You to SES": message,
+      "Applicant Confirmation Email": readLegacyValue(source, headerMap, ["Applicant Confirmation Email"]) || "Legacy record",
+      "SES Notification Email": readLegacyValue(source, headerMap, ["SES Notification Email"]) || "Legacy record",
+      "Recruitment Cycle": readLegacyValue(source, headerMap, ["Recruitment Cycle"]) || SES_APPLICATION_CONFIG.recruitmentCycle,
+      "University Email": email,
+      "Area of Interest": readLegacyValue(source, headerMap, ["Area of Interest"]) || "",
+      "Applicant Statement": message,
+    };
+
+    pending[category].push(getHeadersForCategory(category).map(function (header) {
+      const value = Object.prototype.hasOwnProperty.call(common, header) ? common[header] : "";
+      return typeof value === "string" ? safeSheetValue(value) : value;
+    }));
+    existingIds[category].add(submissionId);
+  }
+
+  ["student", "feedback", "other"].forEach(function (category) {
+    if (!pending[category].length) return;
+    const sheet = spreadsheet.getSheetByName(getSheetNameForCategory(category));
+    const headers = getHeadersForCategory(category);
+    sheet.getRange(sheet.getLastRow() + 1, 1, pending[category].length, headers.length).setValues(pending[category]);
+    result.migrated += pending[category].length;
+  });
+
+  if (!spreadsheet.getSheetByName(SES_APPLICATION_CONFIG.legacyArchiveSheetName)) {
+    legacy.setName(SES_APPLICATION_CONFIG.legacyArchiveSheetName);
+  }
+  result.archiveName = SES_APPLICATION_CONFIG.legacyArchiveSheetName;
+  return result;
+}
+
+function getExistingSubmissionIds(sheet) {
+  const ids = new Set();
+  if (!sheet || sheet.getLastRow() < 2) return ids;
+  sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues().forEach(function (row) {
+    const id = String(row[0] || "").trim();
+    if (id) ids.add(id);
+  });
+  return ids;
+}
+
+function readLegacyValue(row, headerMap, candidates) {
+  for (let i = 0; i < candidates.length; i += 1) {
+    const index = headerMap[candidates[i].toLowerCase()];
+    if (index !== undefined) return row[index];
+  }
+  return "";
 }
 
 function sendApplicantConfirmation(application) {
@@ -373,6 +534,8 @@ function sendTeamNotification(application) {
       "",
       "Applicant statement / feedback:",
       application.message || "Not provided",
+      "",
+      "Destination tab: " + getSheetNameForCategory(application.applicantType === "Student" ? "student" : application.applicantType === "Feedback volunteer" ? "feedback" : "other"),
     ].join("\n"),
   });
 }
