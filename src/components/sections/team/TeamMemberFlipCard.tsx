@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, UserRound } from "lucide-react";
+import { UserRound } from "lucide-react";
 import { FlipCard } from "@/components/motion/FlipCard";
 import { Avatar } from "@/components/ui/Avatar";
 import { Card } from "@/components/ui/Card";
@@ -17,20 +17,6 @@ const roleFrames: Record<string, { frame: string; eyebrow: string }> = {
   advisor: { frame: "border-[3px] border-dashed shadow-brutal-lg ring-2 ring-tile-coral/50", eyebrow: "Advisory guidance" },
 };
 
-function normalizedUrl(value?: string) {
-  if (!value?.trim()) return undefined;
-  const url = value.trim();
-  return /^https?:\/\//i.test(url) ? url : `https://${url}`;
-}
-
-function memberLink(member: TeamMember, label: string) {
-  const fromList = member.links?.find((link) => link.label.trim().toLowerCase() === label.toLowerCase())?.url;
-  if (label === "LinkedIn") return normalizedUrl(fromList ?? member.socials?.linkedin);
-  if (label === "GitHub") return normalizedUrl(fromList ?? member.socials?.github);
-  if (label === "Website") return normalizedUrl(fromList ?? member.socials?.website);
-  return normalizedUrl(fromList);
-}
-
 export function TeamMemberFlipCard({
   member,
   index = 0,
@@ -42,17 +28,8 @@ export function TeamMemberFlipCard({
 }) {
   const presentation = roleFrames[member.role] ?? { frame: "border-2 shadow-brut-sm", eyebrow: "SES member profile" };
   const color = teamCardColor(index);
-  const linkedin = memberLink(member, "LinkedIn");
-  const github = memberLink(member, "GitHub");
-  const website = memberLink(member, "Website") ?? memberLink(member, "Portfolio");
-  const email = member.email ? `mailto:${member.email}` : undefined;
   const about = member.bio?.trim();
   const fact = member.funFact?.trim();
-  const publicLinks = [
-    linkedin ? { label: "LinkedIn", href: linkedin } : null,
-    github ? { label: "GitHub", href: github } : null,
-    website ? { label: "Website", href: website } : null,
-  ].filter((item): item is { label: string; href: string } => Boolean(item));
 
   const front = (
     <Card as="article" color={color} shadow="lg" className={`flex h-full min-h-0 flex-col gap-4 overflow-hidden p-5 ${presentation.frame}`}>
@@ -93,7 +70,7 @@ export function TeamMemberFlipCard({
   );
 
   const back = (
-    <Card as="article" color={color} shadow="lg" className={`h-full min-h-0 overflow-y-auto p-5 pb-16 ${presentation.frame}`}>
+    <Card as="article" color={color} shadow="lg" className={`flex h-full min-h-0 flex-col overflow-hidden p-5 ${presentation.frame}`}>
       <div className="flex items-center gap-2 border-b border-ink/25 pb-3 pr-12">
         <UserRound aria-hidden="true" className="size-5 shrink-0" />
         <div className="min-w-0">
@@ -108,14 +85,9 @@ export function TeamMemberFlipCard({
         </div>
       ) : <p className="mt-4 text-sm leading-relaxed text-ink/70">Public profile details will appear here when provided.</p>}
       {fact && <blockquote className="mt-4 rounded-brutal border-brutal bg-surface/80 p-3 text-sm italic">“{fact}”</blockquote>}
-      {email && <a href={email} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4"><Mail aria-hidden="true" className="size-4" />{member.email}</a>}
-      <div className="mt-4 border-t border-ink/25 pt-3">
-        <p className="mb-2 text-center font-mono text-[10px] font-black uppercase tracking-widest">Public links</p>
-        {publicLinks.length ? (
-          <div className="flex flex-wrap justify-center gap-2">
-            {publicLinks.map((link) => <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className="rounded-brutal border-brutal bg-surface px-3 py-2 text-xs font-bold shadow-brut-sm hover:-translate-y-0.5 focus-ring">{link.label}</a>)}
-          </div>
-        ) : <p className="text-center text-xs text-ink/70">No additional public links provided.</p>}
+      <div className="mt-auto w-full border-t border-ink/25 pt-3">
+        <p className="mb-2 text-center font-mono text-[10px] font-black uppercase tracking-widest">Quick links</p>
+        <MemberSocialActions member={member} />
       </div>
     </Card>
   );

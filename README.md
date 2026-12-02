@@ -1,4 +1,4 @@
-# SES Official Website · v1.4.1
+# SES Official Website · v1.4.2
 
 Static Next.js website for the Software Engineering Society at FAST-NUCES Islamabad. Public content is maintained in JSON files in Git, Pages CMS provides the editing interface, and GitHub Actions publishes the static export to GitHub Pages.
 
@@ -17,7 +17,8 @@ Static Next.js website for the Software Engineering Society at FAST-NUCES Islama
 - **v1.3.8** — Advisor and mentor card refinements; repository-local logo and favicon assets.
 - **v1.3.9** — GitHub organization/repository links and root-level Pages deployment configuration.
 - **v1.4.0** — Unified public image storage and path handling; removal of the legacy Worker media dependency; spreadsheet-backed membership applications with applicant confirmation email.
-- **v1.4.1** — About-page branding, mentor and team-card refinements, and three-path Join submissions for students, feedback volunteers and other contacts.
+- **v1.4.1** — Six-campus student validation and flexible feedback/other submissions with spreadsheet and email handling.
+- **v1.4.2** — Leadership card spacing, balanced non-scrollable mentor cards, and Join form placeholder/label refinements.
 
 ## Architecture
 
@@ -94,34 +95,26 @@ Team membership and role are managed separately in the assignment JSON files. Do
 
 ## Membership applications: spreadsheet and email delivery
 
-The Join page accepts three submission types: **Student**, **Feedback volunteer**, and **Other**. Student submissions require a name, roll number, FAST student email, area of interest and statement. The email identifier must match the `YYX-XXXX` roll number; supported campus codes are `K` (Karachi), `L` (Lahore), `I` (Islamabad), `P` (Peshawar), `F` (Chiniot-Faisalabad) and `M` (Multan). Feedback volunteers must provide only a valid email address; name, roll number, department/team and feedback are optional. Other submissions require a name, valid email and a short explanation of what brings the applicant to SES.
+The Join page uses a native HTML form POST to a Google Apps Script web app. The script validates the official university email/roll-number match, writes the application to a private Google Spreadsheet, sends an acknowledgement to the applicant, and sends a notification to the configured SES recruitment inbox. The form opens the Apps Script result page in a new tab so the applicant sees the backend's actual saved/failed result without relying on cross-origin browser response access.
 
-The native form POSTs to the Google Apps Script web app. Each accepted submission is saved to the private `Applications` spreadsheet, an acknowledgement is sent to the submitter, and the configured SES inbox receives a notification. The result page reports whether the submission was recorded without exposing email-delivery details.
+### One-time Google setup
 
-### Google setup and updates
+1. Sign in to [Google Apps Script](https://script.google.com/) using the Google account that should own the applicant spreadsheet and send the emails. Set the Apps Script project time zone to `Asia/Karachi`.
+2. Create a standalone Apps Script project and copy `backend/google-apps-script/Code.gs` into its editor.
+3. In the function selector, choose `setupApplicationSpreadsheet` and click **Run**. Authorize Google Sheets access and email sending when prompted. The function creates the private spreadsheet, adds the `Applications` tab and header row, checks the MailApp recipient quota, and saves the spreadsheet ID in Script Properties. It is safe to run again; it reuses the configured spreadsheet.
+4. Open the execution log to get the spreadsheet URL. Share the spreadsheet only with the SES reviewers who need access. Do not make it public or add its ID to the website repository.
+5. In `SES_APPLICATION_CONFIG` at the top of `Code.gs`, verify the recruitment cycle, return URL and `notificationEmail`. Set the notification email to the inbox managed by the recruitment team.
+6. Choose **Deploy → New deployment → Web app**. Set **Execute as** to **Me**. Set access to **Anyone** if permitted by your Google Workspace administrator; applicants must be able to submit without being granted access to the spreadsheet. Authorize the Mail service and deploy.
+7. Copy the deployed URL ending in `/exec`.
+8. In the GitHub repository, open **Settings → Secrets and variables → Actions → Variables** and add `NEXT_PUBLIC_APPLICATION_ENDPOINT` with that `/exec` URL. It is a public form endpoint, not a credential; the spreadsheet ID and all Google authorization remain server-side in Apps Script.
+9. Re-run the GitHub Pages workflow or push a new commit to the deployment branch.
+10. Submit a controlled test using a valid FAST-NUCES Islamabad university email and its matching roll number. Verify the row appears in the private spreadsheet, the applicant receives the acknowledgement, and the SES inbox receives the notification before announcing recruitment.
 
-1. Sign in to [Google Apps Script](https://script.google.com/) using the account that owns the spreadsheet and sends notifications. Set the project time zone to `Asia/Karachi`.
-2. Copy `backend/google-apps-script/Code.gs` into the Apps Script editor.
-3. Run `setupApplicationSpreadsheet` and authorize Google Sheets and Mail access. It creates the private spreadsheet on first run and safely migrates existing sheets on later runs without moving existing application rows.
-4. Verify `recruitmentCycle`, `returnUrl` and `notificationEmail` in `SES_APPLICATION_CONFIG`. Share the spreadsheet only with authorized SES reviewers; never make it public or commit its ID.
-5. Deploy as a web app with **Execute as: Me** and access set to **Anyone** (if allowed by the Workspace administrator). Applicants must not need spreadsheet access.
-6. Add the deployed `/exec` URL as the GitHub Actions repository variable `NEXT_PUBLIC_APPLICATION_ENDPOINT`. Keep it out of source control; it is an endpoint, not a credential.
-7. To update the backend later, replace `Code.gs`, run `setupApplicationSpreadsheet` to apply additive header migrations, then use **Deploy → Manage deployments → Edit → New version → Deploy**. The existing `/exec` URL remains unchanged.
+The spreadsheet tracks a unique submission ID, timestamp, recruitment cycle, applicant name, university email, roll number, interest area, statement, and both email delivery statuses. Applicant records are not stored in public JSON or Git history. If the Apps Script account cannot deploy an anonymously accessible web app, the Join form must remain disabled until an approved public submission endpoint is configured.
 
-The spreadsheet records submission ID, timestamp, recruitment cycle, applicant name, email, roll number, area of interest, statement/feedback, applicant and SES email statuses, applicant type, and optional department/team. Applicant records are never stored in public JSON or Git history.
+### Changing the recruitment cycle or inbox
 
-## Validation
-
-```bash
-npm run validate:content
-npm run validate:assets
-npm run validate:member-images
-npm run test:applications
-npm run typecheck
-npm run build
-```
-
-The Apps Script test harness covers six-campus email/roll-number matching, feedback volunteers with email-only submissions, Other submissions, spreadsheet header migration, email delivery and formula-injection protection.
+Update `recruitmentCycle` and `notificationEmail` in `backend/google-apps-script/Code.gs`, save the script and deploy a new version of the web app. Update `content/applications/settings.json` to match the recruitment cycle shown on the form, then commit and redeploy the site. Do not put applicant data or spreadsheet credentials in `content/`.
 
 ## GitHub Pages deployment
 

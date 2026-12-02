@@ -47,9 +47,8 @@ export function TeamStrip({ members }: TeamStripProps) {
             const style = executiveCardStyle(member.position);
             const front = (
               <Card color={style.color} className={`flex h-full min-h-56 flex-col gap-4 ${style.frame}`}>
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
                   <span className="font-mono text-[10px] font-black uppercase tracking-widest">{style.label}</span>
-                  <span className="rounded-full border border-ink bg-surface px-2 py-1 font-mono text-[9px] font-bold uppercase">SES</span>
                 </div>
                 <Avatar
                   name={member.name}
@@ -62,7 +61,7 @@ export function TeamStrip({ members }: TeamStripProps) {
                 <div className="mt-auto flex flex-col gap-2">
                   <h3 className="font-display text-xl font-bold">{member.name}</h3>
                   <p className="text-sm">{member.position}</p>
-                  <MemberSocialActions member={member} className="pr-12" />
+                  <MemberSocialActions member={member} />
                 </div>
               </Card>
             );
@@ -73,6 +72,9 @@ export function TeamStrip({ members }: TeamStripProps) {
                   <p className="mt-2 font-display text-lg font-bold">{member.name}</p>
                 </div>
                 <p className="text-sm">{member.funFact ?? member.bio ?? member.position}</p>
+                <div className="mt-auto w-full border-t border-ink/20 pt-3">
+                  <MemberSocialActions member={member} />
+                </div>
                 <HandNote tone="ink">could be you</HandNote>
               </Card>
             );

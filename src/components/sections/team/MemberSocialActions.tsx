@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { Globe, Mail } from "lucide-react";
 import type { ReactNode } from "react";
 import { GitHubMark, LinkedInMark } from "@/components/ui/BrandMarks";
 import type { TeamMember } from "@/types/content";
@@ -13,6 +13,10 @@ function findLink(member: TeamMember, label: string) {
   const value = member.links?.find((item) => item.label.trim().toLowerCase() === label.toLowerCase())?.url;
   if (label === "LinkedIn") return normalize(value ?? member.socials?.linkedin);
   if (label === "GitHub") return normalize(value ?? member.socials?.github);
+  if (label === "Website") {
+    const portfolio = member.links?.find((item) => item.label.trim().toLowerCase() === "portfolio")?.url;
+    return normalize(value ?? member.socials?.website ?? portfolio);
+  }
   return normalize(value);
 }
 
@@ -52,6 +56,9 @@ export function MemberSocialActions({ member, className = "" }: { member: TeamMe
       </Action>
       <Action label="GitHub" href={findLink(member, "GitHub")}>
         <GitHubMark aria-hidden="true" className="size-4" />
+      </Action>
+      <Action label="Website" href={findLink(member, "Website")}>
+        <Globe aria-hidden="true" className="size-4" />
       </Action>
     </div>
   );

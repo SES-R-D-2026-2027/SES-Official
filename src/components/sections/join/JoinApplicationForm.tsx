@@ -66,8 +66,8 @@ export function JoinApplicationForm() {
       {applicantType === "student" && (
         <div className="grid gap-5 sm:grid-cols-2">
           <Input label="Name" name="fullName" placeholder="Your full name" autoComplete="name" maxLength={120} required />
-          <Input label="University roll number" name="rollNumber" placeholder="00K-1234" pattern="[0-9]{2}[KkLlIiPpFfMm]-[0-9]{4}" title="Use YYX-XXXX with K, L, I, P, F, or M as the campus code." autoCapitalize="characters" maxLength={8} required />
-          <Input label="University email" name="email" type="email" placeholder="k001234@khi.nu.edu.pk" autoComplete="email" required />
+          <Input label="University roll number" name="rollNumber" placeholder="25I-3207" pattern="[0-9]{2}[KkLlIiPpFfMm]-[0-9]{4}" title="Use YYX-XXXX with K, L, I, P, F, or M as the campus code." autoCapitalize="characters" maxLength={8} required />
+          <Input label="University email" name="email" type="email" placeholder="i253207@isb.nu.edu.pk" autoComplete="email" required />
           <Select label="Area of interest" name="interest" options={studentInterestOptions} placeholder="Choose an area" required />
         </div>
       )}
@@ -75,9 +75,9 @@ export function JoinApplicationForm() {
       {applicantType === "feedback" && (
         <div className="grid gap-5 sm:grid-cols-2">
           <Input label="Email address" name="email" type="email" placeholder="name@example.com" autoComplete="email" required />
-          <Input label="Name (optional)" name="fullName" placeholder="Your name" autoComplete="name" maxLength={120} />
-          <Input label="Roll number (optional)" name="rollNumber" placeholder="YYX-XXXX" autoCapitalize="characters" maxLength={8} />
-          <Input label="Department (optional)" name="department" placeholder="Your department or team" maxLength={120} />
+          <Input label="Name" name="fullName" placeholder="Your name" autoComplete="name" maxLength={120} />
+          <Input label="Roll number" name="rollNumber" placeholder="YYX-XXXX" autoCapitalize="characters" maxLength={8} />
+          <Input label="Department" name="department" placeholder="Your department or team" maxLength={120} />
         </div>
       )}
 
@@ -89,7 +89,7 @@ export function JoinApplicationForm() {
       )}
 
       <Textarea
-        label={applicantType === "student" ? "Tell us about yourself" : applicantType === "feedback" ? "Your feedback (optional)" : "What brings you to us?"}
+        label={applicantType === "student" ? "Tell us about yourself" : applicantType === "feedback" ? "Your feedback" : "What brings you to us?"}
         name="message"
         rows={5}
         maxLength={5000}
@@ -97,7 +97,7 @@ export function JoinApplicationForm() {
           ? "Your interests, skills, ideas, or what you would like to explore with SES..."
           : applicantType === "feedback"
             ? "Share feedback or anything you would like the SES team to know..."
-            : "Tell us whether you are interested in mentorship, sponsorship, collaboration, or joining SES."}
+            : "Drop your queries or concerns here. SES Team will reach out to you ASAP 🙌🏻"}
         required={applicantType !== "feedback"}
         minLength={applicantType === "feedback" ? undefined : 10}
       />

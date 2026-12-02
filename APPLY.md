@@ -1,29 +1,25 @@
-# SES Official v1.4.1 overlay
+# SES Official v1.4.2 — Quick Links refinement
 
-Apply this archive over the existing `SES-Official` repository root. It is an overlay patch, not a fresh full-source archive. It intentionally does not contain `public/images/`, so approved portraits and other local media already in your checkout remain untouched.
+This is a source overlay for the existing v1.4.2 repository. It does not increment the project version and does not change the Google Apps Script backend or deployment URL.
 
-## Apply locally
+## Apply
+
+Extract the ZIP into the root of the existing `SES-Official` repository, preserving the directory structure and allowing the five listed source files to be replaced.
+
+## Changes
+
+- Adds `🙌🏻` as the final character in the Join page's “Other” prompt.
+- Reduces mentor card heights while retaining fixed, matching front/back faces and no internal scrollbars.
+- Shows each mentor's available quick-contact links on both faces.
+- Shows the same Email, LinkedIn, GitHub, and Website/Portfolio action buttons on both faces of team cards, including homepage leadership cards.
+- Keeps the flip controls available on both faces.
+
+## Verify locally
 
 ```bash
-cd ~/Work/SES-R&D/SES-Official
-unzip -o ~/Downloads/SES-Official-v1.4.1-UI-Join-Refinement-Patch.zip
 npm run test:applications
-npm run validate:content
-npm run validate:assets
 npm run typecheck
 npm run build
 ```
 
-## Google Apps Script update
-
-1. Copy the updated `backend/google-apps-script/Code.gs` into the existing Apps Script project and save.
-2. Run `setupApplicationSpreadsheet` once. It reuses the existing spreadsheet and migrates its headers additively, preserving the existing application rows and email-status columns.
-3. Open **Deploy → Manage deployments → Edit → New version → Deploy**. The existing `/exec` URL remains the endpoint, so the GitHub Actions variable does not need to change.
-
-## Join form categories
-
-- **Student:** name, roll number, FAST student email, area of interest and statement are required. Campus identifiers K/L/I/P/F/M are matched to the email local part and recognized campus subdomain.
-- **Feedback volunteer:** email is the only required field; name, roll number, department/team and feedback are optional.
-- **Other:** name, email and a short explanation are required.
-
-The spreadsheet records applicant type and optional department/team. Applicant acknowledgements and SES notifications continue through Apps Script.
+No Apps Script redeployment is required for this UI-only update.
