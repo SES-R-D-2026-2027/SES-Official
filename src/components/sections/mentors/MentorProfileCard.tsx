@@ -1,6 +1,6 @@
 "use client";
 
-import { Quote, Sparkles } from "lucide-react";
+import { BookOpenCheck, GraduationCap, Quote } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Avatar } from "./Avatar";
 import { ContactLinks } from "./ContactLinks";
@@ -68,7 +68,7 @@ export function MentorProfileCard({ mentor, index = 0 }: { mentor: MainMentor; i
   return (
     <article ref={cardRef} className="group/mentor relative w-full" style={{ perspective: "1600px" }}>
       <div
-        className="relative h-[40rem] w-full transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] [transform-style:preserve-3d] motion-reduce:transition-none sm:h-[38rem] lg:h-[36rem]"
+        className="relative h-[39rem] w-full transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] [transform-style:preserve-3d] motion-reduce:transition-none sm:h-[35rem] lg:h-[33rem]"
         style={{ transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
       >
         <section
@@ -79,7 +79,7 @@ export function MentorProfileCard({ mentor, index = 0 }: { mentor: MainMentor; i
         >
           <header className={`${color} flex items-center justify-between gap-3 border-b-2 border-ink px-5 py-3 text-ink`}>
             <div className="flex min-w-0 items-center gap-3">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full border-2 border-ink bg-surface text-ink"><Sparkles aria-hidden="true" className="size-4" /></span>
+              <span className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-yellow text-link shadow-brut-sm"><GraduationCap aria-hidden="true" className="size-5" /></span>
               <div className="min-w-0">
                 <p className="font-mono text-[11px] font-black uppercase tracking-wider">SES Faculty Mentor</p>
                 <p className="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-widest">Profile {String(index + 1).padStart(2, "0")}</p>
@@ -110,9 +110,22 @@ export function MentorProfileCard({ mentor, index = 0 }: { mentor: MainMentor; i
                 </section>
               )}
 
+              {specializations.length > 0 && (
+                <section className="mt-3 min-w-0">
+                  <h3 className="flex items-center gap-2 font-mono text-[10px] font-black uppercase tracking-wider text-ink">
+                    <GraduationCap aria-hidden="true" className="size-4 text-link" /> Mentorship focus
+                  </h3>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {specializations.slice(0, 3).map((item) => (
+                      <span key={item} className="rounded-full border border-ink/40 bg-purple px-2.5 py-1 text-[10px] font-semibold leading-snug text-ink sm:text-xs">{item}</span>
+                    ))}
+                  </div>
+                </section>
+              )}
+
               {guidance.length > 0 && (
                 <section className="mt-3 min-w-0">
-                  <h3 className="flex items-center gap-2 font-mono text-[10px] font-black uppercase tracking-wider text-ink"><Sparkles aria-hidden="true" className="size-4" /> Areas of guidance</h3>
+                  <h3 className="flex items-center gap-2 font-mono text-[10px] font-black uppercase tracking-wider text-ink"><BookOpenCheck aria-hidden="true" className="size-4 text-link" /> Areas of guidance</h3>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {guidance.map((item) => <span key={item} className="rounded-full border border-ink/40 bg-surface px-2.5 py-1 text-[10px] font-semibold leading-snug text-ink sm:text-xs">{item}</span>)}
                   </div>
