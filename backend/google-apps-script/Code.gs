@@ -14,13 +14,14 @@ const SES_APPLICATION_HEADERS = [
   "Submitted At (Asia/Karachi)",
   "Recruitment Cycle",
   "Full Name",
-  "University Email",
+  "Email Address",
   "Roll Number",
   "Area of Interest",
   "Applicant Statement",
   "Applicant Confirmation Email",
   "SES Notification Email",
   "Applicant Type",
+  "Department / Team",
 ];
 
 /**
@@ -75,12 +76,14 @@ function submitApplication(params) {
   const applicantTypeKey = clean(params.applicantType || "student", 30).toLowerCase();
   const applicantTypes = {
     student: "Student",
-    mentor: "Mentor / Faculty",
+    feedback: "Feedback volunteer",
     other: "Other",
   };
   const applicantType = applicantTypes[applicantTypeKey];
   const isStudent = applicantTypeKey === "student";
+  const isFeedbackVolunteer = applicantTypeKey === "feedback";
   const rollNumber = clean(params.rollNumber, 8).toUpperCase();
+  const department = clean(params.department, 120);
   const interestValue = clean(params.interest, 80);
   const interestLabels = {
     development: "Software Development",
@@ -99,13 +102,19 @@ function submitApplication(params) {
   const recruitmentCycle = SES_APPLICATION_CONFIG.recruitmentCycle;
 
   if (!applicantType) {
-    return failure("Select whether you are applying as a student, mentor / faculty member, or other applicant.");
+    return failure("Select Student, Feedback volunteer, or Other.");
   }
-  if (fullName.length < 2 || !isValidEmailAddress(email)) {
-    return failure("Enter your name and a valid email address.");
+  if (!isValidEmailAddress(email)) {
+    return failure("Enter a valid email address.");
   }
   if (interestValue && !interest) {
     return failure("Select a valid area of interest.");
+  }
+  if (isStudent && fullName.length < 2) {
+    return failure("Enter your name.");
+  }
+  if (applicantTypeKey === "other" && (fullName.length < 2 || message.length < 10)) {
+    return failure("Enter your name and tell us what brings you to SES.");
   }
 
   if (isStudent) {
@@ -171,6 +180,7 @@ function submitApplication(params) {
       "Pending",
       "Pending",
       applicantType,
+      department,
     ].map(function (value) {
       return typeof value === "string" ? safeSheetValue(value) : value;
     });
@@ -192,6 +202,8 @@ function submitApplication(params) {
         interest: interest,
         applicantType: applicantType,
         isStudent: isStudent,
+        isFeedbackVolunteer: isFeedbackVolunteer,
+        department: department,
         recruitmentCycle: recruitmentCycle,
       });
       applicantEmailSent = true;
@@ -208,6 +220,7 @@ function submitApplication(params) {
         interest: interest,
         message: message,
         applicantType: applicantType,
+        department: department,
         recruitmentCycle: recruitmentCycle,
         submittedAt: submittedAt,
         submissionId: submissionId,
@@ -232,9 +245,7 @@ function submitApplication(params) {
       applicantEmailSent: applicantEmailSent,
       teamEmailSent: teamEmailSent,
       title: "Submission received",
-      message: applicantEmailSent
-        ? "Your submission has been saved successfully. A confirmation email has been sent to your email address."
-        : "Your submission has been saved successfully, but the confirmation email could not be sent. Please contact SES if you need confirmation.",
+      message: "Your submission has been recorded successfully. Thank you for reaching out to SES.",
     };
   } catch (error) {
     console.error("Could not save SES application: " + error);
@@ -265,10 +276,19 @@ function ensureApplicationSheet(spreadsheet) {
     const existingHeaders = sheet.getRange(1, 1, 1, lastColumn).getValues()[0].map(function (value) {
       return String(value || "").trim();
     });
+    const headerAliases = { "Email Address": "University Email" };
     let nextColumn = lastColumn + 1;
     SES_APPLICATION_HEADERS.forEach(function (header) {
-      if (existingHeaders.indexOf(header) === -1) {
+      if (existingHeaders.indexOf(header) !== -1) return;
+      const alias = headerAliases[header];
+      const aliasIndex = alias ? existingHeaders.indexOf(alias) : -1;
+      if (aliasIndex !== -1) {
+        // Rename the legacy header in place; the existing email values stay in their column.
+        sheet.getRange(1, aliasIndex + 1).setValue(header);
+        existingHeaders[aliasIndex] = header;
+      } else {
         sheet.getRange(1, nextColumn).setValue(header);
+        existingHeaders.push(header);
         nextColumn += 1;
       }
     });
@@ -279,20 +299,26 @@ function ensureApplicationSheet(spreadsheet) {
 function sendApplicantConfirmation(application) {
   const subject = application.isStudent
     ? "Your SES membership application has been received"
-    : "Your message to SES has been received";
+    : application.isFeedbackVolunteer
+      ? "Your SES feedback submission has been received"
+      : "Your message to SES has been received";
   const intro = application.isStudent
     ? "Thank you for applying to join the Software Engineering Society (SES) at FAST-NUCES."
-    : "Thank you for reaching out to the Software Engineering Society (SES) at FAST-NUCES Islamabad.";
+    : application.isFeedbackVolunteer
+      ? "Thank you for volunteering to share feedback with the Software Engineering Society (SES)."
+      : "Thank you for reaching out to the Software Engineering Society (SES) at FAST-NUCES Islamabad.";
   const confirmation = application.isStudent
     ? "Your membership application has been received for the " + application.recruitmentCycle + " recruitment cycle."
-    : "Your submission has been received. The SES team will review your message and contact you if a response is needed.";
+    : "Your submission has been received. The SES team will review it and follow up when appropriate.";
   const details = [
     "Applicant type: " + application.applicantType,
     application.rollNumber ? "Roll number: " + application.rollNumber : "",
+    application.department ? "Department: " + application.department : "",
     application.interest ? "Area of interest: " + application.interest : "",
   ].filter(Boolean);
+  const greetingName = application.fullName || "there";
   const body = [
-    "Hello " + application.fullName + ",",
+    "Hello " + greetingName + ",",
     "",
     intro,
     confirmation,
@@ -308,7 +334,7 @@ function sendApplicantConfirmation(application) {
     return "<li>" + escapeHtml(detail) + "</li>";
   }).join("");
   const htmlBody = [
-    "<p>Hello " + escapeHtml(application.fullName) + ",</p>",
+    "<p>Hello " + escapeHtml(greetingName) + ",</p>",
     "<p>" + escapeHtml(intro) + "</p>",
     "<p>" + escapeHtml(confirmation) + "</p>",
     "<p><strong>Submission details</strong></p><ul>" + htmlDetails + "</ul>",
@@ -331,7 +357,7 @@ function sendTeamNotification(application) {
     to: SES_APPLICATION_CONFIG.notificationEmail,
     replyTo: application.email,
     name: "SES Recruitment",
-    subject: "New SES submission — " + application.fullName + " (" + application.applicantType + ")",
+    subject: "New SES submission — " + (application.fullName || application.email) + " (" + application.applicantType + ")",
     body: [
       "A new SES submission has been saved to the private application spreadsheet.",
       "",
@@ -339,9 +365,10 @@ function sendTeamNotification(application) {
       "Submitted at: " + submittedAt,
       "Recruitment cycle: " + application.recruitmentCycle,
       "Applicant type: " + application.applicantType,
-      "Name: " + application.fullName,
+      "Name: " + (application.fullName || "Not provided"),
       "Email: " + application.email,
       "Roll number: " + (application.rollNumber || "Not provided"),
+      "Department / team: " + (application.department || "Not provided"),
       "Area of interest: " + (application.interest || "Not provided"),
       "",
       "Applicant statement / feedback:",

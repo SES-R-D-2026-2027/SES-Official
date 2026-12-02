@@ -108,12 +108,12 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
           </div>
 
           {orderedMembers.length ? (
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {orderedMembers.map((member, index) => (
                 <li key={member.id} className="min-w-0">
                   <TeamMemberFlipCard
                     member={member}
-                    departmentColor={department.color ?? "paper"}
+                    index={index}
                     loading={index < 6 ? "eager" : "lazy"}
                   />
                 </li>

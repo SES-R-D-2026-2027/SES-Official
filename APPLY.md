@@ -1,39 +1,29 @@
-# SES Join workflow update
+# SES Official v1.4.1 overlay
 
-This patch updates only three files:
-
-- `src/components/sections/join/JoinApplicationForm.tsx`
-- `backend/google-apps-script/Code.gs`
-- `scripts/test-applications.mjs`
-
-## Applicant rules
-
-- FAST-NUCES students must supply a roll number in `YYX-XXXX` format using one of the six campus codes: Karachi `K`, Lahore `L`, Islamabad `I`, Peshawar `P`, Chiniot-Faisalabad `F`, or Multan `M`.
-- Student email local parts must be `<campus-code><YY><XXXX>` and map exactly to the roll number (for example, `k001234@khi.nu.edu.pk` maps to `00K-1234`). The email must end in `nu.edu.pk`. Recognized campus subdomains (`khi`, `lhr`, `isb`, `pwr`, `cfd`, `mtn`) must agree with the campus code. The root `@nu.edu.pk` domain is also accepted when the email local part and roll number match.
-- Mentors/faculty and other applicants may use any valid email address. Roll number, interest area, and feedback are optional.
-- All applicants receive a confirmation email, and the SES notification inbox receives a submission notification.
+Apply this archive over the existing `SES-Official` repository root. It is an overlay patch, not a fresh full-source archive. It intentionally does not contain `public/images/`, so approved portraits and other local media already in your checkout remain untouched.
 
 ## Apply locally
 
-From the repository root, extract this archive while preserving its directory structure, allowing the three files to be replaced. Then run:
-
 ```bash
+cd ~/Work/SES-R&D/SES-Official
+unzip -o ~/Downloads/SES-Official-v1.4.1-UI-Join-Refinement-Patch.zip
 npm run test:applications
+npm run validate:content
+npm run validate:assets
 npm run typecheck
 npm run build
 ```
 
-Do not test by submitting real applications until the updated Apps Script version is deployed.
+## Google Apps Script update
 
-## Update the existing Google Sheet and Apps Script
+1. Copy the updated `backend/google-apps-script/Code.gs` into the existing Apps Script project and save.
+2. Run `setupApplicationSpreadsheet` once. It reuses the existing spreadsheet and migrates its headers additively, preserving the existing application rows and email-status columns.
+3. Open **Deploy → Manage deployments → Edit → New version → Deploy**. The existing `/exec` URL remains the endpoint, so the GitHub Actions variable does not need to change.
 
-1. Open the existing standalone Apps Script project.
-2. Replace all contents of `Code.gs` with the patched `backend/google-apps-script/Code.gs`.
-3. Save the project.
-4. Run `setupApplicationSpreadsheet` once and authorize only if Google requests a new permission. It reuses the current spreadsheet and appends the `Applicant Type` column to the right of the existing columns; it does not replace existing rows.
-5. Choose **Deploy → Manage deployments → Edit** on the existing web app deployment.
-6. Select **New version**, then deploy. Keep **Execute as: Me** and the existing anonymous/public access setting.
-7. The `/exec` URL should remain the same when editing the existing deployment. No endpoint environment-variable change should be needed.
-8. Test valid student submissions for all six campus codes, including `k001234@khi.nu.edu.pk` / `00K-1234`, then one mentor/other submission using a non-university email. Verify spreadsheet rows and both confirmation/SES notification emails.
+## Join form categories
 
-The spreadsheet's new `Applicant Type` field is appended as the final column to keep all pre-existing columns and status updates in place.
+- **Student:** name, roll number, FAST student email, area of interest and statement are required. Campus identifiers K/L/I/P/F/M are matched to the email local part and recognized campus subdomain.
+- **Feedback volunteer:** email is the only required field; name, roll number, department/team and feedback are optional.
+- **Other:** name, email and a short explanation are required.
+
+The spreadsheet records applicant type and optional department/team. Applicant acknowledgements and SES notifications continue through Apps Script.

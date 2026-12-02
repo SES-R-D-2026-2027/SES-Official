@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Lightbulb, Route, Users, Wrench } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -31,10 +32,33 @@ export default async function AboutPage() {
     <>
       <Section>
         <Container className="flex flex-col gap-8">
-          <Tag color="yellow" className="self-start">About the society</Tag>
-          <div className="max-w-4xl">
-            <h1 className="text-h1 font-bold tracking-tight">Engineering a stronger <span className="text-link">student community.</span></h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted">The Software Engineering Society (SES) is the official society associated with the Software Engineering department at FAST-NUCES, Islamabad. Its purpose is to help students advance their careers across software engineering domains and engage with the wider campus through extracurricular activities.</p>
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_23rem] xl:grid-cols-[minmax(0,1fr)_27rem]">
+            <div className="min-w-0">
+              <Tag color="yellow" className="self-start">About the society</Tag>
+              <h1 className="mt-5 text-h1 font-bold tracking-tight">Engineering a stronger <span className="text-link">student community.</span></h1>
+              <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted">The Software Engineering Society (SES) is the official society associated with the Software Engineering department at FAST-NUCES, Islamabad. Its purpose is to help students advance their careers across software engineering domains and engage with the wider campus through extracurricular activities.</p>
+            </div>
+            <div className="ses-about-logo-stage mx-auto w-full max-w-[22rem] lg:max-w-none">
+              <Image
+                src="/images/brand/ses-logo-light.png"
+                alt="Software Engineering Society emblem"
+                width={640}
+                height={640}
+                priority
+                sizes="(min-width: 1280px) 27rem, (min-width: 1024px) 23rem, 80vw"
+                className="ses-about-logo-image ses-about-logo-light"
+              />
+              <Image
+                src="/images/brand/ses-logo-dark.png"
+                alt=""
+                aria-hidden="true"
+                width={640}
+                height={640}
+                priority
+                sizes="(min-width: 1280px) 27rem, (min-width: 1024px) 23rem, 80vw"
+                className="ses-about-logo-image ses-about-logo-dark"
+              />
+            </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="brutal rounded-brutal bg-tile-yellow p-5"><p className="font-mono text-xs uppercase tracking-widest">Established</p><p className="mt-2 font-display text-3xl font-bold">2022</p><p className="mt-1 text-sm">Student initiative</p></div>

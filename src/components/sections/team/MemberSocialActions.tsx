@@ -43,7 +43,7 @@ function Action({
 /** Consistent, always-visible contact controls; missing destinations render disabled. */
 export function MemberSocialActions({ member, className = "" }: { member: TeamMember; className?: string }) {
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
+    <div className={`flex w-full flex-wrap items-center justify-center gap-2 ${className}`}>
       <Action label="Email" href={member.email ? `mailto:${member.email}` : undefined}>
         <Mail aria-hidden="true" className="size-4" />
       </Action>

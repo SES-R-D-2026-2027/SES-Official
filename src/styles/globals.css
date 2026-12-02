@@ -212,6 +212,28 @@
   .ses-logo-shell { width: 3.25rem; height: 3.25rem; }
 }
 
+.ses-about-logo-stage {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  padding: 1.25rem;
+  border: 2px solid var(--ses-ink);
+  border-radius: 1.5rem;
+  background: radial-gradient(circle at 50% 42%, var(--ses-surface) 0 46%, var(--ses-bg) 78%);
+  box-shadow: 7px 7px 0 var(--ses-ink);
+}
+.ses-about-logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ses-about-logo-dark { display: none; }
+[data-theme="dark"] .ses-about-logo-light { display: none; }
+[data-theme="dark"] .ses-about-logo-dark { display: block; }
+
 /* Glossy SES spheres used by the click-to-launch physics playground. */
 .ses-physics-orb {
   background:

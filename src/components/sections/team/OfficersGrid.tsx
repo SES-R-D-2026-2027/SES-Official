@@ -6,6 +6,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Tag } from "@/components/ui/Tag";
 import { executiveCardStyle } from "@/components/sections/team/leadershipStyles";
+import { teamCardColor } from "@/components/sections/team/cardPalette";
 import { MemberSocialActions } from "@/components/sections/team/MemberSocialActions";
 import type { TeamMember } from "@/types/content";
 
@@ -31,20 +32,14 @@ export function OfficersGrid({ officers }: OfficersGridProps) {
           note="the buck stops here"
         />
         <Stagger as="ul" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {orderedOfficers.map((officer) => {
+          {orderedOfficers.map((officer, index) => {
             const style = executiveCardStyle(officer.position);
+            const color = teamCardColor(index);
             const front = (
-              <Card
-                as="article"
-                color={style.color}
-                shadow="lg"
-                className={`flex h-full min-h-[18rem] flex-col items-center gap-4 p-5 text-center ${style.frame}`}
-              >
-                {style.order === 2 ? (
-                  <span className="font-hand text-3xl font-bold leading-none">Advisor</span>
-                ) : (
-                  <span className="font-mono text-[10px] font-black uppercase tracking-widest">{style.label}</span>
-                )}
+              <Card as="article" color={color} shadow="lg" className={`flex h-full min-h-0 flex-col items-center gap-4 overflow-y-auto p-5 text-center ${style.frame}`}>
+                <span className="w-full pr-12 font-mono text-[10px] font-black uppercase tracking-widest">
+                  {style.order === 2 ? "Society advisor" : style.label}
+                </span>
                 <Avatar
                   name={officer.name}
                   src={officer.photo?.url}
@@ -55,38 +50,31 @@ export function OfficersGrid({ officers }: OfficersGridProps) {
                   color="paper"
                   size="xl"
                 />
-                <div className="mt-auto flex flex-col items-center gap-2">
+                <div className="mt-auto flex w-full flex-col items-center gap-2">
                   <h3 className="font-display text-2xl font-bold">{officer.name}</h3>
                   <Tag color="paper" className="whitespace-normal">{officer.position}</Tag>
-                  <MemberSocialActions member={officer} className="mt-1 justify-center pr-12" />
+                  <div className="w-full border-t border-ink/20 pt-3">
+                    <MemberSocialActions member={officer} />
+                  </div>
                 </div>
               </Card>
             );
             const back = (
-              <Card
-                as="article"
-                color={style.color}
-                shadow="lg"
-                className={`flex h-full min-h-[18rem] flex-col justify-between gap-4 p-5 ${style.frame}`}
-              >
-                <div>
-                  {style.order === 2 ? (
-                    <p className="font-hand text-3xl font-bold leading-none">Advisor</p>
-                  ) : (
-                    <p className="font-mono text-[10px] font-black uppercase tracking-widest">{style.label}</p>
-                  )}
+              <Card as="article" color={color} shadow="lg" className={`h-full min-h-0 overflow-y-auto p-5 pb-16 ${style.frame}`}>
+                <div className="pr-12">
+                  <p className="font-mono text-[10px] font-black uppercase tracking-widest">{style.order === 2 ? "Society advisor" : style.label}</p>
                   <h3 className="mt-2 font-display text-xl font-black">{officer.name}</h3>
-                  <Tag color="paper" className="mt-2">{officer.position}</Tag>
+                  <Tag color="paper" className="mt-2 whitespace-normal">{officer.position}</Tag>
                 </div>
-                <p className="text-sm leading-relaxed">
+                <p className="mt-5 text-sm leading-relaxed">
                   {officer.bio?.trim() || officer.funFact?.trim() || "Part of the SES executive council, supporting the society and its teams."}
                 </p>
-                {officer.email && <p className="border-t border-ink/20 pt-3 text-xs font-semibold">{officer.email}</p>}
+                {officer.email && <p className="mt-5 border-t border-ink/20 pt-3 text-xs font-semibold">{officer.email}</p>}
               </Card>
             );
             return (
               <StaggerItem as="li" key={officer.id} className="flex min-w-0">
-                <FlipCard label={officer.name} front={front} back={back} className="h-full w-full" />
+                <FlipCard label={officer.name} front={front} back={back} className="h-[27rem] w-full" />
               </StaggerItem>
             );
           })}
